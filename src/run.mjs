@@ -27,7 +27,7 @@ export async function runRow(row, args = {}, deps = {}) {
   const read_at = new Date().toISOString();
   if (row.run) {
     const fn = RUNNERS[row.run]; if (!fn) return { ok: false, error: `no runner ${row.run}` };
-    const out = await fn(args, { get: (p, o) => g.get(p, o), fetchSummary: deps.fetchSummary, registry: deps.registry, role: deps.role, env: deps.env });
+    const out = await fn(args, { get: (p, o) => g.get(p, o), fetchSummary: deps.fetchSummary, registry: deps.registry, role: deps.role, env: deps.env, signer: deps.signer ?? null });
     return { ...out, kind: row.kind, source_op: row.op, read_at };
   }
   if (row.key && !deps.key) return { ok: false, kind: row.kind, error: `${row.mcp ?? row.cli} needs a relayer key: set TAIFOON_API_KEY in this server’s environment (a free one: taifoon login --free); nothing was sent` };

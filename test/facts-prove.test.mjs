@@ -15,12 +15,12 @@ import { sink } from './fixture-layer.mjs';
 
 const FX = JSON.parse(readFileSync(new URL('./fixtures/proof-tx-8453.json', import.meta.url), 'utf8'));
 const P = FX.proof_tx; const TX = P.tx;
-const ROOT_CHAINS = { chains: [{ chain_id: 100, network_name: 'Gnosis', status: 'collecting', latest_block: 48737200, blocks_in_tree: 10, last_header_age_secs: 4, mini_mmr_root: '0x' + 'a'.repeat(64) }, { chain_id: 8453, network_name: 'Base', status: 'collecting', latest_block: 52304700, blocks_in_tree: 9, last_header_age_secs: 2, mini_mmr_root: '0x' + 'b'.repeat(64) }, { chain_id: 59144, network_name: 'Linea', status: 'collecting', latest_block: 1, blocks_in_tree: 1, last_header_age_secs: 3, mini_mmr_root: '0x' + 'c'.repeat(64) }] };
+const ROOT_CHAINS = { chains: [{ chain_id: 100, network_name: 'Gnosis', status: 'collecting', latest_block: 48737200, blocks_in_tree: 10, last_header_age_secs: 4, mini_mmr_root: '0x' + 'a'.repeat(64) }, { chain_id: 8453, network_name: 'Base', status: 'collecting', latest_block: 52304700, blocks_in_tree: 9, last_header_age_secs: 2, mini_mmr_root: '0x' + 'b'.repeat(64) }, { chain_id: 990001, network_name: 'Rootonly', status: 'collecting', latest_block: 1, blocks_in_tree: 1, last_header_age_secs: 3, mini_mmr_root: '0x' + 'c'.repeat(64) }] };
 const getter = (routes) => async (path) => { const v = routes[path]; return v === undefined ? { ok: false, status: 404, json: { ok: false, error: `no route ${path}` } } : { ok: v.ok !== false, status: v.ok === false ? 409 : 200, json: v }; };
 
 test('resolveChain: ids, aliases, registry names and the root’s chain names', () => {
   assert.equal(resolveChain('8453'), 8453); assert.equal(resolveChain('base'), 8453); assert.equal(resolveChain('Gnosis'), 100);
-  assert.equal(resolveChain('arbitrum-one'), 42161); assert.equal(resolveChain('linea', { rootChains: ROOT_CHAINS.chains }), 59144);
+  assert.equal(resolveChain('arbitrum-one'), 42161); assert.equal(resolveChain('rootonly', { rootChains: ROOT_CHAINS.chains }), 990001);
   assert.equal(resolveChain('no-such-chain'), null);
 });
 
@@ -51,7 +51,7 @@ test('facts chain: the registry entry, our contracts on it and its leaf in the s
   const dead = await factsChain({ chain: 'gnosis' }, { get: async () => ({ ok: false, status: 503, json: null }) });
   assert.match(dead.chain.superroot, /^unread/);
   const all = await factsChain({}, { get: getter({ '/v1/root/chains': ROOT_CHAINS }) });
-  assert.ok(all.chains.find((c) => c.id === 59144 && c.in_registry === false && c.superroot === 'collecting'));
+  assert.ok(all.chains.find((c) => c.id === 990001 && c.in_registry === false && c.superroot === 'collecting'));
   assert.equal((await factsChain({ chain: 'nowhere' }, { get: getter({ '/v1/root/chains': ROOT_CHAINS }) })).ok, false);
 });
 
@@ -115,9 +115,14 @@ test('proveSale: an older summary (no proofs index) falls back to the cells; no 
   assert.equal(unread.state, 'not_found'); assert.match(unread.why, /unread/);
 });
 
-test('handoff: a plan becomes the kms-access line; a bad plan is refused; nothing runs', async () => {
-  const ok = await handoff({ plan: { to: '0x' + '1'.repeat(40), data: '0x1234', value: '1000', chainId: 8453 }, project: 'taifoon' });
-  assert.equal(ok.ok, true); assert.equal(ok.executed, false); assert.match(ok.command[1], /--value-wei 1000$/);
+test('handoff: a plan becomes the named signer\'s line, or with no signer the checked plan; a bad plan is refused; nothing runs', async () => {
+  const plan = { to: '0x' + '1'.repeat(40), data: '0x1234', value: '1000', chainId: 8453 };
+  const ok = await handoff({ plan, project: 'taifoon' }, { signer: 'my-signer' });
+  assert.equal(ok.ok, true); assert.equal(ok.executed, false); assert.equal(ok.signer, 'my-signer');
+  assert.match(ok.command[0], /^my-signer whoami/); assert.match(ok.command[1], /^my-signer send taifoon --chain 8453 .*--value-wei 1000$/);
+  const bare = await handoff({ plan, project: 'taifoon' });
+  assert.equal(bare.ok, true); assert.equal(bare.executed, false); assert.equal(bare.signer, null); assert.equal(bare.reason, 'no_signer');
+  assert.deepEqual(bare.command, []); assert.deepEqual(bare.plan, { to: plan.to, data: plan.data, value: '1000', chainId: 8453 });
   assert.equal((await handoff({ plan: { data: '0x' } })).ok, false);
   assert.equal((await handoff({ plan: { to: '0x12', data: '0x', chainId: 1 } })).ok, false);
   assert.equal((await handoff({ plan: { to: '0x' + '1'.repeat(40), data: '0x', chainId: 1, value: 'lots' } })).ok, false);
@@ -153,6 +158,11 @@ test('taifoon prove sale reads a summary file; taifoon facts prints JSON; taifoo
   const facts = await run(['facts', 'contracts', 'gnosis']);
   assert.equal(facts.code, 0); assert.equal(JSON.parse(facts.out).filter.chain, 100);
   const plan = join(dir, 'plan.json'); writeFileSync(plan, JSON.stringify({ to: '0x' + '2'.repeat(40), data: '0x', chainId: 36927 }));
-  const act = await run(['act', plan, '--project', 'taifoon']);
-  assert.equal(act.code, 0); assert.match(act.out, /kms-access send taifoon --chain 36927/); assert.equal(act.seen.length, 0, 'the hand-off makes no call');
+  const act = await run(['act', plan, '--project', 'taifoon'], {}, { TAIFOON_SIGNER: 'my-signer' });
+  assert.equal(act.code, 0); assert.match(act.out, /my-signer send taifoon --chain 36927/); assert.equal(act.seen.length, 0, 'the hand-off makes no call');
+  const own = await run(['act', plan, '--project', 'taifoon', '--json']);
+  assert.equal(own.code, 0); assert.equal(JSON.parse(own.out).reason, 'no_signer'); assert.equal(JSON.parse(own.out).plan.chainId, 36927);
+  const cfgHome = mkdtempSync(join(tmpdir(), 'taifoon-signer-')); writeFileSync(join(cfgHome, 'config.json'), JSON.stringify({ profile: 'default', profiles: {}, signer: { command: 'cfg-signer' } }));
+  const viaCfg = await run(['act', plan, '--project', 'taifoon'], {}, { TAIFOON_HOME: cfgHome });
+  assert.equal(viaCfg.code, 0); assert.match(viaCfg.out, /cfg-signer send taifoon --chain 36927/);
 });

@@ -10,12 +10,12 @@
     {
      "file": "llms-coord-language.txt",
      "from": "lang/gen/llms-coord-language.txt",
-     "sha256": "44dda70ddf69dad7f0d47eea81748b893625f26489512d761a73bd99c6213bbc"
+     "sha256": "16978df121477c2e45f863213900956b6759284a07274c37e7d3da6ac1759699"
     },
     {
      "file": "studio-blocks.json",
      "from": "lang/gen/studio-blocks.json",
-     "sha256": "b1d8feae469b0fc62c226a5abe141a1c4bc4afe58ab41ef4d80c0995c6664c91"
+     "sha256": "4bda6bb024719fcece8e627e0a9508c9067a8f3e95a982ff6279693c0a5e32c5"
     },
     {
      "file": "check-lib.mjs",
@@ -31,5 +31,5 @@
    "consumed_by": "the taifoon CLI (src/knowledge.mjs): taifoon docs, taifoon workflow check and the agent session's grounding; the golden set runs in the CLI tests"
   }
  ],
- "commit": "18e007d49e3b21c6d6436f3b5e26a6fb3d79c28f"
+ "commit": "026f7e9cebcd4ca0b3980b84bf0fc1ff61d45686"
 }

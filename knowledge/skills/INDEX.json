@@ -1,7 +1,7 @@
 {
  "schema": "taifoon.cli.knowledge.v1",
  "source": "the Taifoon skill catalog (skills/catalog)",
- "commit": "d2652226a82cf514bb95061cdee999461251b26f",
+ "commit": "44ccf19e09ecc5cf816dad8050269adeb1727269",
  "note": "copied by scripts/knowledge-skills.mjs — do not edit; change the catalog and re-run",
  "skills": [
   {
@@ -80,7 +80,7 @@
    "name": "n8n-node",
    "file": "n8n-node.md",
    "from": "skills/catalog/n8n-node/SKILL.md",
-   "sha256": "2d12fc03710a565596fa4687662125881843bbef51ec7e5231e5560d15c982f3"
+   "sha256": "6ad29fa1faa71156dc2e678c39668a0b9fe33f791f3a3e22e0b560092c9a6c81"
   },
   {
    "name": "onboard-a-protocol",
@@ -134,7 +134,7 @@
    "name": "x402-pay-and-get-paid",
    "file": "x402-pay-and-get-paid.md",
    "from": "skills/catalog/x402-pay-and-get-paid/SKILL.md",
-   "sha256": "614e541741b6464fe987e4c1c63c209c255158904130f166f4193ee74bd4923a"
+   "sha256": "5c754cb5033d4dddb9df0f89b3235757ba50fa17aac2309c387b9afbaf9818b0"
   }
  ]
 }

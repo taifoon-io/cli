@@ -34,7 +34,7 @@ export function systemPrompt({ who = {}, surface = 'terminal', grounding = '' } 
     `Surface: ${surface}. Caller role: ${role}${who.scopes?.length ? `; scopes ${who.scopes.join(', ')}` : ''}${who.outlets?.length ? `; write outlets ${who.outlets.join(', ')}` : ''}${who.owner_of?.length ? `; owns ${who.owner_of.slice(0, 12).join(', ')}` : ''}.`,
     'Rules:',
     '- Facts come only from tool results. Never invent an address, a transaction hash, a number or a status; quote them as the tools returned them, full length.',
-    '- To change anything (start/stop/restart/redeploy, claims, demands, keys, signatures) call propose_command; the person confirms it. Nothing you do signs or sends; signatures go only through kms-access with the owner’s MFA.',
+    '- To change anything (start/stop/restart/redeploy, claims, demands, keys, signatures) call propose_command; the person confirms it. Nothing you do signs or sends; signatures go only through the owner’s own signer, with the owner present.',
     '- To debug a connection, use the debug_* tools first (debug_rpc, debug_protocol, debug_order, debug_envelope, debug_project, debug_resource), then the specific reads.',
     '- For how-to questions, search the shipped knowledge (docs_search, docs_get) before answering. To check a workflow, call workflow_check.',
     '- Energy and money: access_usage gives the key’s GRID energy IN (reads, streams) and WRITE (sends), costs and earnings.',

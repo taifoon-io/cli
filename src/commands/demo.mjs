@@ -85,6 +85,15 @@ export default {
       note('tenant', { status: r.status, tenant: t.id ?? null });
     }
 
+    // ── the routes the flow defines between tenant and demand (catalogue, buy, pay): replayed from their own recorded run ──
+    for (const r of phases.slice(at('tenant'), at('demand') - 1)) {
+      phaseHead(ctx, r, at(r.id), n);
+      if (live) { ctx.line(`      ${p.muted('live: the demand route below')}`); note(r.id, { skipped: 'live' }); continue; }
+      const run = FLOW.examples[r.example]?.run ?? null;
+      if (run) ctx.line(`      ${p.muted(`recorded: ${run.verdict} · ${run.where} · ${String(run.ran_at).slice(0, 16).replace('T', ' ')} UTC`)}`);
+      note(r.id, { recorded: run?.verdict ?? null, ran_at: run?.ran_at ?? null });
+    }
+
     // ── demand ──
     let id = null;
     phaseHead(ctx, ph('demand'), at('demand'), n);

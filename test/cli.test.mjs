@@ -1,5 +1,5 @@
 // The coordination-layer CLI (login, register, collaborate, pools, markets, status, the shell) against recorded /v1 answers
-// (test/fixtures/cli-layer.json, recorded by test/record-cli-fixtures.mjs) and fakes for the Keychain, kms-access and the keyed
+// (test/fixtures/cli-layer.json, recorded by test/record-cli-fixtures.mjs) and fakes for the Keychain, the signer and the keyed
 // relayer ops. What it holds to: every command is a /v1 call; no key is ever printed or written to a file; Moonbeam's GLMR pools
 // on Base are never offered a deposit, a redemption or a new pool; nothing is ever sent on mainnet.
 import { test } from 'node:test';
@@ -36,7 +36,8 @@ function layer(over = {}) {
   };
   return { f, seen };
 }
-/** a fake `security` / `kms-access` / `pbcopy`: an in-memory Keychain; every call recorded with its argv and stdin */
+/** a fake `security` / signer (SIGNER) / `pbcopy`: an in-memory Keychain; every call recorded with its argv and stdin */
+const SIGNER = 'my-signer';
 function fakeExec() {
   const kc = new Map(); const calls = [];
   const exec = (cmd, args, input) => {
@@ -48,7 +49,7 @@ function fakeExec() {
     }
     if (cmd === 'security' && args[0] === 'find-generic-password') { const v = kc.get(`${args[2]}|${args[4]}`); return v ? { status: 0, stdout: v + '\n', stderr: '' } : { status: 44, stdout: '', stderr: '' }; }
     if (cmd === 'security' && args[0] === 'delete-generic-password') return { status: kc.delete(`${args[2]}|${args[4]}`) ? 0 : 44, stdout: '', stderr: '' };
-    if (cmd === 'kms-access' && args[0] === 'send') return { status: 0, stdout: `sent 0x${'ab'.repeat(32)}\n`, stderr: '' };
+    if (cmd === SIGNER && args[0] === 'send') return { status: 0, stdout: `sent 0x${'ab'.repeat(32)}\n`, stderr: '' };
     return { status: 0, stdout: '', stderr: '' };
   };
   return { exec, kc, calls };
@@ -187,16 +188,18 @@ test('pools create on the devnet: calldata from /v1, a V4 line retargeted to its
   assert.match(base.out, /MAINNET \(Base\): printed only/);
   const plans = JSON.parse((await run(['pools', 'plans', '--json'], { home })).out).plans;
   assert.equal(plans.length, 3);
-  // mainnet is never sent; a devnet send needs a yes (no TTY here) and then goes through kms-access, never a key in the CLI
+  // mainnet is never sent; a devnet send needs a signer you named and a yes (no TTY here), never a key in the CLI
   const mainnet = plans.find((x) => x.network === 'mainnet');
   const devnet = plans.find((x) => x.network === 'devnet');
   const x = fakeExec();
-  assert.equal((await run(['pools', 'sign', mainnet.id, '--via', 'kms:taifoon', '--yes'], { home, exec: x })).code, 3);
-  assert.equal((await run(['pools', 'sign', devnet.id, '--via', 'kms:taifoon'], { home, exec: x, stdin: Readable.from([]) })).code, 3);
-  assert.equal(x.calls.filter((c) => c.cmd === 'kms-access').length, 0, 'nothing sent without a yes, nothing ever on mainnet');
-  const sent = await run(['pools', 'sign', devnet.id, '--via', 'kms:taifoon', '--yes'], { home, exec: x });
+  const env = { TAIFOON_SIGNER: SIGNER };
+  assert.equal((await run(['pools', 'sign', devnet.id, '--via', 'signer:taifoon', '--yes'], { home, exec: x })).code, 2, 'no signer named: nothing to send through');
+  assert.equal((await run(['pools', 'sign', mainnet.id, '--via', 'signer:taifoon', '--yes'], { home, exec: x, env })).code, 3);
+  assert.equal((await run(['pools', 'sign', devnet.id, '--via', 'signer:taifoon'], { home, exec: x, env, stdin: Readable.from([]) })).code, 3);
+  assert.equal(x.calls.filter((c) => c.cmd === SIGNER).length, 0, 'nothing sent without a signer and a yes, nothing ever on mainnet');
+  const sent = await run(['pools', 'sign', devnet.id, '--via', 'signer:taifoon', '--yes'], { home, exec: x, env });
   assert.equal(sent.code, 0);
-  const k = x.calls.find((c) => c.cmd === 'kms-access');
+  const k = x.calls.find((c) => c.cmd === SIGNER);
   assert.deepEqual(k.args.slice(0, 6), ['send', 'taifoon', '--chain', '36927', '--rpc', 'https://rpc.taifoon.dev']);
 });
 

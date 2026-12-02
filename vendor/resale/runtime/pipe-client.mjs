@@ -16,9 +16,12 @@
 import { LANE_ORDER, canonicalUnitOf, normalizedOf, waitsOn } from './match-units.mjs';
 import { canonical, keccakHex, utf8Hex } from '../ports/transition.mjs';
 import { PIPE_KINDS, ROUTES, route, TRANSITIONS, untransitioned } from './coord-lang/pipe.mjs';
-import { agreementError, agreementRequiredFor } from './coord-lang/agreement.mjs';
+import { agreementError, agreementExemptTo, agreementRequiredFor } from './coord-lang/agreement.mjs';
+import { checkPipePeer, checkPipeSocket, defaultPipeBase, pipeRoute, pipeTokenFor } from './pipe-peer.mjs';
 
-export const PIPE_URL = (process.env.PIPE_URL || 'http://127.0.0.1:8620').replace(/\/$/, '');
+// _PIPE_UNIX_v1_ (vault review 2026-10-19c item 6): the unix socket when the box has one (PIPE_URL=unix:/run/taifoon-coordpipe/pipe.sock),
+// never TCP+token by default
+export const PIPE_URL = defaultPipeBase().replace(/\/$/, '');
 export const SCHEMA = 'taifoon.pipe.envelope.v1';
 // _TYPES_AND_TRANSFORMS_v1_: the kinds come from the coord language (coord lang/gen/pipe.mjs, vendored by `coord gen`), never a hand list
 // (the hand list here lacked `record`; the vector suite coord lang/vectors/envelopes.json caught it)
@@ -55,10 +58,10 @@ export function envelope(f = {}) {
   if (f.agreement != null) body.agreement = f.agreement;
   return { id: keccakHex(utf8Hex(canonical(body))), ...body };
 }
-/** _ONE_FORMAT_v1_: whether this kind must carry the agreement once the pipe requires it (PIPE_AGREEMENT_REQUIRE=1; the admin audit
- *  record exempt), from the kind rules of the coord language. Pure. */
+/** _ONE_FORMAT_v1_: whether this kind must carry the agreement once the pipe requires it (PIPE_AGREEMENT_REQUIRE=1; the exempt
+ *  destinations of the coord language first: the admin audit record, a directory entry, a sale watch), from its kind rules. Pure. */
 export function agreementRequired(e) {
-  if (e.kind === 'record' && e.to?.venue === 'coord' && e.to?.agent === 'audit') return false;
+  if (agreementExemptTo(e.kind, e.to)) return false;
   return agreementRequiredFor(e.kind, e.from?.venue);
 }
 /** _WIRE_SENDERS_v1_: a named transition must be a WRITE of the coord language carrying this kind (the pipe's check_send, client side). */
@@ -97,30 +100,47 @@ export function bundleOf(envelopes, { atomic = true, priority = null } = {}) {
 export const ackOf = (e, { by, sig = null, scheme = 'none', at = new Date().toISOString() } = {}) =>
   envelope({ kind: 'ack', from: e.to, to: e.from, order_key: e.order_key, edge: e.edge, reply_to: e.id, payload: { schema: 'taifoon.pipe.ack.v1', envelope: e.id, payload_digest: e.payload_digest, at, by }, sig: { scheme, by, sig }, created_at: at });
 
-export function pipeClient({ base = PIPE_URL, fetchImpl = globalThis.fetch, token = process.env.PIPE_TOKEN ?? null, ms = 30_000 } = {}) {
+export function pipeClient({ base = PIPE_URL, fetchImpl = globalThis.fetch, token = process.env.PIPE_TOKEN ?? null, ms = 30_000, peer = checkPipePeer, sock = checkPipeSocket, platform = process.platform, viewer = null, holder = null } = {}) {
   base = (base || PIPE_URL).replace(/\/$/, ''); // a null base (an absent --pipe flag) is the default, never 'null/pipe/send'
-  const headers = (body) => ({ accept: 'application/json', ...(body ? { 'content-type': 'application/json' } : {}), ...(token ? { 'x-pipe-token': token } : {}) });
-  async function call(method, path, body = null, t = ms) {
-    try { const r = await fetchImpl(`${base}${path}`, { method, headers: headers(body), ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(t) }); return { status: r.status, ok: r.ok, json: await r.json().catch(() => null) }; }
+  // _PIPE_UNIX_v1_ (10-19c item 6): a unix base, or the loopback default upgraded to the pipe's socket (pipe-peer.mjs pipeRoute)
+  const route = pipeRoute(base, { fetchImpl, sock, platform }); base = route.base; fetchImpl = route.fetch; const url = route.url;
+  // _PIPE_PEER_v1_ (vault review 2026-10-18d H-A, 2026-10-19 N-2): the write token goes only to the pipe's own listener, checked on
+  // EVERY request (no cache window: a squatter that wins the port gets no token); a remote base only over https (pipe-peer.mjs)
+  // _PIPE_VIEWER_v1_ (2026-11-21, lane Q: the superroot anchor's answers read 403 inbox_private): a unit that holds the pipe token reads
+  // and acks its OWN private inbox as its reader label (`viewer`, `ours:<unit>` from the register's sign.inboxes), sent beside the token
+  // on inbox and ack calls only; the pipe takes the label only beside a valid token (coord coordpipe/src/inboxes.rs door_reader)
+  // `holder`: a unit of ours that writes under its own name (the pipe stamps it as the envelope's grant holder instead of Taifoon's
+  // services), sent beside the token on writes only, so a receiver can tell that unit's envelopes from any other token holder's
+  const headers = (body, view = false) => { const t = pipeTokenFor(base, token, { peer, sock, platform }); return { accept: 'application/json', ...(body ? { 'content-type': 'application/json' } : {}), ...(t ? { 'x-pipe-token': t } : {}), ...(t && view && viewer ? { 'x-pipe-viewer': viewer } : {}), ...(t && body && holder ? { 'x-pipe-holder': holder } : {}) }; };
+  async function call(method, path, body = null, t = ms, view = false) {
+    try { const r = await fetchImpl(url(path), { method, headers: headers(body, view), ...(body ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(t) }); return { status: r.status, ok: r.ok, json: await r.json().catch(() => null) }; }
     catch (e) { return { status: 0, ok: false, json: null, error: String(e?.message ?? e) }; }
   }
+  const leases = new Map(); // _LEASE_ID_v1_: id → the lease id of this client's claim, attached to its result
   const q = (o) => { const p = new URLSearchParams(); for (const [k, v] of Object.entries(o)) if (v !== undefined && v !== null) p.set(k, String(v)); const s = p.toString(); return s ? `?${s}` : ''; };
   return {
     kind: 'pipe', base,
     health: () => call('GET', '/health', null, 5_000),
     send: (e) => call('POST', '/pipe/send', e),
     status: (id) => call('GET', `/pipe/status/${encodeURIComponent(id)}`),
-    inbox: (who, { since, limit = 50, wait = false } = {}) => call('GET', `/pipe/inbox/${encodeURIComponent(who)}${q({ since, limit, wait: wait ? 1 : undefined })}`, null, wait ? 30_000 : ms),
-    ack: (a) => call('POST', '/pipe/ack', a),
+    inbox: (who, { since, limit = 50, wait = false } = {}) => call('GET', `/pipe/inbox/${encodeURIComponent(who)}${q({ since, limit, wait: wait ? 1 : undefined })}`, null, wait ? 30_000 : ms, true),
+    ack: (a) => call('POST', '/pipe/ack', a, ms, true),
     lost: () => call('GET', '/pipe/lost'), dead: () => call('GET', '/pipe/dead'),
     batches: (since) => call('GET', `/pipe/batches${q({ since })}`), stats: () => call('GET', '/pipe/stats'),
+    /** _EDGE_FIRST_PAID_v1_ (coord coordpipe, tasks/pipe-edge-first-paid.md): the first paid meter line of an edge channel; 404 when no paid line named it */
+    channelFirst: (ch) => call('GET', `/pipe/channels/${encodeURIComponent(ch)}/first`),
     /** the service answers claim with ROWS ({ id, envelope, attempts, lease_until, deadline }); the carriers take envelopes: unwrapped here, the lease kept under `claim` */
-    claim: async (carrier, { limit = 20, dry = false, wait_ms = 0 } = {}) => { const r = await call('POST', '/pipe/claim', { carrier, limit, dry, ...(wait_ms ? { wait_ms } : {}) }); if (r.json?.envelopes) r.json.envelopes = r.json.envelopes.map((row) => (row && row.envelope && typeof row.envelope === 'object' ? { ...row.envelope, id: row.envelope.id ?? row.id, claim: { attempts: row.attempts ?? null, lease_until: row.lease_until ?? null, deadline: row.deadline ?? null, dry: row.dry ?? false } } : row)); return r; },
+    claim: async (carrier, { limit = 20, dry = false, wait_ms = 0, agent = null } = {}) => { const r = await call('POST', '/pipe/claim', { carrier, limit, dry, ...(wait_ms ? { wait_ms } : {}), ...(agent ? { agent } : {}) }); if (r.json?.envelopes) r.json.envelopes = r.json.envelopes.map((row) => { if (row?.lease_id && !row.dry) leases.set(row.envelope?.id ?? row.id, row.lease_id); return row && row.envelope && typeof row.envelope === 'object' ? { ...row.envelope, id: row.envelope.id ?? row.id, claim: { attempts: row.attempts ?? null, lease_until: row.lease_until ?? null, lease_id: row.lease_id ?? null, deadline: row.deadline ?? null, dry: row.dry ?? false, turbine: row.turbine ?? null } } : row; }); return r; },
+    /** _VAULT_SENDER_v1_: a Twigster/turbine certificate by its ref (the pipe answers `revoked` when it was revoked) */
+    cert: (ref) => call('GET', `/pipe/turbine/certs/${encodeURIComponent(ref)}`, null, 8_000),
+    /** _OPERATOR_CERT_v1_: a client's certificate (an operator certificate signed by a trusted issuer) onto the pipe; answers { ok, ref } */
+    putCert: (c) => call('POST', '/pipe/turbine/certs', c, 10_000),
     bundle: (b) => call('POST', '/pipe/bundle', b.schema ? b : bundleOf(b)),
     bundleOf: (id) => call('GET', `/pipe/bundle/${encodeURIComponent(id)}`),
     address: (address, { limit = 100 } = {}) => call('GET', `/pipe/address/${encodeURIComponent(address)}${q({ limit })}`),
     head: () => call('GET', '/pipe/head'),
-    result: (id, { outcome, reason = null, evidence = null }) => call('POST', '/pipe/result', { id, outcome, reason, evidence }),
+    /** _LEASE_ID_v1_ (coord PIPE-10): the result names the lease its claim returned (the pipe answers 409 to any other worker's word) */
+    result: (id, { outcome, reason = null, evidence = null, lease_id = null }) => { const l = lease_id ?? leases.get(id) ?? null; leases.delete(id); return call('POST', '/pipe/result', { id, outcome, reason, evidence, ...(l ? { lease_id: l } : {}) }); },
     // _SETTLEMENT_QUEUES_v1_ (coord docs/SETTLEMENT-QUEUES.md): the four queues, the public settle set, the outside settler's report
     queues: ({ chain, detail } = {}) => call('GET', `/pipe/queues${q({ chain, detail })}`),
     claimable: ({ chain, venue, limit } = {}) => call('GET', `/pipe/claimable${q({ chain, venue, limit })}`),
@@ -137,19 +157,28 @@ export function pipeClient({ base = PIPE_URL, fetchImpl = globalThis.fetch, toke
     matchWindow: (w) => call('POST', '/pipe/match/window', w),
     matchWindows: ({ limit } = {}) => call('GET', `/pipe/match/windows${q({ limit })}`),
     cancel: (id) => call('POST', `/pipe/cancel/${encodeURIComponent(id)}`, {}),
+    // _TWIG_ROWS_v1_ (coord coordpipe server.rs): the signed heads of every twig actor, and a browsable record twig's rows in signing order
+    twigHeads: () => call('GET', '/pipe/twigster/heads'),
+    twigRows: (actor, { twig, leaf, limit } = {}) => call('GET', `/pipe/twigs/${encodeURIComponent(actor)}/rows${q({ twig, leaf, limit })}`),
   };
 }
 
 /** the FAKE pipe: the state machine in memory. `now` is injectable (ms). */
 export function fakePipe({ now = () => Date.now() } = {}) {
   const rows = new Map(); const calls = []; const acks = []; const batches = []; const match = new Map(); const windows = new Map();
+  const firsts = new Map(); // _EDGE_FIRST_PAID_v1_: channel → the first paid line, as the pipe answers it
+  const certs = new Map(); const certRefOf = (c) => { const { sig, revoked, ...rest } = c ?? {}; return keccakHex(utf8Hex(canonical(rest))); }; // eslint-disable-line no-unused-vars
   const ok = (json) => ({ status: 200, ok: true, json });
   const bad = (status, error) => ({ status, ok: false, json: { ok: false, error } });
   const tick = (r) => { if (['queued', 'sent', 'delivered'].includes(r.state) && now() - Date.parse(r.envelope.created_at) > r.envelope.ttl_s * 1000) { r.state = 'lost'; r.lost_at = now(); r.history.push({ state: 'lost', at: now(), why: `no ${r.state === 'delivered' ? 'ack' : 'delivery'} within ttl` }); } };
   const drop = (r) => { const h = r.envelope.kind === 'settle' || r.envelope.kind === 'release' ? 'refund' : 'dead-letter'; r.state = 'dropped'; r.handler = h; r.history.push({ state: 'dropped', at: now(), handler: h }); };
   return {
-    kind: 'fake-pipe', calls, rows, acks, batches,
+    kind: 'fake-pipe', calls, rows, acks, batches, firsts,
+    async channelFirst(ch) { calls.push(['channelFirst', ch]); const f = firsts.get(ch); return f ? ok(f) : bad(404, 'no paid meter line named that edge channel'); },
     async health() { return ok({ ok: true, service: 'fake-pipe' }); },
+    /** _OPERATOR_CERT_v1_: the fake keeps a signed certificate by its ref and answers it (no issuer check: the real pipe verifies the issuer; vault-carrier.verifyCert does here) */
+    async putCert(c) { calls.push(['putCert', c?.actor]); if (c?.schema !== 'taifoon.turbine.cert.v1' || !c.sig) return bad(400, 'cert-pending'); const ref = certRefOf(c); certs.set(ref, c); return ok({ ok: true, ref }); },
+    async cert(ref) { const c = certs.get(String(ref).toLowerCase()); return c ? ok(c) : bad(404, 'no such certificate'); },
     async send(e) { calls.push(['send', e.id]); if (e.schema !== SCHEMA || !KINDS.includes(e.kind)) return bad(400, 'not an envelope'); if (e.agreement != null && agreementError(e.agreement)) return bad(400, `agreement: ${agreementError(e.agreement)}`); const carrier = carrierOf(e); if (!carrier) return bad(422, 'no carrier takes this envelope'); if (rows.has(e.id)) return ok({ id: e.id, state: rows.get(e.id).state, duplicate: true }); rows.set(e.id, { envelope: e, carrier, state: 'queued', attempts: 0, history: [{ state: 'queued', at: now() }], claimed_by: null, evidence: [] }); return ok({ id: e.id, state: 'queued', carrier, batch: null }); },
     async status(id) { const r = rows.get(id); if (!r) return bad(404, 'no such envelope'); tick(r); return ok({ id, state: r.state, carrier: r.carrier, attempts: r.attempts, history: r.history, evidence: r.evidence, handler: r.handler ?? null, batch: null }); },
     async inbox(who, { limit = 50 } = {}) { const out = [...rows.values()].filter((r) => (r.envelope.to.agent === who || r.envelope.to.venue === who) && ['sent', 'delivered'].includes(r.state)).slice(0, limit).map((r) => r.envelope); return ok({ who, envelopes: out }); },
@@ -174,7 +203,7 @@ export function fakePipe({ now = () => Date.now() } = {}) {
     async cancel(id) { calls.push(['cancel', id]); const r = rows.get(id); if (!r) return bad(404, 'no such envelope'); if (['acked', 'dropped', 'cancelled'].includes(r.state)) return bad(409, `the envelope is ${r.state}`); r.state = 'cancelled'; r.history.push({ state: 'cancelled', at: now() }); return ok({ id, state: 'cancelled' }); },
     async bundle(b) { calls.push(['bundle', b.envelopes?.length ?? 0, b.atomic]); if (b.schema !== 'taifoon.pipe.bundle.v1' || !Array.isArray(b.envelopes) || !b.envelopes.length) return bad(400, 'not a bundle'); const out = []; for (const e of b.envelopes) { const r = await this.send(e); if (!r.ok) { if (b.atomic) for (const id of out) rows.delete(id); return bad(r.status, `bundle refused at ${e.kind}: ${r.json?.error ?? r.status}`); } out.push(e.id); } batches.push({ bundle: out, atomic: b.atomic, priority: b.priority ?? null }); return ok({ ok: true, accepted: out, atomic: b.atomic }); },
     async stats() { const by = {}; for (const r of rows.values()) { tick(r); by[r.state] = (by[r.state] ?? 0) + 1; } return ok({ envelopes: rows.size, by_state: by }); },
-    async claim(carrier, { limit = 20, dry = false } = {}) { calls.push(['claim', carrier, dry]); const out = []; for (const r of rows.values()) { tick(r); if (r.carrier === carrier && (r.state === 'queued' || r.state === 'retried') && out.length < limit) { if (!dry) { r.state = 'sent'; r.claimed_by = carrier; r.attempts += 1; r.history.push({ state: 'sent', at: now(), carrier }); } out.push(r.envelope); } } return ok({ carrier, envelopes: out, dry }); },
+    async claim(carrier, { limit = 20, dry = false, agent = null } = {}) { calls.push(['claim', carrier, dry, agent]); const out = []; for (const r of rows.values()) { tick(r); if (r.carrier === carrier && (!agent || r.envelope?.to?.agent === agent) && (r.state === 'queued' || r.state === 'retried') && out.length < limit) { if (!dry) { r.state = 'sent'; r.claimed_by = carrier; r.attempts += 1; r.history.push({ state: 'sent', at: now(), carrier }); } out.push(r.envelope); } } return ok({ carrier, envelopes: out, dry }); },
     async result(id, { outcome, reason = null, evidence = null }) { calls.push(['result', id, outcome, reason]); const r = rows.get(id); if (!r) return bad(404, 'no such envelope'); if (evidence) r.evidence.push({ outcome, reason, evidence, at: now() }); if (outcome === 'delivered') { r.state = 'delivered'; r.history.push({ state: 'delivered', at: now(), reason }); } else if (outcome === 'deferred') { r.state = r.attempts >= r.envelope.max_attempts ? 'lost' : 'retried'; r.history.push({ state: r.state, at: now(), reason }); if (r.state === 'lost') drop(r); } else if (outcome === 'refused') { r.state = 'lost'; r.history.push({ state: 'lost', at: now(), reason }); drop(r); } else return bad(400, 'outcome is delivered | deferred | refused'); return ok({ id, state: r.state, handler: r.handler ?? null }); },
     /** the pass: fold every new leaf into one batch (the fake counts leaves; the real pipe builds the root) */
     pass() { const leaves = [...rows.values()].reduce((n, r) => n + r.history.length, 0); batches.push({ batch: batches.length + 1, leaves, at: now() }); return batches.at(-1); },

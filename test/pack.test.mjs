@@ -45,3 +45,10 @@ test('the packed tarball installs and every command runs outside the monorepo', 
     assert.ok(readdirSync(dir).length > 0, 'new --contracts wrote the starter');
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('the plugin carries the package\'s version: one install, one version', async () => {
+  const { readFileSync } = await import('node:fs');
+  const pkg = JSON.parse(readFileSync(join(CLI, 'package.json'), 'utf8'));
+  const plugin = JSON.parse(readFileSync(join(CLI, '.claude-plugin', 'plugin.json'), 'utf8'));
+  assert.equal(plugin.version, pkg.version);
+});

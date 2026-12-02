@@ -1,6 +1,6 @@
 // npm run deploy — step 3: put your agent on the layer. Builds the UNSIGNED register(agentURI) of an ERC-8004 identity
 // (POST /v1/assurance/call) and saves it to .coord/plan-register.json. Nothing is signed or sent here: sign it in your own
-// wallet, or hand it to kms-access with `npx @taifoon/cli act .coord/plan-register.json`.
+// wallet, or hand it to your signer with `npx @taifoon/cli act .coord/plan-register.json`.
 //   npm run deploy -- <agentURI> [--chain 36927]     (or AGENT_URI in .env.local; the devnet 36927 by default)
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
@@ -18,7 +18,7 @@ export async function deploy(argv = process.argv.slice(2), { out = (s) => proces
   const planDoc = { chainId: chain, calls: calls.map((c) => ({ to: c.to, data: c.data, value: c.value ?? '0', effect: c.effect ?? null })) };
   mkdirSync('.coord', { recursive: true }); writeFileSync('.coord/plan-register.json', JSON.stringify(planDoc, null, 2));
   for (const c of planDoc.calls) out(`unsigned on chain ${chain}: to ${c.to} · ${(c.data.length - 2) / 2} bytes${c.effect ? ` · ${c.effect}` : ''}`);
-  out('saved .coord/plan-register.json — sign it in your own wallet, or: npx @taifoon/cli act .coord/plan-register.json --project <your kms-access project>');
+  out('saved .coord/plan-register.json — sign it in your own wallet, or: npx @taifoon/cli act .coord/plan-register.json --project <your signer project>');
   out('then: npx @taifoon/cli register agent <chain>:<the id from the Registered event> --check');
   return 0;
 }

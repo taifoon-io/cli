@@ -5,13 +5,16 @@
     "resale/ports/genome.mjs": "7c7577d6a8fcf78ff6391a2caf3c85b3d9bbfdd8fb51b2868892716ffbceb6dc",
     "resale/ports/transition.mjs": "3caf2d66d0a8540b58d649d032b0b52a1a668274cb2e179c4440e055809a3643",
     "resale/ports/coord-lang/genome-keys.mjs": "1b50cbcc6d042041496707237c0dcd4a602e41871e9f6787fea88d22af5cccb4",
-    "resale/runtime/pipe-client.mjs": "d8211b1b8e110ff19080a2d591b09f5b935ca9c3edd1e13f43d8d20040fb8f05",
+    "resale/runtime/pipe-client.mjs": "35b9b1e19e34678c39e9a7876e8bb567b29d542bf14c60b7cb4a64b1743d9ac7",
+    "resale/runtime/pipe-peer.mjs": "fb6fcc9b1e286cdf3b2c4f1d24f1cacef122775d1eb64fbf6bfd6cb3a4fd649f",
     "resale/runtime/pipe-sealed.mjs": "0c7f8f8948328610e1a1a44686d39414dc96038b9298616a43ee156f94b40cfb",
     "resale/runtime/match-units.mjs": "987852f86ea5cdb2464ecac60fa3a965ba7317075be215cac778a4dd47ba9619",
-    "resale/runtime/coord-lang/match-terms.json": "ce1042d2db108a95ef387575baa30f801a4e44cece9683b19f6cd3563cfa18dc",
-    "resale/runtime/coord-lang/pipe.mjs": "18ea145baa4a9cd0515f6dc0586864d62fe44abb06e9f1d890b2b44c9817a5ad",
-    "resale/runtime/coord-lang/agreement.mjs": "ca1521e26daea78351cf59427c481ccb0087e22deb2b63863df563c369f445fe",
-    "resale/runtime/coord-lang/agreement.json": "e9a4de5a04692e6130953b38509abe5c4337f1684b2666d3ebd5c4e49adf81f1",
-    "addresses/keccak.mjs": "38f31c8f10db7bd6e8c1a0faebd444a0ceac6d419803ecc1ab864158854465eb"
+    "resale/runtime/coord-lang/pipe.mjs": "d338ad118dcd5b0449ab4d0895c1a7b7e085ee9bfad0c5644ee60caa4eba772e",
+    "resale/runtime/coord-lang/agreement.mjs": "736d6084ddce5ccb7749c43a1b8949f8aaf4b5ca534f32ce3d4729dc2c703189",
+    "resale/runtime/coord-lang/agreement.json": "a9c6e3bb7b36c31a4ff01d8edd0c2d9e56fea1346e2cd0d61ff2042216d2e2eb",
+    "resale/core/class-id.mjs": "d71182e3131af3b0913e6f913a978005f4ee714c8356c7a988f9078a73d8ef16",
+    "resale/runtime/coord-lang/class-aliases.json": "12f1d006a2357d03d415b2d0c41dd7af6f6cf18392322001755a5daa6099bf8e",
+    "resale/core/coord-lang/chain-kinds.json": "cd9f1919048de965fdeb00b83718d6c34daf89b949ab17b2734fb66ded28d9b2",
+    "addresses/keccak.mjs": "49989b33eaf4683fef68c26aa5637ba2864c4067a25e32c024d27e0af3791a11"
   }
 }

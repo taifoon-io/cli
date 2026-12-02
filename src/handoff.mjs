@@ -1,11 +1,13 @@
-// handoff — the only place an unsigned plan meets a key: it checks the plan and returns the kms-access command a human runs with a
-// live MFA session. It never signs, never sends, never spawns a process. `taifoon act <plan.json>` and the MCP tool act_handoff.
+// handoff — the only place an unsigned plan meets a key: it checks the plan and returns the command of the signer you named
+// (signer.command in config.json or TAIFOON_SIGNER; src/config.mjs signerOf) that a human runs with a live session. With no signer
+// named it returns the checked plan and no command: sign it in your own wallet. It never signs, never sends, never spawns a
+// process. `taifoon act <plan.json>` and the MCP tool act_handoff.
 const ADDR = /^0x[0-9a-fA-F]{40}$/;
 const DATA = /^0x([0-9a-fA-F]{2})*$/;
 export const WARMBED = 'https://warmbed.taifoon.dev/warmbed';
 
-/** plan = { to, data, value?, chainId } as a plan op answers it (a { calls: [...] } plan: its first call) */
-export async function handoff(args = {}) {
+/** plan = { to, data, value?, chainId } as a plan op answers it (a { calls: [...] } plan: its first call); deps.signer: the command */
+export async function handoff(args = {}, deps = {}) {
   let p = args.plan;
   if (typeof p === 'string') { try { p = JSON.parse(p); } catch { return { ok: false, executed: false, error: 'the plan is not JSON' }; } }
   if (p && Array.isArray(p.calls)) p = { chainId: p.chainId ?? p.chain_id, ...p.calls[0] };
@@ -21,7 +23,10 @@ export async function handoff(args = {}) {
   if (wei < 0n) return { ok: false, executed: false, error: 'value is negative' };
   const value = wei > 0n ? ` --value-wei ${wei.toString()}` : '';
   const rpc = `"$(curl -s '${WARMBED}/chain/${chainId}/rotation?need=call&n=1' | jq -r '.[0].url')"`;
-  return { ok: true, executed: false, chainId: Number(chainId), to: p.to, value: p.value ?? '0', data_bytes: (p.data.length - 2) / 2,
-    command: [`kms-access whoami        # an MFA session first; nothing below runs without one`, `kms-access send ${project} --chain ${chainId} --rpc ${rpc} --to ${p.to} --data ${p.data}${value}`],
-    note: 'a human with a live MFA session runs this, inside the project’s send cap; this tool signs nothing and runs nothing' };
+  const signer = deps.signer ?? null;
+  const head = { ok: true, executed: false, chainId: Number(chainId), to: p.to, value: p.value ?? '0', data_bytes: (p.data.length - 2) / 2, signer };
+  if (!signer) return { ...head, plan: { to: p.to, data: p.data, value: wei.toString(), chainId: Number(chainId) }, command: [], reason: 'no_signer' };
+  return { ...head,
+    command: [`${signer} whoami        # a session first; nothing below runs without one`, `${signer} send ${project} --chain ${chainId} --rpc ${rpc} --to ${p.to} --data ${p.data}${value}`],
+    note: 'a human with a live session runs this; this tool signs nothing and runs nothing' };
 }

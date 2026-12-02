@@ -1,6 +1,8 @@
 // A recorded layer: the /v1 answers one `taifoon up` walk read, keyed by "METHOD path [body]".
 import { readFileSync } from 'node:fs';
 
+/** the key of a recorded answer by its whole URL (test/record-chains.mjs: the layer and the chains' RPCs) */
+export const keyOfUrl = (url, init) => `${init?.method ?? 'GET'} ${url}${init?.body !== undefined ? ' ' + init.body : ''}`;
 export const keyOf = (path, init) => `${init?.method ?? 'GET'} ${path}${init?.body !== undefined ? ' ' + JSON.stringify(init.body) : ''}`;
 
 export function loadFixture(name) {

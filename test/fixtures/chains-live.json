@@ -1,0 +1,1323 @@
+{
+ "recorded_at": "2026-12-02T08:22:24.453Z",
+ "wall": "risk.address",
+ "runs": [
+  {
+   "network": "avalanche",
+   "quote": 0,
+   "prove": 0,
+   "block": 101970188
+  },
+  {
+   "network": "incentiv",
+   "quote": 0,
+   "prove": 0,
+   "block": 7116144
+  },
+  {
+   "network": "starknet",
+   "quote": 1,
+   "prove": 0,
+   "block": 18868928
+  },
+  {
+   "network": "arc",
+   "quote": 0,
+   "prove": 0,
+   "block": 34232442
+  }
+ ],
+ "responses": {
+  "GET https://coord.taifoon.dev/v1/x402/class/risk.address": {
+   "status": 402,
+   "json": {
+    "ok": false,
+    "code": "payment_required",
+    "error": "one risk.address answer is 0.001200 USDC, paid with x402 on Base",
+    "x402": {
+     "x402Version": 2,
+     "error": "Payment Required",
+     "resource": {
+      "url": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+      "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+      "mimeType": "application/json",
+      "serviceName": "Risk score for a wallet address",
+      "iconUrl": "https://www.taifoon.io/apple-touch-icon.png",
+      "tags": [
+       "security",
+       "ip",
+       "risk",
+       "sanction",
+       "aml"
+      ]
+     },
+     "accepts": [
+      {
+       "scheme": "exact",
+       "network": "eip155:8453",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:42161",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:5042",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0x3600000000000000000000000000000000000000",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:4663",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "Global Dollar",
+        "version": "1"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:143",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0x754704Bc059F8C67012fEd69BC8A327a5aafb603",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USDC",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "eip155:43114",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "name": "USD Coin",
+        "version": "2"
+       }
+      },
+      {
+       "scheme": "incentiv-eoa-tx",
+       "network": "eip155:24101",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 120,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {}
+      },
+      {
+       "scheme": "incentiv-userop",
+       "network": "eip155:24101",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+       "payTo": "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b",
+       "maxTimeoutSeconds": 120,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "entryPoint": "0x3eC61c5633BBD7Afa9144C6610930489736a72d4"
+       }
+      },
+      {
+       "scheme": "exact",
+       "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+       "amount": "1200",
+       "maxAmountRequired": "1200",
+       "asset": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "payTo": "GQcEn5pLcweo7qaiy3rDdsiUPiygygmFBaixNtNqhQVD",
+       "maxTimeoutSeconds": 300,
+       "resource": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+       "description": "A risk score for a wallet address on the chain you name. risk.address, sold by Taifoon: 1 seller behind this wall, the best-ranked one answers, paid per call with x402; Jev grades the answer after. Price 0.001200 USDC.",
+       "mimeType": "application/json",
+       "extra": {
+        "feePayer": "CjNFTjvBhbJJd2B5ePPMHRLx1ELZpa8dwQgGL727eKww"
+       }
+      }
+     ],
+     "extensions": {
+      "bazaar": {
+       "info": {
+        "input": {
+         "type": "http",
+         "method": "POST",
+         "bodyType": "json",
+         "body": {
+          "input": {
+           "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+           "chainId": 8453
+          }
+         }
+        },
+        "output": {
+         "type": "json",
+         "example": {
+          "ok": true,
+          "class": "risk.address",
+          "answer": "…the seller’s answer…",
+          "checks": {
+           "content": true
+          },
+          "sale": {
+           "id": "rs_…",
+           "payment_tx": "0x…"
+          }
+         }
+        }
+       },
+       "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+         "input": {
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string",
+            "const": "http"
+           },
+           "method": {
+            "type": "string",
+            "enum": [
+             "POST",
+             "PUT",
+             "PATCH"
+            ]
+           },
+           "bodyType": {
+            "type": "string",
+            "enum": [
+             "json",
+             "form-data",
+             "text"
+            ]
+           },
+           "body": {
+            "type": "object",
+            "properties": {
+             "input": {
+              "type": "object",
+              "properties": {
+               "address": {
+                "type": "string",
+                "description": "the 0x address"
+               },
+               "chainId": {
+                "type": "integer",
+                "description": "the chain the address is read on"
+               }
+              },
+              "required": [
+               "address",
+               "chainId"
+              ]
+             }
+            },
+            "required": [
+             "input"
+            ]
+           },
+           "queryParams": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "string"
+            }
+           },
+           "headers": {
+            "type": "object",
+            "additionalProperties": {
+             "type": "string"
+            }
+           }
+          },
+          "required": [
+           "type",
+           "method",
+           "bodyType",
+           "body"
+          ],
+          "additionalProperties": false
+         },
+         "output": {
+          "type": "object",
+          "properties": {
+           "type": {
+            "type": "string"
+           },
+           "example": {
+            "type": "object"
+           }
+          },
+          "required": [
+           "type"
+          ]
+         }
+        },
+        "required": [
+         "input"
+        ]
+       }
+      }
+     },
+     "facilitator_choice": {
+      "named_in": "accepted.extra.facilitator",
+      "networks": {
+       "eip155:8453": [
+        {
+         "id": "cdp",
+         "name": "coinbase",
+         "add_units": 0
+        },
+        {
+         "id": "payai",
+         "name": "payAI",
+         "add_units": 480
+        },
+        {
+         "id": "ultravioleta",
+         "name": "facilitator.ultravioletadao.xyz",
+         "add_units": 0
+        },
+        {
+         "id": "fluxa",
+         "name": "facilitator.fluxapay.xyz",
+         "add_units": 0
+        },
+        {
+         "id": "openfacilitator",
+         "name": "pay.openfacilitator.io",
+         "add_units": 0
+        }
+       ],
+       "eip155:42161": [
+        {
+         "id": "cdp",
+         "name": "coinbase",
+         "add_units": 0
+        },
+        {
+         "id": "payai",
+         "name": "payAI",
+         "add_units": 3640
+        },
+        {
+         "id": "ultravioleta",
+         "name": "facilitator.ultravioletadao.xyz",
+         "add_units": 0
+        }
+       ],
+       "eip155:43114": [
+        {
+         "id": "payai",
+         "name": "payAI",
+         "add_units": 5900
+        },
+        {
+         "id": "ultravioleta",
+         "name": "facilitator.ultravioletadao.xyz",
+         "add_units": 0
+        }
+       ]
+      }
+     },
+     "without_x402": {
+      "why": "x402 is settled on eip155:8453 (Base), eip155:42161 (Arbitrum One), eip155:5042 (Arc), eip155:4663 (Robinhood Chain), eip155:143 (Monad), eip155:43114 (Avalanche C-Chain), eip155:24101 (Incentiv), solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp (Solana): pay the entry of the network you hold the dollar token on. A key with a balance is the other way to pay, the same price on any of them.",
+      "settles_x402": [
+       "eip155:8453",
+       "eip155:42161",
+       "eip155:5042",
+       "eip155:4663",
+       "eip155:143",
+       "eip155:43114",
+       "eip155:24101",
+       "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp"
+      ],
+      "direct": {
+       "chains": [
+        "eip155:8453 (Base, USDC)",
+        "eip155:42161 (Arbitrum One, USDC)",
+        "eip155:5042 (Arc, USDC)",
+        "eip155:4663 (Robinhood Chain, USDG)",
+        "eip155:143 (Monad, USDC)",
+        "eip155:43114 (Avalanche C-Chain, USDC)"
+       ],
+       "quote": "GET https://www.taifoon.io/v1/access/quote?usdc=1&chainId=<id> with X-API-Key (POST /v1/register for one), then POST /v1/access/topup { tx, signature, chainId }",
+       "for_a_person": "https://www.taifoon.io/plans",
+       "then": "send the same request with X-API-Key: it is paid from the balance at the same price"
+      }
+     }
+    },
+    "extensions": {
+     "bazaar": {
+      "info": {
+       "input": {
+        "type": "http",
+        "method": "POST",
+        "bodyType": "json",
+        "body": {
+         "input": {
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "chainId": 8453
+         }
+        }
+       },
+       "output": {
+        "type": "json",
+        "example": {
+         "ok": true,
+         "class": "risk.address",
+         "answer": "…the seller’s answer…",
+         "checks": {
+          "content": true
+         },
+         "sale": {
+          "id": "rs_…",
+          "payment_tx": "0x…"
+         }
+        }
+       }
+      },
+      "schema": {
+       "$schema": "https://json-schema.org/draft/2020-12/schema",
+       "type": "object",
+       "properties": {
+        "input": {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string",
+           "const": "http"
+          },
+          "method": {
+           "type": "string",
+           "enum": [
+            "POST",
+            "PUT",
+            "PATCH"
+           ]
+          },
+          "bodyType": {
+           "type": "string",
+           "enum": [
+            "json",
+            "form-data",
+            "text"
+           ]
+          },
+          "body": {
+           "type": "object",
+           "properties": {
+            "input": {
+             "type": "object",
+             "properties": {
+              "address": {
+               "type": "string",
+               "description": "the 0x address"
+              },
+              "chainId": {
+               "type": "integer",
+               "description": "the chain the address is read on"
+              }
+             },
+             "required": [
+              "address",
+              "chainId"
+             ]
+            }
+           },
+           "required": [
+            "input"
+           ]
+          },
+          "queryParams": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "string"
+           }
+          },
+          "headers": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "string"
+           }
+          }
+         },
+         "required": [
+          "type",
+          "method",
+          "bodyType",
+          "body"
+         ],
+         "additionalProperties": false
+        },
+        "output": {
+         "type": "object",
+         "properties": {
+          "type": {
+           "type": "string"
+          },
+          "example": {
+           "type": "object"
+          }
+         },
+         "required": [
+          "type"
+         ]
+        }
+       },
+       "required": [
+        "input"
+       ]
+      }
+     }
+    },
+    "terms": {
+     "price_units": "1200",
+     "fee_units": "1200",
+     "payout_units": "0"
+    },
+    "behind": {
+     "sellers": 1,
+     "outside_held": 0,
+     "record": {
+      "n": 252,
+      "pass": 251,
+      "jev_n": 12,
+      "jev_pass": 1
+     },
+     "graded_by": "Jev",
+     "assurance": {
+      "quote": {
+       "chain_id": 8453,
+       "price_units": "1200",
+       "covered": false,
+       "reason": "BELOW_MIN_PRICE",
+       "deposit_units": "2400",
+       "premium_units": "0",
+       "cover_cap_units": "0",
+       "compensation_units": "1200",
+       "record": {
+        "correct": 251,
+        "incorrect": 1
+       }
+      }
+     },
+     "words": "1 seller behind this wall, 251 of 252 checked answers passed; the best-ranked one answers each call. Jev grades each delivery after it. assured: the seller deposits 0.0024 USDC and a failed job pays the buyer back up to 0.0012 USDC; no pool cover at this price (BELOW_MIN_PRICE; jev-wilson quoteEconomy on chain 8453)."
+    },
+    "settle": {
+     "direct": true,
+     "assured": {
+      "action": "demand",
+      "why": "the same work, escrowed on the assurance hook and graded before the seller is paid (the paid demand)",
+      "http": {
+       "method": "POST",
+       "url": "https://coord.taifoon.dev/v1/demands"
+      },
+      "body": {
+       "class": "risk.address",
+       "input": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "chainId": 8453
+       },
+       "pay": "x402"
+      }
+     }
+    },
+    "next_step": {
+     "action": "retry",
+     "why": "this answer is sold per call: pay 0.0012 USDC with x402 on eip155:8453, eip155:42161, eip155:5042, eip155:4663, eip155:143, eip155:43114, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, eip155:24101 and send the same request again with the PAYMENT-SIGNATURE (or X-PAYMENT) header",
+     "http": {
+      "method": "POST",
+      "url": "https://coord.taifoon.dev/v1/x402/class/risk.address",
+      "body": {
+       "input": {
+        "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "chainId": 8453
+       }
+      },
+      "header": "PAYMENT-SIGNATURE"
+     },
+     "price": {
+      "amount": "0.0012",
+      "currency": "USDC",
+      "per": "call",
+      "chain": 8453
+     },
+     "docs": "https://www.taifoon.io/docs/x402-gateway",
+     "evaluator": "/v1/judge/evaluator",
+     "also": [
+      {
+       "action": "use_instead",
+       "why": "the same work, escrowed on the assurance hook and graded before the seller is paid (the paid demand)",
+       "http": {
+        "method": "POST",
+        "url": "https://coord.taifoon.dev/v1/demands",
+        "body": {
+         "class": "risk.address",
+         "input": {
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "chainId": 8453
+         },
+         "pay": "x402"
+        }
+       },
+       "evaluator": "/v1/judge/evaluator"
+      },
+      {
+       "action": "buy_plan",
+       "why": "the Builder plan (99 USDC for 30 days) covers 110 USDC of metered use on /v1; a resold answer stays per call",
+       "http": {
+        "method": "GET",
+        "url": "https://coord.taifoon.dev/v1/access/plan"
+       },
+       "plan": {
+        "name": "builder",
+        "url": "https://coord.taifoon.dev/v1/access/plan",
+        "price_usdc": 99,
+        "period_days": 30
+       },
+       "price": {
+        "amount": "99",
+        "currency": "USDC",
+        "per": "30 days",
+        "chain": 8453
+       }
+      }
+     ]
+    },
+    "message": "one risk.address answer is 0.001200 USDC, paid with x402 on Base",
+    "hint": "this answer is sold per call: pay 0.0012 USDC with x402 on eip155:8453, eip155:42161, eip155:5042, eip155:4663, eip155:143, eip155:43114, solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, eip155:24101 and send the same request again with the PAYMENT-SIGNATURE (or X-PAYMENT) header"
+   }
+  },
+  "GET https://coord.taifoon.dev/v1/root/proof/43114/101970188": {
+   "status": 200,
+   "json": {
+    "block_hash": "0xb9919591ac6cad956692796fb0c5a7dade4730e274cc7bd76f5719d6caa4747e",
+    "block_number": 101970188,
+    "block_siblings": [
+     "0xb42b53fa89036886c998daf5f0ec66f3dc8618ac00e4d1e43f36ecf5a865b532",
+     "0x84bae1d177b36b0fc6db1afcdfb5aa43f4eb0dba884727587abd03d6aa76aff9",
+     "0x01f8c1558a682a36c5192105d299831af418aba30eaac08f266c4e8ca8f09b6a",
+     "0xdd817c1b5c16e89f89ee50abdc49fa98bcde1d395b7547e86e7f088059334796",
+     "0x39af9552f4cd49c5d1778e83f4e2e8f4502cccf0af36e486fbc32d2e4a41186b",
+     "0x713b063c4d2f286eb7fc590ed9c19de489dde0f6104e341c4bf62344bbf1a24b",
+     "0x8584070db70d4d1c5ade1db4eb75643782fd7b8a852fc9909bb46765cdb70ffb",
+     "0xb544333cfd9d3d8573a8259f2ae808b9a07db7fca1ee598194d66d45ca0de28d",
+     "0xc3621a02b6b3b4d8d8ccaf7c1ccdf0e75b79b4231cc52b9b0989c8dbe692d7ab",
+     "0x76531a641800f1191a53239d187d1e2ef5ec69be7cd65da363b4e82ddbee240d",
+     "0x94445c6580cfaa731324a9a105db39d65c256d8776fcf2af47dab7651e958823"
+    ],
+    "chain_id": 43114,
+    "has_stored_proof": false,
+    "leaf_offset": 268,
+    "mini_mmr_root": "0xf44d9317431919c231dbd0a3c2f500609945c3375fc56d08613fe299e05e818d",
+    "network_id": 106,
+    "proof_depth": 11,
+    "twig_index": 49790,
+    "twig_mmr_siblings": [
+     "0xf44d9317431919c231dbd0a3c2f500609945c3375fc56d08613fe299e05e818d"
+    ],
+    "twig_root": "0x8979a656067fcf3d6cd586c17b307f15627ee824c7091c48720d44dc0c89cceb",
+    "twig_size": 2048
+   }
+  },
+  "GET https://coord.taifoon.dev/v1/rpc/43114": {
+   "status": 200,
+   "json": {
+    "ok": true,
+    "at": "2026-12-02T08:18:53.478Z",
+    "chain": 43114,
+    "name": "Avalanche C-Chain",
+    "source": "warmbed",
+    "healthy": true,
+    "best": "https://avalanche-c-chain-rpc.publicnode.com",
+    "best_logs": "https://avalanche-c-chain-rpc.publicnode.com",
+    "call": [
+     {
+      "url": "https://avalanche-c-chain-rpc.publicnode.com",
+      "status": "Excellent",
+      "health_score": 99.8301791753616,
+      "success_rate": 0.9957544793840397,
+      "avg_latency_ms": 49,
+      "p95_latency_ms": 61,
+      "logs_span_ok": 10000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:17:10.000Z"
+     },
+     {
+      "url": "https://api.avax.network/ext/bc/C/rpc",
+      "status": "Excellent",
+      "health_score": 93.25523281314264,
+      "success_rate": 0.8313808203285662,
+      "avg_latency_ms": 35,
+      "p95_latency_ms": 48,
+      "logs_span_ok": 0,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:18:10.000Z"
+     },
+     {
+      "url": "https://avalanche.drpc.org",
+      "status": "Good",
+      "health_score": 76.48622866595448,
+      "success_rate": 0.9121557166488622,
+      "avg_latency_ms": 151,
+      "p95_latency_ms": 205,
+      "logs_span_ok": 0,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:18:10.000Z"
+     }
+    ],
+    "logs": [
+     {
+      "url": "https://avalanche-c-chain-rpc.publicnode.com",
+      "status": "Excellent",
+      "health_score": 99.8301791753616,
+      "success_rate": 0.9957544793840397,
+      "avg_latency_ms": 49,
+      "p95_latency_ms": 61,
+      "logs_span_ok": 10000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:17:10.000Z"
+     }
+    ],
+    "gateway": "https://coord.taifoon.dev/gw/rpc/43114",
+    "rotation": "https://coord.taifoon.dev/v1/rpc/43114",
+    "warmbed": "https://grid.taifoon.dev/warmbed/chain/43114/rotation",
+    "fallback": [
+     "https://api.avax.network/ext/bc/C/rpc",
+     "https://avalanche-c-chain-rpc.publicnode.com",
+     "https://avalanche.drpc.org"
+    ],
+    "get_key": {
+     "free": true,
+     "why": "a free key in one call (no payment, nothing signed): send it as X-API-Key for its own budget on /v1/demands, /gw/rpc, /gw/mcp and /v1/agents/register",
+     "http": {
+      "method": "POST",
+      "url": "https://coord.taifoon.dev/v1/register",
+      "body": {},
+      "optional": {
+       "wallet_address": "0x… a label for your tenant; nothing is signed"
+      }
+     },
+     "mcp": {
+      "server": "https://coord.taifoon.dev/mcp",
+      "tool": "taifoon_register",
+      "arguments": {}
+     },
+     "cli": "npx @taifoon/cli login --free",
+     "quickstart": "https://coord.taifoon.dev/v1/quickstart"
+    }
+   }
+  },
+  "POST https://avalanche-c-chain-rpc.publicnode.com {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_getBlockByNumber\",\"params\":[\"0x613f10c\",false]}": {
+   "status": 200,
+   "json": {
+    "jsonrpc": "2.0",
+    "result": {
+     "baseFeePerGas": "0x1bf08eb00",
+     "blobGasUsed": "0x0",
+     "blockExtraData": "0x",
+     "blockGasCost": "0x0",
+     "difficulty": "0x1",
+     "excessBlobGas": "0x0",
+     "extDataGasUsed": "0x0",
+     "extDataHash": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+     "extraData": "0x000000000000",
+     "gasLimit": "0x4c4b400",
+     "gasUsed": "0x10865",
+     "hash": "0xb9919591ac6cad956692796fb0c5a7dade4730e274cc7bd76f5719d6caa4747e",
+     "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "minDelayExcess": "0x68d13a",
+     "minPriceExponent": "0x83378b98482090ea",
+     "miner": "0x0100000000000000000000000000000000000000",
+     "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "nonce": "0x0000000000000000",
+     "number": "0x613f10c",
+     "parentBeaconBlockRoot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "parentHash": "0xb1a52e7331976c6f053523da49bb3bdaae42fbab204d36ab465ba97c94e8cfe9",
+     "receiptsRoot": "0x9faca129cd4d0a41abf79338bfad1dad21120b17a4e7e7bb79c172096f44f821",
+     "settledExcess": "0x1d7a5f397",
+     "settledGasNumerator": "0x2eeddb",
+     "settledGasUnix": "0x6b0fcad2",
+     "settledHeight": "0x613f105",
+     "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+     "size": "0x337",
+     "stateRoot": "0xdabc7fb7c5076f67050e6e90bbd00a4716ceb445f5795659a63ca02123a68834",
+     "targetExponent": "0x2c5c860",
+     "timestamp": "0x6b0fcad8",
+     "timestampMilliseconds": "0x1a235b05bc2",
+     "totalDifficulty": "0x0",
+     "transactions": [
+      "0x4c2742da443260f0ee8eda93018dc47eb581412683466b1b74d5c80e61c652b2"
+     ],
+     "transactionsRoot": "0xe07e66cf2a829e96971893ebaa50641a3ebd6773edcf50329df5eb2afb53ab83",
+     "uncles": []
+    },
+    "id": 1
+   }
+  },
+  "GET https://coord.taifoon.dev/v1/root/proof/24101/7116144": {
+   "status": 200,
+   "json": {
+    "block_hash": "0x6692d3a3765399f4903a1b1e568ef767476ef762f69bdd17d91d407616550676",
+    "block_number": 7116144,
+    "block_siblings": [
+     "0x3f5631aa9c6b6c1709b3e60c7d436980ec2f577a4303ac9d88bbe5665f578d9b",
+     "0xc3a6fc80ef3968030bec887e66c0acd6183deff64ccbb6f7efc8a86fd53f7470",
+     "0x088d4643817d7ee60799d85bdefc3d92664f0d65a9f8c08471e6311db02ab331",
+     "0x6daac00cd12009ca5a6222e86376e7be58b680add3573530bb01fa4bfd1991a6",
+     "0x92ef379711976a8a81e9ef79912bdc9a2507c0419c12fc92c802237530377b37",
+     "0xb30f13e5f8dca121e6fda8721df3dfa6b3c75df876eae471783b413624682d8e",
+     "0x625dc76055a5f2360f8a3cb5a70fc037f81a657716e4cd682024a71a45e0e046",
+     "0x352b2a628334a7248caf305c19bb228d92c75a32cb6505814c531a10b3880c53",
+     "0x7df624d90974ff4683d9316be3c118c507c514943f16ba45af7e89bf3d380dd9",
+     "0x52ac844e333838685ac564a9e16b4602540e94ff3d5f88459d81106b05c62823",
+     "0x4038de774017fc796ece4392ca589b638b7c6096270ff34f8cfdfb8aba5d0b7c"
+    ],
+    "chain_id": 24101,
+    "has_stored_proof": false,
+    "leaf_offset": 1392,
+    "mini_mmr_root": "0x984895aab859d37db2cb11363f05f7a6bbf7612ee9a1f8c679502aa875f70f40",
+    "network_id": 37,
+    "proof_depth": 11,
+    "twig_index": 3474,
+    "twig_mmr_siblings": [
+     "0x984895aab859d37db2cb11363f05f7a6bbf7612ee9a1f8c679502aa875f70f40"
+    ],
+    "twig_root": "0x54fb750681f168cfd7f6c2dd1b80910b7ebb87bc62dba83920cce4085addfbbc",
+    "twig_size": 2048
+   }
+  },
+  "GET https://coord.taifoon.dev/v1/rpc/24101": {
+   "status": 200,
+   "json": {
+    "ok": true,
+    "at": "2026-12-02T08:18:56.957Z",
+    "chain": 24101,
+    "name": null,
+    "source": "warmbed",
+    "healthy": true,
+    "best": "https://rpc-archive.incentiv.io",
+    "best_logs": "https://rpc-archive.incentiv.io",
+    "call": [
+     {
+      "url": "https://rpc-archive.incentiv.io",
+      "status": "Excellent",
+      "health_score": 99.99762584035359,
+      "success_rate": 0.9999406460088398,
+      "avg_latency_ms": 52,
+      "p95_latency_ms": 101,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:18:10.000Z"
+     },
+     {
+      "url": "https://rpc.incentiv.io",
+      "status": "Excellent",
+      "health_score": 99.9973668544214,
+      "success_rate": 0.9999341713605349,
+      "avg_latency_ms": 48,
+      "p95_latency_ms": 70,
+      "logs_span_ok": 10000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:18:10.000Z"
+     }
+    ],
+    "logs": [
+     {
+      "url": "https://rpc-archive.incentiv.io",
+      "status": "Excellent",
+      "health_score": 99.99762584035359,
+      "success_rate": 0.9999406460088398,
+      "avg_latency_ms": 52,
+      "p95_latency_ms": 101,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:18:10.000Z"
+     },
+     {
+      "url": "https://rpc.incentiv.io",
+      "status": "Excellent",
+      "health_score": 99.9973668544214,
+      "success_rate": 0.9999341713605349,
+      "avg_latency_ms": 48,
+      "p95_latency_ms": 70,
+      "logs_span_ok": 10000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:18:10.000Z"
+     }
+    ],
+    "gateway": "https://coord.taifoon.dev/gw/rpc/24101",
+    "rotation": "https://coord.taifoon.dev/v1/rpc/24101",
+    "warmbed": "https://grid.taifoon.dev/warmbed/chain/24101/rotation",
+    "fallback": [],
+    "get_key": {
+     "free": true,
+     "why": "a free key in one call (no payment, nothing signed): send it as X-API-Key for its own budget on /v1/demands, /gw/rpc, /gw/mcp and /v1/agents/register",
+     "http": {
+      "method": "POST",
+      "url": "https://coord.taifoon.dev/v1/register",
+      "body": {},
+      "optional": {
+       "wallet_address": "0x… a label for your tenant; nothing is signed"
+      }
+     },
+     "mcp": {
+      "server": "https://coord.taifoon.dev/mcp",
+      "tool": "taifoon_register",
+      "arguments": {}
+     },
+     "cli": "npx @taifoon/cli login --free",
+     "quickstart": "https://coord.taifoon.dev/v1/quickstart"
+    }
+   }
+  },
+  "POST https://rpc-archive.incentiv.io {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_getBlockByNumber\",\"params\":[\"0x6c9570\",false]}": {
+   "status": 200,
+   "json": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "baseFeePerGas": "0x1d71e45fe600",
+     "difficulty": "0x1087914",
+     "extraData": "0xd983010b0d846765746889676f312e32322e3132856c696e75784b4c7ea660a23c1b27680831c15d021d645037c7e805b5360bdff308b2047c3761f6bd872ea3de9f84b6366d195c7a59d7feccbe3694879427609270c105795f00",
+     "gasLimit": "0x1c9c380",
+     "gasUsed": "0x0",
+     "hash": "0x6692d3a3765399f4903a1b1e568ef767476ef762f69bdd17d91d407616550676",
+     "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+     "miner": "0xce3cc056a1dff0c9322c4b223e59e963ae18e65b",
+     "mixHash": "0xeaf85b101b892384f6a5d526813949ea638f6e93aff69bdcefde507e3dd3afd2",
+     "nonce": "0x1a239358044e1331",
+     "number": "0x6c9570",
+     "parentHash": "0xfea9fcab856129cfd269ba9d98da7f891588003b612f5619d71b8e548f99c1f0",
+     "receiptsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+     "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+     "size": "0x267",
+     "stateRoot": "0x075737d8caf980242909f7d6b4fbc3fe161d9d7b469dc5464fb38022c7376573",
+     "timestamp": "0x6b0fa897",
+     "totalDifficulty": "0x8be65c3e000ce",
+     "transactions": [],
+     "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+     "uncles": []
+    }
+   }
+  },
+  "GET https://coord.taifoon.dev/v1/root/proof/1000007/18868928": {
+   "status": 200,
+   "json": {
+    "block_hash": "0x035e60aaa040d638c12996675008324c5d50999bf12cc979d107ff33ef5c0575",
+    "block_number": 18868928,
+    "block_siblings": [
+     "0x070c7e726eb26cdfa87685dd41bb7feba52a399384a19562498c9b2df9203c17",
+     "0x4532c5a55a7dcc7cce4388a2746e643111f10210893d9794defc65ac1b8dfad5",
+     "0x8d76707f8ae0797002e56066d5476c6873df67621841e8332438c130952c3d7a",
+     "0x6a5c3a8e8209b7d1a68ab0be77ef28de0301e1a53796e232bed32238d90fd913",
+     "0x56585d7679af0e5cf2d3acd8c120949b27196791d35c216f4ab8ad678651d27c",
+     "0x64a63dd0b56bac21f756a2d3a6a3dfc4454c0e41253b20afa10c6e6614273776",
+     "0x39c180534d8e6da9512f3ba52843f2985019467bf7e99d9fd3759ce4ebf088d7",
+     "0x893d7111430eb91b3156b81eee87188f4eadb9db8abe518e03f8d8bb8b0b3104",
+     "0x1ea0d19945acadb6610393cc538bd7d06d2becee51bb62bc780f53da9706cf5e",
+     "0x71ff4f0585b1543c9fdebac711234e01bea726cb71f1219a47891c551364b69f",
+     "0xced0361b464caefc4c5a98b8158bd2957cdad20f74fec474954316ae9ab4c4af"
+    ],
+    "chain_id": 1000007,
+    "has_stored_proof": false,
+    "leaf_offset": 704,
+    "network_id": 71,
+    "proof_depth": 11,
+    "twig_index": 9213,
+    "twig_mmr_siblings": [],
+    "twig_root": "0x482490e58a2d1fc70f0002281a96921aabf289785dd97af2c3cb5c3ab538f410",
+    "twig_size": 2048
+   }
+  },
+  "POST https://starknet-rpc.publicnode.com {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"starknet_getBlockWithTxHashes\",\"params\":{\"block_id\":{\"block_number\":18868928}}}": {
+   "status": 200,
+   "json": {
+    "jsonrpc": "2.0",
+    "result": {
+     "status": "ACCEPTED_ON_L2",
+     "block_hash": "0x35e60aaa040d638c12996675008324c5d50999bf12cc979d107ff33ef5c0575",
+     "parent_hash": "0x4fcb81a45e048bbd2f3c4b87426db291211a716343a6bd79671777c0e5bfb5a",
+     "block_number": 18868928,
+     "new_root": "0x383faf0f6704dc7d8b81a4b0dce3264b24b7f84e99151600b12050f5ef79277",
+     "timestamp": 1796198627,
+     "sequencer_address": "0x1176a1bd84444c89232ec27754698e5d2e7e1a7f1539f12027f28b23ec9f3d8",
+     "l1_gas_price": {
+      "price_in_wei": "0x3ec314a1",
+      "price_in_fri": "0x3b3b3aaf2287"
+     },
+     "l1_data_gas_price": {
+      "price_in_wei": "0x655c5",
+      "price_in_fri": "0x5fa898067"
+     },
+     "l1_da_mode": "BLOB",
+     "starknet_version": "0.14.4",
+     "l2_gas_price": {
+      "price_in_wei": "0x7fecb",
+      "price_in_fri": "0x78ba6ff2e"
+     },
+     "transaction_commitment": "0x2dde38a255b1bc6d22d19a1c3e9cf38a56be58dcaeff7d2cb0789b1612ff4e9",
+     "event_commitment": "0x7fc6d7073c7124306c5a268835333febc10e53c3df3e089ceffb1df60d250d9",
+     "receipt_commitment": "0x41c6e94585af6f20dbf7bd524c2adaedd019fc7b1d9b5cf7b4d7373c920c8d9",
+     "state_diff_commitment": "0x6a94080f4cc69c5c67623cbdde067eaee0b99ea61057f335fe99f4a84aded52",
+     "event_count": 49,
+     "transaction_count": 9,
+     "state_diff_length": 40,
+     "transactions": [
+      "0xf32f5b5313cb1c5191bbc28b7da6f06a4addd4cdfc46cf12a5acfd1ebbcad5",
+      "0x48e9b565d940a0a78d8bc612bea1af29c287f8d87feee40c653278945ab5495",
+      "0x26212864a44f83ec8cf68d5f7ca2cad1394ce61f1af5a1ef454843796890e8a",
+      "0x7739b9b7a59a016654cf45bcdb2b58e39ded637d49b8c2d46741a1693a28121",
+      "0x71d7deed1ee64043e2e26dbaa3e4b859ff58b6942d6c05942b569dba624b36e",
+      "0x2951323d4c7756be0a2e6f0bde33fe6c6a18a111add46f2c8629a32d7678422",
+      "0x5fe88ab2a0d0c0e5559d1de0c4f7742a46469c90bcbc071fb49aeedc1022b3",
+      "0x63fb5e346ba87c6aba7dbcbf9b2e5fdabb5a9316b2bdec7d957af064036f2e6",
+      "0x4b773d582a063716e73ceb11991a3c4e478e40a7a2f272cc8e70112a100d4d5"
+     ]
+    },
+    "id": 1
+   }
+  },
+  "GET https://coord.taifoon.dev/v1/root/proof/5042/34232442": {
+   "status": 200,
+   "json": {
+    "block_hash": "0xbb8ad59b450ad55e0a765e00e29a0c9777c11a31672d5b0330b5da150bdd1b32",
+    "block_number": 34232442,
+    "block_siblings": [
+     "0xab6c12739b734edf889583245f21d52f93273faeb41c9a7f2931716a42303c2c",
+     "0x845533be8e0fa907eb35e703050857536fc798b8079b3455e626e7a01df6a8af",
+     "0x195b7d8a6b5257dee81de821f3359d8d36234ec3edc7d662b225709b4046f410",
+     "0xd40771769b9ed829f629376e5a6aa4880dd33cd814567967bd06e779e80d40a6",
+     "0x75d5aa721532ddf148efd86373a5a821c8c028ba747c2f4e891118e92da9eb69",
+     "0xd7d7afe80cc6de745d75ce27e96b37ed17a6af40436e7debfe182ae490612f6a",
+     "0x5b9920302453963006190e649a14a203da3fbc47b3165899e3fda503fb2a33ed",
+     "0x842611e5b0ccb3f78b30d6567b4693e182d92cfb5ef7b837bf12c59a696e5e19",
+     "0xc2c67cf43263abdba0e63eab9ea67443d0151dca08c54ac285896d1434d92e04",
+     "0xbb829facd98f883d8557307fadc937a772344cfd14660a20c6f5eabf11e5168b",
+     "0x4affc871e2ee26e0d04849fbb788e3287e35a9f61b6d48e30ecec5fe4f1284f5"
+    ],
+    "chain_id": 5042,
+    "has_stored_proof": false,
+    "leaf_offset": 122,
+    "mini_mmr_root": "0x9c14fe41440d98aa9db0e293cbf4195cd964a08d9419ec0fc584196b24ebe1ca",
+    "network_id": 178,
+    "proof_depth": 11,
+    "twig_index": 16715,
+    "twig_mmr_siblings": [
+     "0x9c14fe41440d98aa9db0e293cbf4195cd964a08d9419ec0fc584196b24ebe1ca"
+    ],
+    "twig_root": "0x320fb3b84a5aee56f9432015c6c94968f2cd77eb7bdadf33d8472392341db1e1",
+    "twig_size": 2048
+   }
+  },
+  "GET https://coord.taifoon.dev/v1/rpc/5042": {
+   "status": 200,
+   "json": {
+    "ok": true,
+    "at": "2026-12-02T08:09:17.792Z",
+    "chain": 5042,
+    "name": "Arc",
+    "source": "warmbed",
+    "healthy": true,
+    "best": "https://rpc.quicknode.mainnet.arc.io",
+    "best_logs": "https://rpc.quicknode.mainnet.arc.io",
+    "call": [
+     {
+      "url": "https://rpc.quicknode.mainnet.arc.io",
+      "status": "Excellent",
+      "health_score": 99.99888983342578,
+      "success_rate": 0.9999722458356444,
+      "avg_latency_ms": 40,
+      "p95_latency_ms": 48,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://rpc.blockdaemon.mainnet.arc.io",
+      "status": "Excellent",
+      "health_score": 99.99824547030795,
+      "success_rate": 0.9999561367576988,
+      "avg_latency_ms": 49,
+      "p95_latency_ms": 120,
+      "logs_span_ok": 10000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://rpc.drpc.mainnet.arc.io",
+      "status": "Excellent",
+      "health_score": 99.99507061970203,
+      "success_rate": 0.9998767654925508,
+      "avg_latency_ms": 40,
+      "p95_latency_ms": 51,
+      "logs_span_ok": 0,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://rpc.beamrpc.com",
+      "status": "Excellent",
+      "health_score": 99.96356687072847,
+      "success_rate": 0.9990891717682117,
+      "avg_latency_ms": 135,
+      "p95_latency_ms": 161,
+      "logs_span_ok": 1000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://arc-rpc.publicnode.com",
+      "status": "Excellent",
+      "health_score": 99.93207326409453,
+      "success_rate": 0.9983018316023632,
+      "avg_latency_ms": 50,
+      "p95_latency_ms": 65,
+      "logs_span_ok": 2000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://rpc.mainnet.arc.io",
+      "status": "Good",
+      "health_score": 89.99887926834623,
+      "success_rate": 0.9999719817086558,
+      "avg_latency_ms": 43,
+      "p95_latency_ms": 50,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://arc.drpc.org",
+      "status": "Good",
+      "health_score": 79.99076565491646,
+      "success_rate": 0.9997691413729114,
+      "avg_latency_ms": 53,
+      "p95_latency_ms": 69,
+      "logs_span_ok": 0,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://arc.gateway.tenderly.co",
+      "status": "Fair",
+      "health_score": 64.73855641552126,
+      "success_rate": 0.6184639103880314,
+      "avg_latency_ms": 48,
+      "p95_latency_ms": 93,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:05:56.000Z"
+     }
+    ],
+    "logs": [
+     {
+      "url": "https://rpc.quicknode.mainnet.arc.io",
+      "status": "Excellent",
+      "health_score": 99.99888983342578,
+      "success_rate": 0.9999722458356444,
+      "avg_latency_ms": 40,
+      "p95_latency_ms": 48,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://rpc.blockdaemon.mainnet.arc.io",
+      "status": "Excellent",
+      "health_score": 99.99824547030795,
+      "success_rate": 0.9999561367576988,
+      "avg_latency_ms": 49,
+      "p95_latency_ms": 120,
+      "logs_span_ok": 10000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://arc-rpc.publicnode.com",
+      "status": "Excellent",
+      "health_score": 99.93207326409453,
+      "success_rate": 0.9983018316023632,
+      "avg_latency_ms": 50,
+      "p95_latency_ms": 65,
+      "logs_span_ok": 2000,
+      "archive": false,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://rpc.mainnet.arc.io",
+      "status": "Good",
+      "health_score": 89.99887926834623,
+      "success_rate": 0.9999719817086558,
+      "avg_latency_ms": 43,
+      "p95_latency_ms": 50,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:09:10.000Z"
+     },
+     {
+      "url": "https://arc.gateway.tenderly.co",
+      "status": "Fair",
+      "health_score": 64.73855641552126,
+      "success_rate": 0.6184639103880314,
+      "avg_latency_ms": 48,
+      "p95_latency_ms": 93,
+      "logs_span_ok": 10000,
+      "archive": true,
+      "in_backoff": false,
+      "last_probe_at": "2026-12-02T08:05:56.000Z"
+     }
+    ],
+    "gateway": "https://coord.taifoon.dev/gw/rpc/5042",
+    "rotation": "https://coord.taifoon.dev/v1/rpc/5042",
+    "warmbed": "https://grid.taifoon.dev/warmbed/chain/5042/rotation",
+    "fallback": [
+     "https://rpc.mainnet.arc.io",
+     "https://rpc.quicknode.mainnet.arc.io",
+     "https://rpc.blockdaemon.mainnet.arc.io",
+     "https://arc.gateway.tenderly.co",
+     "https://rpc.drpc.mainnet.arc.io",
+     "https://arc.drpc.org",
+     "https://arc-rpc.publicnode.com"
+    ],
+    "get_key": {
+     "free": true,
+     "why": "a free key in one call (no payment, nothing signed): send it as X-API-Key for its own budget on /v1/demands, /gw/rpc, /gw/mcp and /v1/agents/register",
+     "http": {
+      "method": "POST",
+      "url": "https://coord.taifoon.dev/v1/register",
+      "body": {},
+      "optional": {
+       "wallet_address": "0x… a label for your tenant; nothing is signed"
+      }
+     },
+     "mcp": {
+      "server": "https://coord.taifoon.dev/mcp",
+      "tool": "taifoon_register",
+      "arguments": {}
+     },
+     "cli": "npx @taifoon/cli login --free",
+     "quickstart": "https://coord.taifoon.dev/v1/quickstart"
+    }
+   }
+  },
+  "POST https://rpc.quicknode.mainnet.arc.io {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_getBlockByNumber\",\"params\":[\"0x20a587a\",false]}": {
+   "status": 200,
+   "json": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+     "baseFeePerGas": "0x4a817c800",
+     "blobGasUsed": "0x0",
+     "difficulty": "0x0",
+     "excessBlobGas": "0x0",
+     "extraData": "0x00000004a817c800",
+     "gasLimit": "0x1c9c380",
+     "gasUsed": "0x43ca9",
+     "hash": "0xbb8ad59b450ad55e0a765e00e29a0c9777c11a31672d5b0330b5da150bdd1b32",
+     "logsBloom": "0x0000080000000000000000000000000020000000000010000000000400000000000000000000020001000004000010000000004004002000000000000000040008000000000040080000000800000000010020000400002000800000000000000000000000000000204000000000000000000000000000000000001000080040010000000000000000000000000000000008000000000000000000400001000000000000000000200000002000020000000000000000000000000000000000400000040204000000000c001000000082000000000010000000400000000000400000000000020000004080000100000000000004008000800000000002000000",
+     "miner": "0x3286a95d285123968a916c5568d82e78267ad7c8",
+     "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+     "nonce": "0x0000000000000000",
+     "number": "0x20a587a",
+     "parentBeaconBlockRoot": "0x48a6e7211dd3337f58e325a21dcb6a1ec202ef3e796b2e3085aeb2e9981a9ab6",
+     "parentHash": "0x48a6e7211dd3337f58e325a21dcb6a1ec202ef3e796b2e3085aeb2e9981a9ab6",
+     "receiptsRoot": "0x53fb2cd72a2b6a6ad07e2e0c575488edb18c6f3723423726fa9be2ee2f0ccc85",
+     "requestsHash": "0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+     "size": "0x9ae",
+     "stateRoot": "0xd281c19260fb6ee8e4d5a21f70fee516e972f474395d42f8ac76d40b728f9e7b",
+     "timestamp": "0x6b0fcef6",
+     "transactions": [
+      "0x6ad0838351262b3de8abbe799fee35ff1bf7fbe83e298c085bcad734ca1e05de",
+      "0x7632f92168979c70d74273a1fb3c6acfefd0af8bda7fdaafea5de755a6ca7968",
+      "0x3dfdd1e595b70764dcfeba3dd09667cbbe55c056e3107cfd6e9abb7bebc7b1b2"
+     ],
+     "transactionsRoot": "0x1236e824f5fb8500ee9cc9fc904adb24b9cdfe23c40e374fb3c685f471c6eaf2",
+     "uncles": [],
+     "withdrawals": [],
+     "withdrawalsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+    }
+   }
+  }
+ }
+}

@@ -41,6 +41,43 @@
       "costs": "free"
      },
      {
+      "id": "catalogue",
+      "title": "Catalogue",
+      "does": "Read the catalogue, best deal first, and take a seller the layer sells in one call: its catalogue ID, its class and its price come from the answer, not from you.",
+      "op": "catalog.getAll",
+      "http": "GET /v1/catalog",
+      "example": "7-deal-from-the-catalogue.json",
+      "nodes": [
+       "Find a seller"
+      ],
+      "costs": "free (reads)"
+     },
+     {
+      "id": "buy",
+      "title": "Buy",
+      "does": "Post the demand for that catalogue entry. The loop hires that seller first, then opens the handshake, delivers the offer in the seller's protocol, grades the reply by code and settles; Result lists each stage with the read that proves it.",
+      "op": "demand.post",
+      "http": "POST /v1/demands",
+      "example": "7-deal-from-the-catalogue.json",
+      "nodes": [
+       "Buy it"
+      ],
+      "costs": "free on the devnet: the key's own demand budget"
+     },
+     {
+      "id": "pay",
+      "title": "Pay",
+      "does": "Buy the same class on its x402 wall with your own wallet: Quote reads the 402 terms and shows the price; Pay and buy signs an EIP-3009 authorization on your n8n within Max Price per Run and Allowed Networks, and returns the answer with the settlement transaction.",
+      "op": "x402.buy",
+      "http": "POST /v1/x402/class/{class}",
+      "example": "7b-paid-deal-on-a-class-wall.json",
+      "nodes": [
+       "Quote",
+       "Pay and buy"
+      ],
+      "costs": "the wall's price, paid in USDC from your own wallet (about 0.001 USDC for a digest)"
+     },
+     {
       "id": "demand",
       "title": "Demand",
       "does": "Post the need in words. A dry run first shows the class, the input read from the words and the cover preview, and keeps nothing.",
@@ -56,7 +93,7 @@
      {
       "id": "match",
       "title": "Match",
-      "does": "The auto-match loop (every 2 minutes) claims the demand and ranks the class's sellers by their own record: open → claimed → matched.",
+      "does": "The auto-match loop (every 5 minutes) claims the demand and ranks the class's sellers by their own record: open → claimed → matched.",
       "op": "demand.get",
       "http": "GET /v1/demands/{id}",
       "example": "2-buyer-need-to-verified.json",
@@ -159,7 +196,7 @@
      {
       "id": "completion",
       "title": "Completion",
-      "does": "Hand a finished job to the relayer with its proof transaction. Idempotent on job ID + nonce: a repeat returns the first outcome and never a second transaction.",
+      "does": "Hand a finished job to the relayer with its proof transaction. Idempotent on job ID + nonce: a repeat returns the first outcome and never a second transaction It needs a relayer key the operator mints for an integrator: a free key gets 403 free_scope (the writes a free key may make are named in the answer).",
       "op": "completion.submit",
       "http": "POST /v1/jobs/{jobId}/complete",
       "example": "3-seller-claim-verify-complete.json",
@@ -659,6 +696,361 @@
      "last_anchor": null,
      "source": "receipt read from chain; block proof from the producer; block hash compared between the two",
      "verdict": "proof served: the transaction is inside the root"
+    }
+   }
+  },
+  "7-deal-from-the-catalogue.json": {
+   "id": "tfnexcatdeal0001",
+   "name": "Taifoon example 7: buyer (a seller from the catalogue → handshake → hired → delivered → graded → settled → verified)",
+   "ops": [
+    "demand.post",
+    "catalog.getAll",
+    "demand.get",
+    "handshake.get",
+    "explorer.get",
+    "proof.attestHire"
+   ],
+   "description": "The layer reads the class from your words (dry run), the catalogue gives the seller it sells in one call, and the workflow buys that entry by its catalogue ID, so neither the class nor the seller is typed. The auto-match loop hires that seller first, opens the handshake and delivers the offer in the seller's own protocol, grades the reply by code and settles on the Taifoon devnet 36927 (test tokens, no value). The workflow polls the demand, reads the handshake and the explorer row, re-derives the settle transaction from chain and lists every stage with the read that proves it.",
+   "run": {
+    "verdict": "pass",
+    "execution_id": "1",
+    "where": "local",
+    "ran_at": "2026-11-26T14:22:23.766Z",
+    "wall_ms": 448158,
+    "n8n": "2.39.8",
+    "node": "2.1.0",
+    "output": {
+     "catalogue": {
+      "catalog_id": "cat_618218ad2ba023ec",
+      "class": "mcp.digest",
+      "seller": "minitools.bigfloppy.net",
+      "protocol": "mcp",
+      "price": {
+       "amount": "0.0012",
+       "token": "dUSDC"
+      },
+      "grade_by": "code: the class check re-derives the answer (no Jev)"
+     },
+     "demand": "dm_dea2ebb870b272d41c8fa316",
+     "state": "settled",
+     "why": null,
+     "events": [
+      {
+       "at": "2026-11-26T14:22:30.927Z",
+       "state": "open",
+       "by": "buyer"
+      },
+      {
+       "at": "2026-11-26T14:23:56.876Z",
+       "note": "the auto-match loop took it",
+       "state": "claimed",
+       "by": "automatch"
+      },
+      {
+       "at": "2026-11-26T14:23:57.591Z",
+       "data": {
+        "attempt": 1,
+        "catalog_id": "cat_618218ad2ba023ec",
+        "of": 3,
+        "rank": {
+         "candidates": [
+          {
+           "at_cap": false,
+           "clean": true,
+           "demand_class": null,
+           "demand_usd_7d": null,
+           "demand_venue": null,
+           "fee_usd": 0,
+           "findings": 0,
+           "gas_usd": 0,
+           "hires24h": 0,
+           "margin_usd": 0,
+           "payout": false,
+           "record": "8/8",
+           "record_lb": 0.676,
+           "score": 0.000811,
+           "seller": "apished.com",
+           "value_source": "the buyer's offer",
+           "value_usd": 0.0012,
+           "whose": "outside"
+          },
+          {
+           "at_cap": false,
+           "clean": true,
+           "demand_class": null,
+           "demand_usd_7d": null,
+           "demand_venue": null,
+           "fee_usd": 0,
+           "findings": 0,
+           "gas_usd": 0,
+           "hires24h": 0,
+           "margin_usd": 0,
+           "payout": false,
+           "record": "8/8",
+           "record_lb": 0.676,
+           "score": 0.000811,
+           "seller": "agent-toolbox-mcp.nclexdrill.workers.dev",
+           "value_source": "the buyer's offer",
+           "value_usd": 0.0012,
+           "whose": "outside"
+          },
+          {
+           "at_cap": false,
+           "clean": true,
+           "demand_class": null,
+           "demand_usd_7d": null,
+           "demand_venue": null,
+           "fee_usd": 0,
+           "findings": 0,
+           "gas_usd": 0,
+           "hires24h": 0,
+           "margin_usd": 0,
+           "payout": false,
+           "record": "8/8",
+           "record_lb": 0.676,
+           "score": 0.000811,
+           "seller": "devkit.bigfloppy.net",
+           "value_source": "the buyer's offer",
+           "value_usd": 0.0012,
+           "whose": "outside"
+          }
+         ],
+         "cap": 4,
+         "order": [
+          "minitools.bigfloppy.net",
+          "apished.com",
+          "agent-toolbox-mcp.nclexdrill.workers.dev"
+         ],
+         "qualified": {
+          "ours": 2,
+          "outside": 47
+         },
+         "rule": "RANK_PAID_v1",
+         "skipped": [],
+         "why": "RANK_PAID_v1: apished.com (outside) wins — value 0.0012 USD (the buyer's offer), record 8/8 answered (Wilson lower bound 0.676), cost: none (test money on the Taifoon devnet), 0 hire(s) in 24 h, a clean profile, score 0.000811; ahead of agent-toolbox-mcp.nclexdrill.workers.dev by the seller choice’s own rank",
+         "winner": "apished.com"
+        },
+        "ranked": [
+         "apished.com",
+         "polymarket-odds-72343955726.us-central1.run.app",
+         "token-intel-72343955726.us-central1.run.app",
+         "agent-toolbox-mcp.nclexdrill.workers.dev",
+         "defi-yield-72343955726.us-central1.run.app",
+         "json-repair-72343955726.us-central1.run.app"
+        ],
+        "rule": "SELLER_CHOICE_v3"
+       },
+       "note": "catalog cat_618218ad2ba023ec: the buyer's seller minitools.bigfloppy.net goes first; 49 sellers take this input; 18 of them have no hire in the window and answered every probe, so the admission trial ranks them first (class order); then ranked by the layer’s own records (success score over hires and probes at 0.25 weight, then median hire latency, then median probe latency, the",
+       "state": "matched",
+       "by": "automatch"
+      },
+      {
+       "at": "2026-11-26T14:23:58.831Z",
+       "data": {
+        "attempt": 1,
+        "latency_ms": 17,
+        "protocol": "mcp",
+        "reply_digest": "0xa53bd6ef89b95427e95ab434532dce8fc5b53d77e6e293773835d9709be70eae"
+       },
+       "state": "hired",
+       "by": "automatch"
+      },
+      {
+       "at": "2026-11-26T14:23:59.818Z",
+       "state": "graded",
+       "by": "automatch"
+      },
+      {
+       "at": "2026-11-26T14:24:38.769Z",
+       "data": {
+        "adapter": "0x3e51dE80257D152356AD4250dEfFf974fCf24537",
+        "attempt": 1,
+        "deposit": "2400",
+        "ending": "post-complete",
+        "fee": "120",
+        "hook": "0x9DE1E23445685a4fcF18CfF491ADad76A806c54d",
+        "mode": 1,
+        "pool": "0x2f9AC424E311c5B87d17e2FE14434F8150787ec7",
+        "premium": "146",
+        "resale": {
+         "catalog_id": "cat_618218ad2ba023ec",
+         "fee_bps": 2000
+        },
+        "txs": [
+         {
+          "action": "fund-job",
+          "block": 3523780,
+          "signer": "buyer",
+          "tx": "0xa13148e09f64cfec16a5a64f2cde0d8ae95d0ab6b1eb9ae9daea5a448cbc3565"
+         },
+         {
+          "action": "fund-job",
+          "block": 3523783,
+          "signer": "buyer",
+          "tx": "0x921ec3ca11586e4459198ab9c92952864a9b390838472a0eb74dbf9967da15b2"
+         },
+         {
+          "action": "approve-deposit",
+          "block": 3523786,
+          "signer": "seller",
+          "tx": "0x6f7078291afb87317c4f5d83fd402ea5da1f000335cd1fec6b11235b4c2f0269"
+         },
+         {
+          "action": "accept",
+          "block": 3523789,
+          "signer": "seller",
+          "tx": "0xa963cbe50ee6236e957ff63ab0a29e739301831da81ee356b78f821ea155edd1"
+         },
+         {
+          "action": "submit",
+          "block": 3523792,
+          "signer": "seller",
+          "tx": "0xc643c5e64adf286e5d8c12ccc3caef9ad7143cefac3ef7a51d069af048042b8d"
+         },
+         {
+          "action": "post-verdict",
+          "block": 3523795,
+          "signer": "evaluator",
+          "tx": "0x069593a5fee574505eb7797291ce4c2f192e88332a24826e6cde86ca105ae092"
+         }
+        ],
+        "venue": {
+         "chain": 36927,
+         "home_chain": null,
+         "venue": "taifoon",
+         "why": "the job names no home network; settles on Taifoon devnet (Taifoon mainnet: no settle line is deployed on Taifoon mainnet yet)"
+        }
+       },
+       "note": "job opened, delivered and submitted; code passed it and our evaluator posted the complete (mode 1): the job is settled and the evaluator fee earned; covered by pool 0x2f9AC424E311c5B87d17e2FE14434F8150787ec7 (premium 146)",
+       "state": "settling",
+       "by": "automatch"
+      },
+      {
+       "at": "2026-11-26T14:29:35.110Z",
+       "state": "settled",
+       "by": "automatch"
+      }
+     ],
+     "stages": {
+      "find": {
+       "reached": true,
+       "read": "catalog.getAll",
+       "seller": "minitools.bigfloppy.net",
+       "class": "mcp.digest"
+      },
+      "classify": {
+       "reached": true,
+       "read": "demand.post (dry run)",
+       "class": "mcp.digest"
+      },
+      "take": {
+       "reached": true,
+       "read": "demand.get",
+       "demand": "dm_dea2ebb870b272d41c8fa316"
+      },
+      "handshake": {
+       "reached": true,
+       "read": "handshake.get",
+       "handshake": "hs_dc0fc25b004a6fd2e306446d",
+       "state": "SETTLED",
+       "delivery": {
+        "status": "ready",
+        "protocol": "mcp",
+        "reply_digest": "0xa53bd6ef89b95427e95ab434532dce8fc5b53d77e6e293773835d9709be70eae",
+        "latency_ms": 17,
+        "at": "2026-11-26T14:23:58.288Z"
+       }
+      },
+      "hired": {
+       "reached": true,
+       "read": "demand.get",
+       "at": "2026-11-26T14:23:58.831Z",
+       "job_id": "0x318a0fc063b5e89d7f12560aefa3779836b8477e722696d67d9130d6b0195074",
+       "onchain": "SETTLED"
+      },
+      "delivered": {
+       "reached": true,
+       "read": "handshake.get",
+       "delivery": {
+        "status": "ready",
+        "protocol": "mcp",
+        "reply_digest": "0xa53bd6ef89b95427e95ab434532dce8fc5b53d77e6e293773835d9709be70eae",
+        "latency_ms": 17,
+        "at": "2026-11-26T14:23:58.288Z"
+       }
+      },
+      "graded": {
+       "reached": true,
+       "read": "demand.get",
+       "verdict": "pass",
+       "checks": {
+        "digest_exact": true,
+        "no_tool_error": true,
+        "reply_held": true,
+        "task_bound": true
+       }
+      },
+      "settled": {
+       "reached": true,
+       "read": "demand.get",
+       "tx": "0x069593a5fee574505eb7797291ce4c2f192e88332a24826e6cde86ca105ae092",
+       "link": "https://www.taifoon.io/scan/36927/tx/0x069593a5fee574505eb7797291ce4c2f192e88332a24826e6cde86ca105ae092"
+      },
+      "verified": {
+       "reached": true,
+       "read": "proof.attestHire",
+       "verdict": "REAL"
+      }
+     },
+     "reached": [
+      "find",
+      "classify",
+      "take",
+      "handshake",
+      "hired",
+      "delivered",
+      "graded",
+      "settled",
+      "verified"
+     ],
+     "payee": "0x7e0246b56d431cf7aa87bd8e49d559af61a632cf",
+     "doer": "minitools.bigfloppy.net",
+     "explorer": "https://www.taifoon.io/scan/jobs/dm_dea2ebb870b272d41c8fa316"
+    }
+   }
+  },
+  "7b-paid-deal-on-a-class-wall.json": {
+   "id": "tfnexpaiddeal001",
+   "name": "Taifoon example 7b: buyer (a class wall, priced, paid from your own wallet over x402 on Base, settled)",
+   "ops": [
+    "demand.post",
+    "x402.buy"
+   ],
+   "description": "The layer reads the class and the input from your words (dry run); Taifoon x402 reads the class wall's 402 terms and shows the price, then signs an EIP-3009 authorization with your own wallet within your maximum and buys the answer, paid in USDC on Base. The answer comes back with the settlement transaction from the wall's receipt.",
+   "run": {
+    "verdict": "pass",
+    "where": "local",
+    "ran_at": "2026-11-26T15:16:52.930Z",
+    "wall_ms": 3711,
+    "n8n": "2.45.5",
+    "node": "2.3.0",
+    "output": {
+     "class": "mcp.digest",
+     "quoted": {
+      "amount": "1200",
+      "usd": "0.0012",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "house:88b0367770533ba3"
+     },
+     "paid": false,
+     "reason": "wallet_missing",
+     "price_usd": "0.0012",
+     "network": "eip155:8453",
+     "payer": null,
+     "tx": null,
+     "answer": null,
+     "receipt": null
     }
    }
   }

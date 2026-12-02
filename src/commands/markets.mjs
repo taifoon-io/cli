@@ -10,6 +10,7 @@ import { MARKETS, market, matrixRow, STATUSES } from '../markets.mjs';
 import { n } from '../context.mjs';
 import { savePlan } from '../config.mjs';
 import { DEVNET, chainId, chainName, isMainnet } from '../registry.mjs';
+import { keyClass } from '../../vendor/resale/core/class-id.mjs';
 
 const cols = (p) => [
   { key: 'id', title: 'market', fmt: (v) => p.accent(v) },
@@ -64,7 +65,8 @@ const sideRow = (s) => {
 };
 async function sides(ctx) {
   const { p } = ctx;
-  const qs = new URLSearchParams({ view: 'sides', ...(ctx.f.class ? { class: String(ctx.f.class) } : {}), ...(ctx.f.market ? { market: String(ctx.f.market) } : {}) });
+  // _CLASS_IDS_v1_: a --class flag takes either id; the layer is sent the old one (keyClass)
+  const qs = new URLSearchParams({ view: 'sides', ...(ctx.f.class ? { class: keyClass(String(ctx.f.class)) } : {}), ...(ctx.f.market ? { market: String(ctx.f.market) } : {}) });
   const r = await ctx.get(`/v1/venues?${qs}`, { quiet: true });
   if (!r.ok) { ctx.fail(`market sides: ${r.json?.error ?? r.status}`); return 1; }
   if (ctx.json) { ctx.emit(r.json); return 0; }
@@ -86,7 +88,7 @@ async function sides(ctx) {
 async function show(ctx, [id]) {
   const { p } = ctx;
   if (!id) { ctx.fail('usage: taifoon markets show <venue | market> [--class inference.chat]'); return 2; }
-  const qs = new URLSearchParams({ view: 'sides', ...(ctx.f.class ? { class: String(ctx.f.class) } : {}) });
+  const qs = new URLSearchParams({ view: 'sides', ...(ctx.f.class ? { class: keyClass(String(ctx.f.class)) } : {}) });
   const r = await ctx.get(`/v1/venues/${encodeURIComponent(id)}?${qs}`, { quiet: true });
   if (!r.ok) { ctx.fail(`market sides ${id}: ${r.json?.error ?? r.status}`); return 1; }
   if (ctx.json) { ctx.emit(r.json); return 0; }
@@ -257,7 +259,7 @@ async function hire(ctx, pos) {
     candidate = { kind: 'x402', address: pay.payload?.authorization?.to, endpoint: String(ref) };
     args = { ...(args ?? {}), payment: String(ctx.f.payment) };
   }
-  const hs = { candidate, task, dispatch: true, ...(ctx.f.class ? { class: String(ctx.f.class) } : {}), ...(ctx.f.tool ? { tool: String(ctx.f.tool) } : {}), ...(args ? { args } : {}) };
+  const hs = { candidate, task, dispatch: true, ...(ctx.f.class ? { class: keyClass(String(ctx.f.class)) } : {}), ...(ctx.f.tool ? { tool: String(ctx.f.tool) } : {}), ...(args ? { args } : {}) };
   const steps = [];
   t.step(1, 4, 'handshake (dispatch to the seller)');
   if (!ctx.f.send) {

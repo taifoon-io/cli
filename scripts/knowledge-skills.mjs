@@ -5,10 +5,13 @@
 // Never the operator skills (coord skills/): those carry box details and stay on the operator's machine (read at runtime by an admin).
 // _AGENT_STARTER_PACK_v1_: the same files are also written as skills/<name>/SKILL.md (the Agent Skills layout that Claude Code
 // plugins, Codex and other harnesses load from a repository), so one catalog serves the CLI's agent and every outside harness.
+// _PUBLIC_VARIANT_v1_: each copy is the public variant of its source (scripts/public.mjs at the repository root): no house key, no
+// signer tool, no box in the package; the sha256 in INDEX.json is the copy's.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
+import { pub } from '../../../scripts/public.mjs';
 
 const pkg = new URL('..', import.meta.url).pathname;
 const src = join(pkg, '..', '..', 'skills', 'catalog');
@@ -18,7 +21,7 @@ const check = process.argv.includes('--check');
 const sha = (b) => createHash('sha256').update(b).digest('hex');
 const names = readdirSync(src).filter((n) => existsSync(join(src, n, 'SKILL.md'))).sort();
 let commit = null; try { commit = execFileSync('git', ['-C', src, 'log', '-1', '--format=%H', '--', '.'], { encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
-const files = names.map((n) => { const body = readFileSync(join(src, n, 'SKILL.md')); return { name: n, file: `${n}.md`, from: `skills/catalog/${n}/SKILL.md`, sha256: sha(body), body }; });
+const files = names.map((n) => { const body = Buffer.from(pub(readFileSync(join(src, n, 'SKILL.md'), 'utf8'))); return { name: n, file: `${n}.md`, from: `skills/catalog/${n}/SKILL.md`, sha256: sha(body), body }; });
 if (check) {
   let bad = 0;
   const idx = existsSync(join(dst, 'INDEX.json')) ? JSON.parse(readFileSync(join(dst, 'INDEX.json'), 'utf8')) : { skills: [] };

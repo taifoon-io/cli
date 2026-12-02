@@ -85,3 +85,9 @@ test('the command is in the table: taifoon help demand', async () => {
   const r = await run(['help', 'demand'], () => [200, {}]);
   assert.ok(r.out.includes('demand post') && r.out.includes('demand status') && r.out.includes('demand ls'));
 });
+
+test('_CLASS_IDS_v1_: --class takes either id; the layer is sent the old one', () => {
+  assert.deepEqual(postBody([], { class: 'dev_tools.digest', input: '{"text":"hi"}' }).body, postBody([], { class: 'mcp.digest', input: '{"text":"hi"}' }).body);
+  assert.equal(postBody([], { class: 'dev_tools.digest' }).body.class, 'mcp.digest');
+  assert.equal(postBody([], { class: 'proof.verify.v5' }).body.class, 'proof.verify.v5', 'an id in neither column is sent as given');
+});

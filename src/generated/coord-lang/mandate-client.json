@@ -1,0 +1,173 @@
+{
+ "schema": "taifoon.mandate.client.v1",
+ "of": "taifoon.mandate.v1",
+ "id": "MANDATE_v1",
+ "id_pattern": "^mnd_[0-9a-f]{16}$",
+ "refusals": [
+  "revoked",
+  "expired",
+  "purchases_used",
+  "over_amount",
+  "payee_not_listed",
+  "card_ours_only",
+  "rail_missing",
+  "token_not_pay_token"
+ ],
+ "time": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$",
+ "key": "^tfr_[A-Za-z0-9_-]{4,40}$",
+ "ops": {
+  "create": "POST /v1/mandate",
+  "read": "GET /v1/mandate/:id",
+  "revoke": "POST /v1/mandate/:id/revoke",
+  "pay": "POST /v1/mandate/pay",
+  "receipts": "GET /v1/mandate/:id/receipts"
+ },
+ "who": {
+  "create": [
+   "session"
+  ],
+  "revoke": [
+   "session",
+   "bound"
+  ],
+  "pay": [
+   "bound"
+  ],
+  "read": [
+   "session",
+   "manage",
+   "bound"
+  ],
+  "receipts": [
+   "session",
+   "manage",
+   "bound"
+  ]
+ },
+ "funding": {
+  "allowance": [
+   "x402-direct"
+  ],
+  "card-balance": [
+   "card-stripe"
+  ]
+ },
+ "rails": {
+  "mpp": {
+   "state": "missing"
+  },
+  "card-stripe": {
+   "state": "off"
+  },
+  "bank": {
+   "state": "missing"
+  },
+  "near-intents-1click": {
+   "state": "wired"
+  },
+  "venue-escrow": {
+   "state": "wired"
+  },
+  "x402-direct": {
+   "state": "wired"
+  },
+  "venue-payout": {
+   "state": "wired"
+  }
+ },
+ "grant": {
+  "primary_type": "MandateGrant",
+  "domain": {
+   "name": "Taifoon Mandate",
+   "version": "1",
+   "chainId": "chain"
+  },
+  "types": {
+   "MandateGrant": [
+    {
+     "name": "tenant",
+     "type": "string"
+    },
+    {
+     "name": "id",
+     "type": "string"
+    },
+    {
+     "name": "key",
+     "type": "string"
+    },
+    {
+     "name": "amount_units",
+     "type": "uint256"
+    },
+    {
+     "name": "purchases",
+     "type": "uint256"
+    },
+    {
+     "name": "expires_at",
+     "type": "string"
+    },
+    {
+     "name": "rails",
+     "type": "string[]"
+    },
+    {
+     "name": "chain",
+     "type": "uint256"
+    }
+   ]
+  },
+  "chains": [
+   8453,
+   42161,
+   5042,
+   4663,
+   143,
+   43114,
+   24101
+  ],
+  "erc1271_magic": "0x1626ba7e",
+  "id_from": "client",
+  "vector": {
+   "terms": {
+    "tenant": "acct_00000000000000a1",
+    "id": "mnd_00000000000000a1",
+    "key": "tfr_free_a1b2c",
+    "amount_units": 1000000,
+    "purchases": 3,
+    "expires_at": "2026-12-31T00:00:00Z",
+    "rails": [
+     "x402-direct"
+    ],
+    "chain": 8453
+   },
+   "digest": "0x4f701e664914f3e39cb20c3386b526e5eb7cc6646c3742ba2161388082abed83"
+  }
+ },
+ "receipt": {
+  "schema": "taifoon.mandate.receipt.v1",
+  "row": [
+   "at",
+   "merchant",
+   "resource",
+   "units",
+   "rail",
+   "network",
+   "tx",
+   "explorer"
+  ],
+  "refused": [
+   "at",
+   "merchant",
+   "units",
+   "why"
+  ],
+  "not_plan": [
+   "tx",
+   "moved",
+   "counted",
+   "hold"
+  ]
+ }
+}

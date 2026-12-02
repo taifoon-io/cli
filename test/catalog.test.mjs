@@ -64,3 +64,8 @@ test('catalog --buy posts the demand with the catalog id, sends the key, never p
   const j = await run(['catalog', '--json'], () => [200, DOC]);
   assert.equal(JSON.parse(j.out).counts.listed, 2);
 });
+
+test('_CLASS_IDS_v1_: catalog --class takes either id; the layer is sent the old one', () => {
+  assert.equal(listQuery({ class: 'dev_tools.digest' }).qs, listQuery({ class: 'mcp.digest' }).qs);
+  assert.equal(listQuery({ class: 'legal_compliance.address_risk' }).qs, '?class=risk.address&limit=20');
+});

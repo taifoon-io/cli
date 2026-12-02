@@ -1,0 +1,41 @@
+{
+  "schema": "taifoon.cli.chains.text.v1",
+  "about": "the words of `taifoon chain` and the network verbs: the libraries in src/chains return reasons and facts, this file words them ({name} is a fact)",
+  "reasons": {
+    "agent_required": "name the agent: its ERC-8004 id on {network}, or --card <the URL of its card>",
+    "bad_block": "a block is its number on the chain",
+    "bad_nonce": "the nonce is 0x and 64 hex characters",
+    "bad_plan": "that file is not a payment plan of taifoon chain pay",
+    "bad_signature": "the signature does not have the form this scheme takes",
+    "bad_signed_transaction": "the signed transaction is the raw type-2 transaction your wallet returned (0x02…)",
+    "bad_user_operation": "the signed user operation is a JSON object with its sender and signature",
+    "bad_wall": "a wall is a class id (risk.address), a /v1 path or an https URL on the layer",
+    "chain_unread": "the RPC of {network} did not answer; name one with --rpc <url>",
+    "facilitator_not_offered": "the wall offers no facilitator of that id on {network}",
+    "from_required": "name the paying address with --from",
+    "network_not_offered": "the wall takes no payment on {network} now; it takes {offered}",
+    "no_accepted_payment": "the wall's accept for {network} is not one this library builds",
+    "no_fee_payer": "the wall's Starknet accept names no fee payer",
+    "no_proof": "the layer holds no proof of block {block} on chain {proof_chain} ({reason})",
+    "no_proof_chain": "{network} has no chain id its blocks are proven under",
+    "no_terms": "the wall answered {status} without x402 terms",
+    "no_wall_listed": "the layer's discovery document lists no class wall; name one",
+    "scheme_not_offered": "the wall takes no such scheme on {network}; it takes {offered}",
+    "scheme_unsupported": "no payment of the scheme {scheme} is built here",
+    "unknown_network": "no network {network} in the chain table"
+  },
+  "lines": {
+    "quote_head": "{network} {name} · {wall}",
+    "quote_accept": "{scheme}  {amount} units of {token} ({asset}) to {pay_to} · valid {max_timeout_s} s",
+    "quote_accept_asset": "{scheme}  {amount} units of {asset} to {pay_to} · valid {max_timeout_s} s",
+    "quote_facilitator": "facilitator {id} ({name}) adds {add_units} units",
+    "quote_next": "next: taifoon {verb} pay --from <your address> --wall {wall}",
+    "pay_done": "unsigned {scheme} payment on {network} from {signer}, to sign with {sign}",
+    "pay_saved": "saved to {file}",
+    "pay_next": "next: sign it in your wallet, then taifoon chain header --plan {file} --signed <the signature or the signed transaction>",
+    "proof_matches": "block {block} of {network} is proven under the superroot: {proof_hash} (twig {twig_index}, depth {proof_depth}) equals {rpc_host}",
+    "proof_differs": "block {block} of {network}: the proof says {proof_hash}, {rpc_host} says {chain_hash}",
+    "list_step": "{step}: {status} {code}",
+    "list_next": "next: taifoon list show <the list id> shows each market"
+  }
+}

@@ -2,7 +2,7 @@
 // commands as one-shot subcommands, and the same dispatch for piped input. Every command is backed by /v1, so the layer meters
 // it; every command takes --json.
 //   taifoon                                   the shell (completion, status bar); piped stdin runs line by line
-//   taifoon login | logout | whoami           your relayer key in the Keychain / kms-access SSM, or guest; owner wallet
+//   taifoon login | logout | whoami           your relayer key in the Keychain / your signer's secret store, or guest; owner wallet
 //   taifoon register agent|resource …         ERC-8004 agents and λ resources onto the layer
 //   taifoon collaborate …                     teams: scoped keys per collaborator, who did what, revoke
 //   taifoon pools …                           Moonbeam pools (read) and generic pools on every chain we maintain (plans)
@@ -22,6 +22,7 @@ import { commands } from './commands/index.mjs';
 import { dashboard } from './commands/status.mjs';
 import { makeContext, parseFlags } from './context.mjs';
 import { brand, pad } from './brand.mjs';
+import { networkOf } from './chains/networks.mjs';
 
 export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 
@@ -121,6 +122,14 @@ async function legacy(argv, io) {
   return up({ ...o, get });
 }
 
+/** a network's verb is the chain command on that network: `taifoon avalanche quote …` → `taifoon chain quote avalanche …`; null otherwise */
+export function networkAlias(argv) {
+  const [word, sub] = parseFlags(argv).pos;
+  if (!networkOf(word) || !sub) return null;
+  const rest = [...argv]; rest.splice(rest.indexOf(word), 1); rest.splice(rest.indexOf(sub), 1);
+  return ['chain', sub, word, ...rest];
+}
+
 /** Run the CLI. io: { out, err, env, fetch, now, stdin, exec, cfg } (all optional; tests pass fakes). Returns the exit code. */
 export async function main(argv, io = {}) {
   const out = io.out ?? process.stdout;
@@ -147,6 +156,7 @@ export async function main(argv, io = {}) {
     // _CLI_FINISH_v1_: `taifoon <command> --help` is that command's usage, not the global help
     const words = first === 'help' ? parseFlags(argv).pos.slice(1) : [first];
     const t = await commands(io.extra);
+    if (words.length && !t.has(words[0]) && networkOf(words[0])) words[0] = 'chain';
     // _ONE_PRODUCT_v1_: `taifoon help <topic>` that is not a command reads the knowledge shipped with the release
     if (first === 'help' && words.length && !t.has(words[0])) {
       const { knowledgeSearch } = await import('./knowledge.mjs');
@@ -160,6 +170,7 @@ export async function main(argv, io = {}) {
   }
   if (first === 'up' || first === 'curl') return legacy(argv, io);
   const table = await commands(io.extra);
+  if (!table.has(first)) { const alias = networkAlias(argv); if (alias) return main(alias, io); }
   const c = table.get(first);
   const { pos, f } = parseFlags(argv, [...(c?.valued ?? []), 'status', 'tenant', 'chain']);
   if (first === 'status') {

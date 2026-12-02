@@ -1,10 +1,11 @@
 // Where `taifoon` keeps what it knows between runs. Two places, never mixed:
 //   ~/.taifoon/config.json  (0600) profiles: the layer URL, the mode (guest | key), WHERE the key lives, its prefix and label,
 //                           an owner address. Never a key.
-//   the key itself          the macOS Keychain (service taifoon-cli, account = profile) or kms-access SSM (<project> <name>),
+//   the key itself          the macOS Keychain (service taifoon-cli, account = profile) or your signer's secret store
+//                           (<project> <name>; the signer is the command you name, see signerOf),
 //                           read when a command needs it and held in memory for that process only. TAIFOON_API_KEY in the
 //                           environment wins for one run. A key is never written to a file, an argv or a log by this CLI:
-//                           the Keychain write goes through `security -i` on stdin, the SSM write through kms-access's stdin.
+//                           the Keychain write goes through `security -i` on stdin, the secret-store write through the signer's stdin.
 // Collaborator keys the owner mints (taifoon collaborate invite) go to the Keychain under service taifoon-collab.
 // ~/.taifoon/plans/<id>.json holds unsigned plans (calls a wallet would sign), for `taifoon status` and `pools sign`.
 import { spawnSync } from 'node:child_process';
@@ -80,39 +81,59 @@ export const modelKeychain = {
   del(exec, account = 'anthropic') { return exec('security', ['delete-generic-password', '-s', MODEL_SERVICE, '-a', account]).status === 0; },
 };
 
-// ── kms-access SSM ─────────────────────────────────────────────────────────────────────────────────────────────────
+// ── the signer: a command you name, never one of ours ─────────────────────────────────────────────────────────────────
+// The CLI signs nothing and names no signer. `signer.command` in config.json, or TAIFOON_SIGNER (it wins), names the command a
+// human runs to sign and send; without one, a hand-off prints the unsigned plan and no command. Its argv protocol:
+//   <signer> whoami
+//   <signer> send <project> --chain <id> --rpc <url> --to <0x…> --data <0x…> [--value-wei <n>] [--yes]   prints the tx hash
+//   <signer> secret get <project> <name>                                                                  prints the value
+//   <signer> secret put <project> <name> --overwrite --description <text>                                 the value on stdin
+// Exit 3 means the signer needs a session first. The command is a program name or path, never a shell line.
+const SIGNER_RE = /^[\w./~+-]{1,200}$/;
+export const SIGNER_ENV = 'TAIFOON_SIGNER';
+/** the signer command for this run, or null: TAIFOON_SIGNER, else config.json signer.command */
+export function signerOf(env = process.env, cfg = null) {
+  const v = env[SIGNER_ENV] || (cfg ?? loadConfig(env)).signer?.command || null;
+  return typeof v === 'string' && SIGNER_RE.test(v) ? v : null;
+}
+const needSigner = (signer) => { if (!signer) throw Object.assign(new Error(`no signer: set signer.command in config.json or ${SIGNER_ENV}`), { code: 'NO_SIGNER' }); };
+const SESSION = (signer) => Object.assign(new Error(`${signer} needs a session first`), { code: 'MFA' });
+
+// ── the signer's secret store (profile store "ssm") ─────────────────────────────────────────────────────────────────────
 export const ssm = {
-  get(exec, project, name) {
-    const r = exec('kms-access', ['secret', 'get', project, name]);
-    if (r.status === 3) throw Object.assign(new Error('kms-access needs an MFA session first (run ~/mfa.sh)'), { code: 'MFA' });
+  get(exec, signer, project, name) {
+    needSigner(signer);
+    const r = exec(signer, ['secret', 'get', project, name]);
+    if (r.status === 3) throw SESSION(signer);
     const v = r.status === 0 ? r.stdout.trim() : null;
     return isKey(v) ? v : null;
   },
-  set(exec, project, name, key) {
+  set(exec, signer, project, name, key) {
     if (!isKey(key)) throw new Error('not a relayer key (tfr_…)');
-    const r = exec('kms-access', ['secret', 'put', project, name, '--overwrite', '--description', 'taifoon CLI relayer key'], key + '\n');
-    if (r.status === 3) throw Object.assign(new Error('kms-access needs an MFA session first (run ~/mfa.sh)'), { code: 'MFA' });
-    if (r.status !== 0) throw new Error(`kms-access refused the write (exit ${r.status})`);
+    needSigner(signer);
+    const r = exec(signer, ['secret', 'put', project, name, '--overwrite', '--description', 'taifoon CLI relayer key'], key + '\n');
+    if (r.status === 3) throw SESSION(signer);
+    if (r.status !== 0) throw new Error(`${signer} refused the write (exit ${r.status})`);
     return true;
   },
 };
 
 /** Where a profile's key lives, in words (for status and whoami). */
 export function storeText(prof) {
-  if (prof.store === 'ssm') return `kms-access SSM ${prof.ssm?.project}/${prof.ssm?.name}`;
+  if (prof.store === 'ssm') return `the signer's secret store ${prof.ssm?.project}/${prof.ssm?.name}`;
   if (prof.store === 'keychain') return `macOS Keychain ${prof.keychain?.service ?? KEYCHAIN_SERVICE}/${prof.keychain?.account}`;
   if (prof.store === 'env') return 'TAIFOON_API_KEY in your environment (no Keychain on this system)';
   return 'none (guest)';
 }
 
 /** Resolve the key for a run: --key, then TAIFOON_API_KEY, then the profile's store. Returns { key, source } (key may be null). */
-export function resolveKey({ flag, env, prof, exec }) {
+export function resolveKey({ flag, env, prof, exec, signer = null }) {
   if (flag) return { key: flag, source: 'flag' };
   if (env.TAIFOON_API_KEY) return { key: env.TAIFOON_API_KEY, source: 'env' };
   if (!prof || prof.mode !== 'key') return { key: null, source: 'guest' };
   try {
     if (prof.store === 'keychain') return { key: keychain.get(exec, prof.keychain?.service ?? KEYCHAIN_SERVICE, prof.keychain?.account ?? 'default'), source: 'keychain' };
-    if (prof.store === 'ssm') return { key: ssm.get(exec, prof.ssm.project, prof.ssm.name), source: 'ssm' };
+    if (prof.store === 'ssm') return { key: ssm.get(exec, signer, prof.ssm.project, prof.ssm.name), source: 'ssm' };
     if (prof.store === 'env') return { key: null, source: 'env', error: 'set TAIFOON_API_KEY: this profile keeps its key in your environment (no Keychain on this system)' };
   } catch (e) { return { key: null, source: prof.store, error: e.message }; }
   return { key: null, source: 'guest' };

@@ -9,7 +9,7 @@ import { loadGeneratedDecision } from '../roles-generated.mjs';
 
 export default {
   name: 'mcp',
-  summary: 'the coordination layer as a local MCP server on stdio: the read and plan tools your role allows, the kms-access hand-off; nothing signs',
+  summary: 'the coordination layer as a local MCP server on stdio: the read and plan tools your role allows, the hand-off to your signer; nothing signs',
   usage: [['mcp [--tools]', 'serve MCP on stdin/stdout (TAIFOON_API_KEY in the environment for the tools that need a key); --tools lists them']],
   valued: [],
   async run(ctx) {
@@ -27,6 +27,6 @@ export default {
     }
     if (ctx.f.tools === true || ctx.json) { ctx.out.write(JSON.stringify({ role: who.role, role_source: who.source, tools: toolsOf(rows).map((t) => ({ name: t.name, description: t.description })) }, null, ctx.json ? 0 : 2) + '\n'); return 0; }
     return serveStdio({ input: ctx.io.stdin ?? process.stdin, output: ctx.out, version: ctx.version, rows,
-      deps: { base: ctx.base, key, fetch: ctx.io.fetch ?? globalThis.fetch, version: ctx.version, role: who.role, env: operatorToken(ctx.env) ? ctx.env : {} } });
+      deps: { base: ctx.base, key, fetch: ctx.io.fetch ?? globalThis.fetch, version: ctx.version, role: who.role, signer: ctx.signer, env: operatorToken(ctx.env) ? ctx.env : {} } });
   },
 };

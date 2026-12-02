@@ -1,0 +1,165 @@
+{
+ "what": "one real x402 v2 exact payment on Starknet Sepolia (test USDC, no value) to the market.price wall run locally on the Starknet rail, settled by the open facilitator https://demo.pay.vauban.tech/starknet; recorded 2026-12-01",
+ "signed_at": 1796153887,
+ "envelope": {
+  "x402Version": 2,
+  "resource": {
+   "url": "https://coord.taifoon.dev/v1/x402/class/market.price",
+   "description": "Crypto price, token price and market price in USD: the latest price feed value of BTC, ETH, SOL, NQ, ES, YM from the Taifoon venue tape, the close of the last closed 1-minute bar, with its time, age and sha256 digest, replayable with one GET. Only symbols the tape holds; a price older than 180 s is never served as current (nothing is charged). BTC, ETH and SOL are held to Chainlink on Base within 1 % when its feed is under 1 h old. 0.001714 USDC a call.",
+   "mimeType": "application/json",
+   "serviceName": "Crypto price, market price and token price: BTC, ETH, SOL",
+   "iconUrl": "https://www.taifoon.io/apple-touch-icon.png",
+   "tags": [
+    "crypto-price",
+    "token-price",
+    "price-feed",
+    "market-price",
+    "crypto"
+   ]
+  },
+  "accepted": {
+   "scheme": "exact",
+   "network": "starknet:SN_SEPOLIA",
+   "amount": "1714",
+   "maxAmountRequired": "1714",
+   "asset": "0x0512feac6339ff7889822cb5aa2a86c848e9d392bb0e3e237c008674feed8343",
+   "payTo": "0x3735992c78ac373651bc8b6494b2a9e9784ba17f5004c99fd64a381ba15952e",
+   "maxTimeoutSeconds": 300,
+   "resource": "https://coord.taifoon.dev/v1/x402/class/market.price",
+   "description": "Crypto price, token price and market price in USD: the latest price feed value of BTC, ETH, SOL, NQ, ES, YM from the Taifoon venue tape, the close of the last closed 1-minute bar, with its time, age and sha256 digest, replayable with one GET. Only symbols the tape holds; a price older than 180 s is never served as current (nothing is charged). BTC, ETH and SOL are held to Chainlink on Base within 1 % when its feed is under 1 h old. 0.001714 USDC a call.",
+   "mimeType": "application/json",
+   "extra": {
+    "feePayer": "0x03ab477d0701da5543d69129ebff355fbac5e9f1a0238b379d65bb7eb3b519a8"
+   }
+  },
+  "payload": {
+   "from": "0x1d81f0a84fff0ddba91f1426fafbc51bd6bc668aed6e901f3193301b1dd639",
+   "outsideExecution": {
+    "typedData": {
+     "types": {
+      "StarknetDomain": [
+       {
+        "name": "name",
+        "type": "shortstring"
+       },
+       {
+        "name": "version",
+        "type": "shortstring"
+       },
+       {
+        "name": "chainId",
+        "type": "shortstring"
+       },
+       {
+        "name": "revision",
+        "type": "shortstring"
+       }
+      ],
+      "OutsideExecution": [
+       {
+        "name": "Caller",
+        "type": "ContractAddress"
+       },
+       {
+        "name": "Nonce",
+        "type": "felt"
+       },
+       {
+        "name": "Execute After",
+        "type": "u128"
+       },
+       {
+        "name": "Execute Before",
+        "type": "u128"
+       },
+       {
+        "name": "Calls",
+        "type": "Call*"
+       }
+      ],
+      "Call": [
+       {
+        "name": "To",
+        "type": "ContractAddress"
+       },
+       {
+        "name": "Selector",
+        "type": "selector"
+       },
+       {
+        "name": "Calldata",
+        "type": "felt*"
+       }
+      ]
+     },
+     "primaryType": "OutsideExecution",
+     "domain": {
+      "name": "Account.execute_from_outside",
+      "version": "2",
+      "chainId": "0x534e5f5345504f4c4941",
+      "revision": "1"
+     },
+     "message": {
+      "Caller": "0x03ab477d0701da5543d69129ebff355fbac5e9f1a0238b379d65bb7eb3b519a8",
+      "Nonce": "0x2794b1fc1066845114a8748517a9b89725745c86ca4707affc2290986381",
+      "Execute After": 1,
+      "Execute Before": 1796154187,
+      "Calls": [
+       {
+        "To": "0x0512feac6339ff7889822cb5aa2a86c848e9d392bb0e3e237c008674feed8343",
+        "Selector": "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e",
+        "Calldata": [
+         "0x3735992c78ac373651bc8b6494b2a9e9784ba17f5004c99fd64a381ba15952e",
+         "0x6b2",
+         "0x0"
+        ]
+       }
+      ]
+     }
+    },
+    "signature": [
+     "0x4f836e09506d638b3032ca1424c81c5777bcb962e626d8f91f960883067b549",
+     "0x19c714e4eb4dff50d9400ff417d3866aa6a0c9fae3ab62b3603adb4037f4383"
+    ]
+   }
+  }
+ },
+ "settle": {
+  "success": true,
+  "transaction": "0xcfc581b43384d51b7d7a08dae5c0733ba46689e9eaad1bafd6e6d25a12c413",
+  "network": "starknet:SN_SEPOLIA",
+  "payer": "0x001d81f0a84fff0ddba91f1426fafbc51bd6bc668aed6e901f3193301b1dd639"
+ },
+ "receipt": {
+  "transaction_hash": "0xcfc581b43384d51b7d7a08dae5c0733ba46689e9eaad1bafd6e6d25a12c413",
+  "execution_status": "SUCCEEDED",
+  "finality_status": "ACCEPTED_ON_L2",
+  "block_number": 18993457,
+  "events": [
+   {
+    "from_address": "0x512feac6339ff7889822cb5aa2a86c848e9d392bb0e3e237c008674feed8343",
+    "keys": [
+     "0x99cd8bde557814842a3121e8ddfd433a539b8c9f14bf31ebf108d12e6196e9",
+     "0x1d81f0a84fff0ddba91f1426fafbc51bd6bc668aed6e901f3193301b1dd639",
+     "0x3735992c78ac373651bc8b6494b2a9e9784ba17f5004c99fd64a381ba15952e"
+    ],
+    "data": [
+     "0x6b2",
+     "0x0"
+    ]
+   },
+   {
+    "from_address": "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+    "keys": [
+     "0x99cd8bde557814842a3121e8ddfd433a539b8c9f14bf31ebf108d12e6196e9",
+     "0x3ab477d0701da5543d69129ebff355fbac5e9f1a0238b379d65bb7eb3b519a8",
+     "0x1176a1bd84444c89232ec27754698e5d2e7e1a7f1539f12027f28b23ec9f3d8"
+    ],
+    "data": [
+     "0x3b1b7247a41c340",
+     "0x0"
+    ]
+   }
+  ]
+ }
+}

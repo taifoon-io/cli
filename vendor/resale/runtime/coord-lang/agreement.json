@@ -706,6 +706,127 @@
    }
   },
   {
+   "name": "x402-spend-before-answer",
+   "agreement": {
+    "schema": "taifoon.commerce.agreement.v1",
+    "feature": "x402-base",
+    "hop": "settled",
+    "ref": "edge:venice:inkling:openrouter",
+    "parties": {
+     "seller": {
+      "id": "venice",
+      "name": "Venice AI"
+     },
+     "buyer": {
+      "id": "openrouter"
+     },
+     "reseller": {
+      "id": "taifoon"
+     }
+    },
+    "payment": {
+     "units": "1464",
+     "asset": "USDC"
+    },
+    "legs": [
+     {
+      "leg": "our_fee",
+      "units": "0",
+      "to": "layer"
+     },
+     {
+      "leg": "seller_share",
+      "units": "732",
+      "to": "seller"
+     },
+     {
+      "leg": "reseller_markup",
+      "units": "732",
+      "to": "reseller"
+     }
+    ],
+    "delivered": {
+     "unknown": true,
+     "reason": "one call of venice-inkling: the answer follows the supply payment"
+    },
+    "vault": {
+     "move": "spend",
+     "units": "732",
+     "asset": "USDC",
+     "what": "one call from the Venice balance that x402 top-ups fund on Base from vault:taifoon:kms"
+    },
+    "evidence": {
+     "unknown": true,
+     "reason": "no tx read yet: the buyer's settle on eip155:8453 is read by the watch"
+    },
+    "volume": {
+     "count": "800",
+     "unit": "tokens"
+    }
+   },
+   "ok": true,
+   "view": {
+    "schema": "taifoon.commerce.agreement.v1",
+    "feature": "x402-base",
+    "hop": "settled",
+    "ref": "…",
+    "parties": {
+     "seller": {
+      "id": "…",
+      "name": "Venice AI",
+      "elided": true
+     },
+     "buyer": {
+      "id": "…",
+      "elided": true
+     },
+     "reseller": {
+      "id": "…",
+      "elided": true
+     }
+    },
+    "payment": {
+     "units": "1464",
+     "asset": "USDC"
+    },
+    "legs": [
+     {
+      "leg": "our_fee",
+      "units": "0",
+      "to": "layer"
+     },
+     {
+      "leg": "seller_share",
+      "units": "732",
+      "to": "seller"
+     },
+     {
+      "leg": "reseller_markup",
+      "units": "732",
+      "to": "reseller"
+     }
+    ],
+    "delivered": {
+     "unknown": true,
+     "reason": "one call of venice-inkling: the answer follows the supply payment"
+    },
+    "vault": {
+     "move": "spend",
+     "units": "732",
+     "asset": "USDC",
+     "what": "one call from the Venice balance that x402 top-ups fund on Base from vault:taifoon:kms"
+    },
+    "evidence": {
+     "unknown": true,
+     "reason": "no tx read yet: the buyer's settle on eip155:8453 is read by the watch"
+    },
+    "volume": {
+     "count": "800",
+     "unit": "tokens"
+    }
+   }
+  },
+  {
    "name": "big-units-18-decimals",
    "agreement": {
     "schema": "taifoon.commerce.agreement.v1",

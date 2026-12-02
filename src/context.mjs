@@ -4,7 +4,7 @@
 import { createTerm } from '@taifoon/term';
 import { DEFAULT_LAYER, TIMEOUT_MS } from './api.mjs';
 import { brand, setWidth } from './brand.mjs';
-import { defaultExec, loadConfig, prefixOf, profileOf, resolveKey } from './config.mjs';
+import { defaultExec, loadConfig, prefixOf, profileOf, resolveKey, signerOf } from './config.mjs';
 
 /** Split argv into positionals and --flags (values for the named value flags; booleans otherwise). */
 export function parseFlags(argv, valued = []) {
@@ -36,6 +36,7 @@ export function makeContext(io, f, version) {
   const cfg = io.cfg ?? loadConfig(env);
   const profile = f.profile ?? env.TAIFOON_PROFILE ?? cfg.profile ?? 'default';
   const prof = profileOf(cfg, profile);
+  const signer = signerOf(env, cfg);
   const base = String(f.layer ?? env.TAIFOON_LAYER ?? prof.layer ?? DEFAULT_LAYER).replace(/\/$/, '');
   let host; try { host = new URL(base).host; } catch { host = null; }
   const fetchImpl = io.fetch ?? globalThis.fetch;
@@ -44,10 +45,10 @@ export function makeContext(io, f, version) {
   let keyInfo = null;
   let lastRefused = null; // _CLI_FINISH_v1_: the last answer the layer refused, so a failure line can name what to run next
   const ctx = {
-    io, out, err, env, exec, json, p, t, et, width, cfg, profile, prof, base, host, now, version, f, calls,
+    io, out, err, env, exec, json, p, t, et, width, cfg, profile, prof, signer, base, host, now, version, f, calls,
     tty: !!out.isTTY && !json,
     /** the key for this run (resolved once, lazily: a guest command never touches a store) */
-    key() { if (!keyInfo) keyInfo = resolveKey({ flag: typeof f.key === 'string' ? f.key : null, env, prof, exec }); return keyInfo.key; },
+    key() { if (!keyInfo) keyInfo = resolveKey({ flag: typeof f.key === 'string' ? f.key : null, env, prof, exec, signer }); return keyInfo.key; },
     keyInfo() { ctx.key(); return { source: keyInfo.source, prefix: prefixOf(keyInfo.key), error: keyInfo.error ?? null }; },
     /** one call to the layer. opts: { method, body, key: false (never send the key), headers, quiet } → { status, json, ms } */
     async call(path, opts = {}) {
@@ -55,7 +56,7 @@ export function makeContext(io, f, version) {
       const k = opts.key === false ? null : ctx.key();
       const t0 = now();
       const spin = !opts.quiet && ctx.tty ? t.spinner(`${method} ${host}${path}`) : null;
-      let status = null; let body = null; let error = null;
+      let status = null; let body = null; let error = null; let taifoon = null;
       try {
         const r = await fetchImpl(base + path, {
           method, signal: AbortSignal.timeout(opts.timeoutMs ?? TIMEOUT_MS * 3),
@@ -63,13 +64,16 @@ export function makeContext(io, f, version) {
           ...(opts.body !== undefined ? { body: JSON.stringify(opts.body) } : {}),
         });
         status = r.status; body = await r.json().catch(() => null);
+        // _JOIN_SETTLE_v1_: the gateway's receipt headers (the relay's pipe envelope, its bundle, the fee), kept for the caller
+        const hv = (n) => r.headers?.get?.(n) ?? null;
+        const env = hv('x-taifoon-envelope'); if (env) taifoon = { envelope: env, bundle: hv('x-taifoon-bundle'), receipt: hv('x-taifoon-receipt-pipe'), fee: hv('x-taifoon-fee') };
       } catch (e) { error = e?.name === 'TimeoutError' ? 'timed out' : (e?.message ?? 'no answer'); }
       spin?.stop();
       const ms = now() - t0;
       calls.push({ method, path, status, ms, ...(error ? { error } : {}) });
       if (status !== null && (status >= 400 || body?.ok === false)) lastRefused = { status, body };
       if (!opts.quiet && !json && f.verbose) t.called(status, ms, error);
-      return { status, json: body, ms, ok: status !== null && status >= 200 && status < 300 && body?.ok !== false, error };
+      return { status, json: body, ms, ok: status !== null && status >= 200 && status < 300 && body?.ok !== false, error, ...(taifoon ? { taifoon } : {}) };
     },
     get: (path, o) => ctx.call(path, { ...o, method: 'GET' }),
     post: (path, body, o) => ctx.call(path, { ...o, method: 'POST', body }),

@@ -3,22 +3,25 @@
 // no tool of this server can reach a key it was not given, and none can sign.
 //   read     GET (or the registry) on the coordination layer; sent with no key unless the row needs one
 //   plan     the layer's UNSIGNED plan or quote, returned as it answered (no local re-encoding)
-//   handoff  checks an unsigned plan and returns the kms-access command a human runs with an MFA session
+//   handoff  checks an unsigned plan and returns the command of the signer the server names (TAIFOON_SIGNER) for a human to run
 // The key, when a row needs one, comes from TAIFOON_API_KEY in this server's environment; it is never echoed.
 // Wire protocol: JSON-RPC 2.0, one message per line on stdin/stdout (the MCP stdio transport). No dependency.
 import { readFileSync } from 'node:fs';
 import { CAPABILITIES, BOTH, byMcp, inputSchemaOf } from './capabilities.mjs';
 export { getterOf };
 import { factsChain, factsContracts, factsSuperroot, poolFactories } from './facts.mjs';
+import { settleStatus, vaultStatus } from './settle-flow.mjs';
 import { proveSale, proveTx } from './prove.mjs';
 import { handoff } from './handoff.mjs';
 import { DEBUGGERS } from './debug.mjs';
 import { knowledgeGet, knowledgeList, knowledgeSearch, workflowCheck } from './knowledge.mjs';
 import { getterOf, runRow as runRowPure } from './run.mjs';
+import { doorTerms } from './door.mjs';
+import { chainProve, chainQuote } from './chains/index.mjs';
 
-export const RUNNERS = Object.freeze({ factsChain, factsContracts, factsSuperroot, poolFactories, proveTx, proveSale, handoff, ...DEBUGGERS, knowledgeSearch, knowledgeGet, knowledgeList, workflowCheck });
+export const RUNNERS = Object.freeze({ settleStatus, vaultStatus, factsChain, factsContracts, factsSuperroot, poolFactories, proveTx, proveSale, handoff, ...DEBUGGERS, knowledgeSearch, knowledgeGet, knowledgeList, workflowCheck, doorTerms, chainQuote, chainProve });
 export const PROTOCOL = '2025-06-18';
-export const INSTRUCTIONS = 'Taifoon coordination layer. Read tools are keyless; plan tools return UNSIGNED plans or quotes; act_handoff returns the kms-access command a human runs with an MFA session. Nothing here signs or sends. Proven today means consistent with the superroot the producer served; no superroot anchor is posted on chain yet (facts_superroot).';
+export const INSTRUCTIONS = 'Taifoon coordination layer. Read tools are keyless; plan tools return UNSIGNED plans or quotes; act_handoff returns the signer command a human runs with a session, or the checked plan for your own wallet. Nothing here signs or sends. Proven today means consistent with the superroot the producer served; no superroot anchor is posted on chain yet (facts_superroot).';
 
 /** the MCP tool list: one per row with an `mcp` name (read, plan, handoff only) */
 export function toolsOf(rows = CAPABILITIES) {

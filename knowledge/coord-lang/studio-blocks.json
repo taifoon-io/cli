@@ -6210,7 +6210,9 @@
     "protocol.bitagent/Submitted->Settled",
     "protocol.taifoon_assurance/Funded->Settled",
     "protocol.taifoon_assurance/Submitted->Settled",
-    "protocol.taifoon_assurance/Disputed->Settled"
+    "protocol.taifoon_assurance/Disputed->Settled",
+    "protocol.taifoon_ticp_claim/Open->Settled",
+    "protocol.taifoon_ticp_claim/Claimed->Settled"
    ]
   },
   {
@@ -6414,7 +6416,9 @@
     "protocol.bitagent/Submitted->Settled",
     "protocol.taifoon_assurance/Funded->Settled",
     "protocol.taifoon_assurance/Submitted->Settled",
-    "protocol.taifoon_assurance/Disputed->Settled"
+    "protocol.taifoon_assurance/Disputed->Settled",
+    "protocol.taifoon_ticp_claim/Open->Settled",
+    "protocol.taifoon_ticp_claim/Claimed->Settled"
    ]
   },
   {
@@ -6720,7 +6724,9 @@
     "protocol.bitagent/Submitted->Settled",
     "protocol.taifoon_assurance/Funded->Settled",
     "protocol.taifoon_assurance/Submitted->Settled",
-    "protocol.taifoon_assurance/Disputed->Settled"
+    "protocol.taifoon_assurance/Disputed->Settled",
+    "protocol.taifoon_ticp_claim/Open->Settled",
+    "protocol.taifoon_ticp_claim/Claimed->Settled"
    ]
   },
   {
@@ -6771,6 +6777,100 @@
     "protocol.taifoon_assurance/Submitted->Expired",
     "protocol.taifoon_assurance/Rejected->Expired"
    ]
+  },
+  {
+   "id": "coord-subscribe:protocol.taifoon_ticp_claim/Unseen->Claimed",
+   "block": "coord-subscribe",
+   "title": "order: Unseen → Claimed (taifoon_ticp_claim)",
+   "kind": "observe",
+   "transition": "protocol.taifoon_ticp_claim/Unseen->Claimed",
+   "entity": "order",
+   "connector": "collect",
+   "catalogue": [
+    "observe:collect:order:observe"
+   ],
+   "outlets": [],
+   "connects_after": []
+  },
+  {
+   "id": "coord-subscribe:protocol.taifoon_ticp_claim/Open->Claimed",
+   "block": "coord-subscribe",
+   "title": "order: Open → Claimed (taifoon_ticp_claim)",
+   "kind": "observe",
+   "transition": "protocol.taifoon_ticp_claim/Open->Claimed",
+   "entity": "order",
+   "connector": "collect",
+   "catalogue": [
+    "observe:collect:order:observe"
+   ],
+   "outlets": [],
+   "connects_after": [
+    "protocol.taifoon_ticp_claim/Claimed->Open"
+   ]
+  },
+  {
+   "id": "coord-subscribe:protocol.taifoon_ticp_claim/Open->Settled",
+   "block": "coord-subscribe",
+   "title": "order: Open → Settled (taifoon_ticp_claim)",
+   "kind": "observe",
+   "transition": "protocol.taifoon_ticp_claim/Open->Settled",
+   "entity": "order",
+   "connector": "collect",
+   "catalogue": [
+    "observe:collect:order:observe"
+   ],
+   "outlets": [],
+   "connects_after": [
+    "protocol.taifoon_ticp_claim/Claimed->Open"
+   ]
+  },
+  {
+   "id": "coord-subscribe:protocol.taifoon_ticp_claim/Claimed->Settled",
+   "block": "coord-subscribe",
+   "title": "order: Claimed → Settled (taifoon_ticp_claim)",
+   "kind": "observe",
+   "transition": "protocol.taifoon_ticp_claim/Claimed->Settled",
+   "entity": "order",
+   "connector": "collect",
+   "catalogue": [
+    "observe:collect:order:observe"
+   ],
+   "outlets": [],
+   "connects_after": [
+    "protocol.taifoon_ticp_claim/Unseen->Claimed",
+    "protocol.taifoon_ticp_claim/Open->Claimed"
+   ]
+  },
+  {
+   "id": "coord-subscribe:protocol.taifoon_ticp_claim/Claimed->Open",
+   "block": "coord-subscribe",
+   "title": "order: Claimed → Open (taifoon_ticp_claim)",
+   "kind": "observe",
+   "transition": "protocol.taifoon_ticp_claim/Claimed->Open",
+   "entity": "order",
+   "connector": "collect",
+   "catalogue": [
+    "observe:collect:order:observe"
+   ],
+   "outlets": [],
+   "connects_after": [
+    "protocol.taifoon_ticp_claim/Unseen->Claimed",
+    "protocol.taifoon_ticp_claim/Open->Claimed"
+   ]
+  },
+  {
+   "id": "coord-subscribe:protocol.taifoon_ticp_gate/Unseen->Redeemed",
+   "block": "coord-subscribe",
+   "title": "order: Unseen → Redeemed (taifoon_ticp_gate)",
+   "kind": "observe",
+   "transition": "protocol.taifoon_ticp_gate/Unseen->Redeemed",
+   "entity": "order",
+   "connector": "collect",
+   "catalogue": [
+    "observe:collect:order:observe"
+   ],
+   "outlets": [],
+   "connects_after": []
   },
   {
    "id": "coord-send:taifoon.send.v1/tx:submitted->tx:accepted@evm",
@@ -7563,7 +7663,13 @@
       "coord-subscribe:protocol.taifoon_assurance/RejectPending->Disputed",
       "coord-subscribe:protocol.taifoon_assurance/Settled->Rejected",
       "coord-subscribe:protocol.taifoon_assurance/Rejected->Expired",
-      "coord-subscribe:protocol.taifoon_assurance/Expired->Cheat"
+      "coord-subscribe:protocol.taifoon_assurance/Expired->Cheat",
+      "coord-subscribe:protocol.taifoon_ticp_claim/Unseen->Claimed",
+      "coord-subscribe:protocol.taifoon_ticp_claim/Open->Claimed",
+      "coord-subscribe:protocol.taifoon_ticp_claim/Open->Settled",
+      "coord-subscribe:protocol.taifoon_ticp_claim/Claimed->Settled",
+      "coord-subscribe:protocol.taifoon_ticp_claim/Claimed->Open",
+      "coord-subscribe:protocol.taifoon_ticp_gate/Unseen->Redeemed"
      ]
     },
     {

@@ -30,8 +30,8 @@ an MCP tool.
 ## Rules that bite
 
 1. **Every write answers a plan, not a transaction.** `/v1` writes and the plan tools return UNSIGNED calls
-   (`{ to, data, value, chainId }`). You sign them in your own wallet, or hand them to `kms-access` with `taifoon act <plan.json>`,
-   which prints the command and runs nothing.
+   (`{ to, data, value, chainId }`). You sign them in your own wallet, or hand them to the signer you named (`signer.command` in
+   `~/.taifoon/config.json`, or `TAIFOON_SIGNER`) with `taifoon act <plan.json>`, which prints the command and runs nothing.
 2. **Nothing that signs is an MCP tool.** Sends, payments, key minting and key revocation are command-line only. An MCP client
    gets reads, plans and the hand-off; it never gets a key.
 3. **Every movement goes through a coordination operation and one sale run.** A payment the layer takes as seller of record is
@@ -43,6 +43,6 @@ an MCP tool.
    chain's tree and the chain into the superroot. No superroot anchor is posted on any chain yet (`taifoon facts superroot`).
 6. **Addresses come from the registry, never from prose.** `taifoon facts contracts` reads the address registry; copy an
    address from there, in full.
-7. **A key is never printed, logged or committed.** The command line keeps it in the Keychain (or `kms-access`); the MCP server
+7. **A key is never printed, logged or committed.** The command line keeps it in the Keychain (or your signer's secret store); the MCP server
    reads `TAIFOON_API_KEY` from its own environment. Reads need no key.
 8. **A number you cannot read is `—`, never a guess.** An unread source says unread.

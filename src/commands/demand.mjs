@@ -8,6 +8,7 @@
 // Every call is one /v1 call (metered). Your key rides along when you are logged in; without one you post as a visitor
 // (3 a minute, 20 a day). Nothing here signs or sends a transaction: the loop's devnet keys do, on the devnet only.
 import { clip, kv, pill, rule, table } from '../brand.mjs';
+import { keyClass } from '../../vendor/resale/core/class-id.mjs';
 
 export const DEMAND_ID = /^dm_[0-9a-f]{24}$/;
 export const STATES = ['open', 'claimed', 'matched', 'hired', 'graded', 'settling', 'settled', 'unmatched', 'failed', 'cancelled'];
@@ -20,7 +21,7 @@ export function postBody(words, f) {
   const body = {};
   if (f.class !== undefined) {
     if (typeof f.class !== 'string' || !f.class) return { error: '--class needs a class id (taifoon demand ls lists the classes)' };
-    body.class = f.class;
+    body.class = keyClass(f.class); // _CLASS_IDS_v1_: either id is taken; the layer is sent the old one
   }
   if (f.input !== undefined) {
     let input;

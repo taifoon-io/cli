@@ -1,4 +1,4 @@
-// taifoon register — put an agent or a resource on the coordination layer, the /acp/onboard wizard's walk in the terminal.
+// taifoon register — put an agent or a resource on the coordination layer, the onboarding wizard's walk (next.moonbeam.network /acp/studio, formerly /acp/onboard) in the terminal.
 //   register agent <chain>:<id> | --uri <agentURI> --chain <id>
 //     1 identity   ERC-8004 record (ownerOf, tokenURI) — or the UNSIGNED register(agentURI) calldata for a new identity
 //     2 card       the registration card, parsed and checked (name, endpoint, skills, presentable)

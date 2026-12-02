@@ -6,6 +6,7 @@
 //                                                    POST /v1/demands { catalog_id, … }: the auto-match loop hires that seller first
 // Every call is one /v1 call (metered). Buying signs and sends nothing here: the layer's devnet keys settle on the devnet only.
 import { clip, kv, pill, rule, table } from '../brand.mjs';
+import { keyClass } from '../../vendor/resale/core/class-id.mjs';
 
 export const CATALOG_ID = /^cat_[0-9a-f]{16}$/;
 export const STATUSES = ['buy_now', 'priced', 'quote_on_request', 'covered', 'openable', 'ready'];
@@ -14,7 +15,8 @@ export const STATUSES = ['buy_now', 'priced', 'quote_on_request', 'covered', 'op
 export function listQuery(f) {
   const q = new URLSearchParams();
   if (f.status !== undefined) { if (!STATUSES.includes(String(f.status))) return { error: `--status is one of ${STATUSES.join(', ')}` }; q.set('status', String(f.status)); }
-  for (const k of ['class', 'protocol', 'q', 'chain']) if (typeof f[k] === 'string' || typeof f[k] === 'number') q.set(k, String(f[k]));
+  // _CLASS_IDS_v1_: --class takes either id; the layer is sent the old one (keyClass)
+  for (const k of ['class', 'protocol', 'q', 'chain']) if (typeof f[k] === 'string' || typeof f[k] === 'number') q.set(k, k === 'class' ? keyClass(String(f[k])) : String(f[k]));
   const limit = f.limit === undefined ? 20 : Number(f.limit);
   if (!Number.isInteger(limit) || limit < 1 || limit > 200) return { error: '--limit is 1..200' };
   q.set('limit', String(limit));

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-12",
+  "updated": "2026-11-04",
   "checked_at": "2026-10-01T10:42:20.521Z",
   "chains": {
     "1": {
@@ -8,21 +8,42 @@
       "explorers": {
         "etherscan": "https://etherscan.io"
       },
-      "note": "third-party reads only (the Olas bridger of the canonical ERC-8004 registry)"
+      "note": "third-party reads only (the Olas bridger of the canonical ERC-8004 registry); a deploy pipeline target (our vault on every bridge chain, 2026-10-22)"
     },
     "10": {
       "name": "OP Mainnet",
       "explorers": {
         "optimistic-etherscan": "https://optimistic.etherscan.io"
       },
-      "note": "third-party reads only (the Olas Mech marketplace)"
+      "note": "third-party reads only (the Olas Mech marketplace); a deploy pipeline target (our vault on every bridge chain, 2026-10-22)"
+    },
+    "25": {
+      "name": "Cronos",
+      "explorers": {
+        "explorer": "https://explorer.cronos.org"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "30": {
+      "name": "Rootstock",
+      "explorers": {
+        "explorer": "https://explorer.rootstock.io"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
     },
     "56": {
       "name": "BNB Smart Chain",
       "explorers": {
         "bscscan": "https://bscscan.com"
       },
-      "note": "third-party reads only"
+      "note": "third-party reads only; a deploy pipeline target (our vault on every bridge chain, 2026-10-22)"
+    },
+    "97": {
+      "name": "BNB Smart Chain Testnet",
+      "explorers": {
+        "bscscan": "https://testnet.bscscan.com"
+      },
+      "note": "test network: the router rehearsal of the Moonbeam bridge (wallet sends from the /migrator page)"
     },
     "100": {
       "name": "Gnosis",
@@ -32,12 +53,19 @@
       },
       "note": "third-party reads only (the Olas Mech marketplace: most of its traffic)"
     },
+    "130": {
+      "name": "Unichain",
+      "explorers": {
+        "uniscan": "https://uniscan.xyz"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
     "137": {
       "name": "Polygon PoS",
       "explorers": {
         "polygonscan": "https://polygonscan.com"
       },
-      "note": "third-party reads only (the Olas Mech marketplace)"
+      "note": "third-party reads only (the Olas Mech marketplace); a deploy pipeline target (our vault on every bridge chain, 2026-10-22)"
     },
     "143": {
       "name": "Monad",
@@ -46,6 +74,118 @@
       },
       "note": "third-party reads only; sellers on Monad take x402 payment in USDC here"
     },
+    "146": {
+      "name": "Sonic",
+      "explorers": {
+        "sonicscan": "https://sonicscan.org"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "196": {
+      "name": "X Layer",
+      "explorers": {
+        "okx": "https://www.okx.com/explorer/xlayer"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "204": {
+      "name": "opBNB",
+      "explorers": {
+        "opbnbscan": "https://opbnbscan.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "324": {
+      "name": "ZKsync Era",
+      "explorers": {
+        "era": "https://era.zksync.network"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "480": {
+      "name": "World Chain",
+      "explorers": {
+        "worldscan": "https://worldscan.org"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "999": {
+      "name": "HyperEVM",
+      "explorers": {
+        "explorer": "https://explorer.hyperliquid.xyz"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "1088": {
+      "name": "Metis Andromeda",
+      "explorers": {
+        "andromeda-explorer": "https://andromeda-explorer.metis.io"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "1135": {
+      "name": "Lisk",
+      "explorers": {
+        "blockscout": "https://blockscout.lisk.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "1284": {
+      "name": "Moonbeam",
+      "explorers": {
+        "moonscan": "https://moonscan.io"
+      },
+      "note": "the Moonbeam bridge source legs, the XCM fee-forwarder and the XC-20s a /migrator or /ecosystem wallet send reaches"
+    },
+    "1285": {
+      "name": "Moonriver",
+      "explorers": {
+        "moonscan": "https://moonriver.moonscan.io"
+      },
+      "note": "the XCM precompiles, the XCM fee-forwarder and the XC-20s a /migrator or /ecosystem wallet send reaches"
+    },
+    "1329": {
+      "name": "Sei",
+      "explorers": {
+        "seitrace": "https://seitrace.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "1625": {
+      "name": "Gravity Alpha",
+      "explorers": {
+        "explorer": "https://explorer.gravity.xyz"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "1868": {
+      "name": "Soneium",
+      "explorers": {
+        "blockscout": "https://soneium.blockscout.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "2020": {
+      "name": "Ronin",
+      "explorers": {
+        "app": "https://app.roninchain.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "2741": {
+      "name": "Abstract",
+      "explorers": {
+        "explorer": "https://explorer.abs.xyz"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "4326": {
+      "name": "MegaETH",
+      "explorers": {
+        "explorer": "https://explorer.megaeth.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
     "4663": {
       "name": "Robinhood Chain",
       "explorers": {
@@ -53,25 +193,63 @@
       },
       "note": "third-party reads only (razor gas inputs, the Olas Mech marketplace)"
     },
+    "5000": {
+      "name": "Mantle",
+      "explorers": {
+        "mantlescan": "https://mantlescan.xyz"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
     "5042": {
       "name": "Arc",
       "explorers": {
         "arc": "https://explorer.arc.io",
         "etherscan": "https://arc.etherscan.io"
-      }
+      },
+      "note": ""
     },
     "8453": {
       "name": "Base",
       "explorers": {
         "blockscout": "https://base.blockscout.com",
         "basescan": "https://basescan.org"
-      }
+      },
+      "note": ""
+    },
+    "13371": {
+      "name": "Immutable zkEVM",
+      "explorers": {
+        "explorer": "https://explorer.immutable.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "24101": {
+      "name": "Incentiv",
+      "explorers": {
+        "explorer": "https://explorer.incentiv.io"
+      },
+      "note": "an x402 rail of ours: USDC pays by the incentiv-eoa-tx and incentiv-userop schemes (no EIP-3009)"
+    },
+    "33139": {
+      "name": "ApeChain",
+      "explorers": {
+        "apescan": "https://apescan.io"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "34443": {
+      "name": "Mode",
+      "explorers": {
+        "explorer": "https://explorer.mode.network"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
     },
     "36927": {
       "name": "Taifoon devnet",
       "explorers": {
         "taifoon": "https://www.taifoon.io/scan/36927"
-      }
+      },
+      "note": ""
     },
     "42161": {
       "name": "Arbitrum One",
@@ -86,7 +264,91 @@
         "blockscout": "https://celo.blockscout.com",
         "celoscan": "https://celoscan.io"
       },
-      "note": "third-party reads only"
+      "note": "third-party reads only; a deploy pipeline target (our vault on every bridge chain, 2026-10-22)"
+    },
+    "43111": {
+      "name": "Hemi",
+      "explorers": {
+        "explorer": "https://explorer.hemi.xyz"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "43113": {
+      "name": "Avalanche Fuji",
+      "explorers": {
+        "snowtrace": "https://testnet.snowtrace.io"
+      },
+      "note": "test network: the router rehearsal of the Moonbeam bridge"
+    },
+    "43114": {
+      "name": "Avalanche C-Chain",
+      "explorers": {
+        "snowtrace": "https://snowtrace.io"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "57073": {
+      "name": "Ink",
+      "explorers": {
+        "explorer": "https://explorer.inkonchain.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "59144": {
+      "name": "Linea",
+      "explorers": {
+        "lineascan": "https://lineascan.build"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "60808": {
+      "name": "BOB",
+      "explorers": {
+        "explorer": "https://explorer.gobob.xyz"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "80094": {
+      "name": "Berachain",
+      "explorers": {
+        "berascan": "https://berascan.io"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "81457": {
+      "name": "Blast",
+      "explorers": {
+        "blastscan": "https://blastscan.io"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "84532": {
+      "name": "Base Sepolia",
+      "explorers": {
+        "basescan": "https://sepolia.basescan.org"
+      },
+      "note": "test network: the 1:1 rehearsal of the Moonbeam bridge"
+    },
+    "98866": {
+      "name": "Plume",
+      "explorers": {
+        "explorer": "https://explorer.plume.org"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
+    },
+    "421614": {
+      "name": "Arbitrum Sepolia",
+      "explorers": {
+        "arbiscan": "https://sepolia.arbiscan.io"
+      },
+      "note": "test network: the 1:1 rehearsal of the Moonbeam bridge"
+    },
+    "534352": {
+      "name": "Scroll",
+      "explorers": {
+        "scrollscan": "https://scrollscan.com"
+      },
+      "note": "a bridge chain of taifoon.io/bridge (arc /v1/chains, 2026-10-22); a deploy pipeline target (our vault on every bridge chain)"
     },
     "3692781": {
       "name": "Taifoon mainnet",
@@ -334,8 +596,8 @@
           },
           "status": "live",
           "since": "2026-09-26",
-          "notes": "demo pool (the covered hire); seller 0xdca0f0166bbc52a94073781d3971d8aa1938ef20; asset GLMR",
-          "seller": "0xdcA0F0166bbc52a94073781d3971D8aA1938ef20"
+          "notes": "demo pool (the covered hire); seller house:f5de4be9de9b6af4; asset GLMR",
+          "seller": "house:f5de4be9de9b6af4"
         },
         {
           "chain": 8453,
@@ -1828,11 +2090,45 @@
           "notes": "The coverage market: the scenario script of the assurance machine runs here and ends with the kill switch (S10). Same source, asset, evaluator, treasury and params as the public devnet line. Its owner (a set of KMS keys) may only pause, unpause or shut it down."
         },
         {
+          "chain": 36927,
+          "name": "AssuranceMarket (devnet, V4 dUSDC line, open-round suite 2026-10-28)",
+          "address": "0xDb2Ac8970b58770E9a107df78FbF9fDda7845A69",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0xd07a36b5bfb85193c1430c6faf26a591c2baaf5d46758e127021e79ea618e95a",
+            "block": 2419650
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "superseded",
+          "since": "2026-10-28",
+          "notes": "The first devnet open-round market. The bets suite ran on it (182 steps equal to the reference model) and ended with the shutdown it tests (2026-10-29): it now only settles its rounds. The line serves the open-round market deployed 2026-10-29."
+        },
+        {
+          "chain": 36927,
+          "name": "AssuranceMarket (devnet, V4 dUSDC line, open round)",
+          "address": "0xf8277ACD2a1ae7618DbbCc4879f3685c6e5382E7",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0x754e86d86e040d37dd6eefb9279a9de4a0030a59c579a36a6d1b40983091c88a",
+            "block": 2452024
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "devnet-only",
+          "since": "2026-10-29",
+          "notes": "The open-round market: openRound is anyone's (a job's round is listed by whoever lists it; the parties are read from the job). Same source, asset, evaluator, treasury and params as the coverage market. Its owner (a set of KMS keys) may only pause, unpause or shut it down. The suite never runs on it."
+        },
+        {
           "chain": 8453,
           "name": "AssuranceHook V4 (proxy, Base, USDC)",
           "address": "0x93122A47d1824afFA3bAa5751aacf4919F67eb25",
           "kind": "proxy",
-          "implementation": "0xF2C201eaaEAcd3047F33A436426CF6d4d588e6Bd",
+          "implementation": "0xE788150cC2964F78e67CFB7C16C0CC028a86e808",
           "deploy": {
             "tx": "0xd6b34cf6f6f407b9d379a5e6c1789e41eb79161c8847e5790e6746d513843aa5",
             "block": 52026814
@@ -1845,7 +2141,7 @@
           },
           "status": "live",
           "since": "2026-10-01",
-          "notes": "Settle-through-us line on Base (Assurance V4, JOB_ASSET = USDC, Cancun build of protocols/ours/assurance-v4 at ecd02615). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (evaluator key taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer (docs/revenue/16-base-settle-and-doer-pay.md)."
+          "notes": "Settle-through-us line on Base (Assurance V4, JOB_ASSET = USDC, Cancun build of protocols/ours/assurance-v4 at ecd02615). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (evaluator key taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer (docs/revenue/16-base-settle-and-doer-pay.md). Upgraded 2026-10-28 to V5.1 (implementation 0xE788150cC2964F78e67CFB7C16C0CC028a86e808) by Taifoon governance (3 of 5 KMS keys) at nonce 15 (safeTxHash 0xdfe511b190e6d67cf99af05b6364bbd3cf1e3fbbbf48118b99ec7dc966e63c58, tx 0x4e139bb2d8464e38b962e6eeed5f2c61b83f5b9938928ba42fa066c2a7a00ca6), with the owner's economy bounds setEconomyBounds(3000, 1000, the layer's payee) in the same call (schemas/phase0-gate.json). Still no arbitrator: registering one is its own yes."
         },
         {
           "chain": 8453,
@@ -1862,9 +2158,28 @@
             "sourcify": true,
             "etherscan": true
           },
-          "status": "live",
+          "status": "superseded",
           "since": "2026-10-01",
-          "notes": "Settle-through-us line on Base (Assurance V4, JOB_ASSET = USDC, Cancun build of protocols/ours/assurance-v4 at ecd02615). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (evaluator key taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer (docs/revenue/16-base-settle-and-doer-pay.md)."
+          "notes": "Settle-through-us line on Base (Assurance V4, JOB_ASSET = USDC, Cancun build of protocols/ours/assurance-v4 at ecd02615). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (evaluator key taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer (docs/revenue/16-base-settle-and-doer-pay.md). Superseded 2026-10-28 by the V5.1 implementation 0xE788150cC2964F78e67CFB7C16C0CC028a86e808."
+        },
+        {
+          "chain": 8453,
+          "name": "AssuranceHook V5.1 (implementation, Base, USDC)",
+          "address": "0xE788150cC2964F78e67CFB7C16C0CC028a86e808",
+          "kind": "implementation",
+          "deploy": {
+            "tx": "0x02582e48f32fdb26428d4841e473f2af645b5218a29507d9daffaab5e55577fe",
+            "block": 53211760
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null,
+            "etherscan": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "V5.1 of the Base settle line (openJobWithEconomy: every job's backers' leg, layer's leg and compensation from jev-wilson quoteEconomy; the owner sets only the bounds). Cancun via-IR build of protocols/ours/assurance-v4 at the attested source (AssuranceHook.sol sha256 2f89cccf…). Deployed by the KMS ops signer at nonce 220; behind the proxy 0x93122A47d1824afFA3bAa5751aacf4919F67eb25 since governance's upgradeToAndCall of 2026-10-28."
         },
         {
           "chain": 8453,
@@ -1962,14 +2277,14 @@
           "status": "live",
           "since": "2026-10-01",
           "notes": "The V4 Base line's first pool (share tfSIC): covers jobs whose seller of record is the KMS stand-in taifoon/tfBase-standin; asset USDC; backed with 0.30 USDC by the KMS ops signer. Premiums accrue here (premiumsReceived). First premium 114 units from job 0x44c87c866e84cd6a8acfcc522de775d843ac835b0701a5448c36bcb093318ab5.",
-          "seller": "0xDd9B2e8CEE41f66590f38214B6819B78eE8a0674"
+          "seller": "house:29549df360dbd4a1"
         },
         {
           "chain": 42161,
           "name": "AssuranceHook V4 (proxy, Arbitrum, USDC)",
           "address": "0x6423B2250d41Cf0F786F5e4F8b962b03c8483A0B",
           "kind": "proxy",
-          "implementation": "0x21485D8619ea2FEC37516C2CE0C949070303c80c",
+          "implementation": "0x9c76f79fd36B08Ecb7b1E38D2Cae0738879C90Ff",
           "deploy": {
             "tx": "0x2d228084534dac21883dd2725184a69fe05b89e562606ef632e3d63634b54738",
             "block": 510607085
@@ -1982,7 +2297,7 @@
           },
           "status": "live",
           "since": "2026-10-01",
-          "notes": "Settle-through-us line on Arbitrum One (Assurance V4, JOB_ASSET = Circle USDC, the same Cancun build as Base). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer."
+          "notes": "Settle-through-us line on Arbitrum One (Assurance V4, JOB_ASSET = Circle USDC, the same Cancun build as Base). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer. Upgraded 2026-10-28 to V5.1 (implementation 0x9c76f79fd36B08Ecb7b1E38D2Cae0738879C90Ff) by Taifoon governance (3 of 5 KMS keys) at nonce 1 (safeTxHash 0x7fd7619cfb39ea01777c717f17fde44f34afd477f3c44250eda3540a67ffbe65, tx 0xbc19b428b8fee04ca488a0721bfe867f5008bffa347d92dea65a079baac5b58f), with the owner's economy bounds setEconomyBounds(3000, 1000, the layer's payee) in the same call (schemas/phase0-gate.json). Still no arbitrator: registering one is its own yes."
         },
         {
           "chain": 42161,
@@ -1999,9 +2314,28 @@
             "etherscan": true,
             "sourcify": true
           },
-          "status": "live",
+          "status": "superseded",
           "since": "2026-10-01",
-          "notes": "Settle-through-us line on Arbitrum One (Assurance V4, JOB_ASSET = Circle USDC, the same Cancun build as Base). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer."
+          "notes": "Settle-through-us line on Arbitrum One (Assurance V4, JOB_ASSET = Circle USDC, the same Cancun build as Base). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-01 by the KMS ops signer. Superseded 2026-10-28 by the V5.1 implementation 0x9c76f79fd36B08Ecb7b1E38D2Cae0738879C90Ff."
+        },
+        {
+          "chain": 42161,
+          "name": "AssuranceHook V5.1 (implementation, Arbitrum, USDC)",
+          "address": "0x9c76f79fd36B08Ecb7b1E38D2Cae0738879C90Ff",
+          "kind": "implementation",
+          "deploy": {
+            "tx": "0x814e12cb1c7355bed6467be24caf4a0301fe5246d177bfa8a1cf2c4c1961d74c",
+            "block": 519141372
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null,
+            "etherscan": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "V5.1 of the Arbitrum settle line (openJobWithEconomy: every job's backers' leg, layer's leg and compensation from jev-wilson quoteEconomy; the owner sets only the bounds). Cancun via-IR build of protocols/ours/assurance-v4 at the attested source (AssuranceHook.sol sha256 2f89cccf…), JOB_ASSET 0xaf88d065e77c8cC2239327C5EDb3A432268e5831 (read from the live proxy). Deployed by the KMS ops signer at nonce 75 (plan digest 0xc99e448743799775f995d16df7e20ea37bf220bfc75eeee16132949eb7f52a46); behind the proxy 0x6423B2250d41Cf0F786F5e4F8b962b03c8483A0B since governance's upgradeToAndCall (tx 0xbc19b428b8fee04ca488a0721bfe867f5008bffa347d92dea65a079baac5b58f, block 519141408). Rehearsed on a fork first: only the bounds' two storage slots changed."
         },
         {
           "chain": 42161,
@@ -2099,7 +2433,7 @@
           "status": "live",
           "since": "2026-10-01",
           "notes": "The V4 Arbitrum line's first pool (share tfSIC): covers jobs whose seller of record is the KMS stand-in taifoon/tfBase-standin; asset USDC; backed with 0.60 USDC by the KMS ops signer. Premiums accrue here (premiumsReceived). First premium 155 units from job 0x0eaa3e2c23573cd2d0fb46f2cbfe3f6155671bacefa4f00d4b439cd28cc9f48f.",
-          "seller": "0xDd9B2e8CEE41f66590f38214B6819B78eE8a0674"
+          "seller": "house:29549df360dbd4a1"
         },
         {
           "chain": 5042,
@@ -2120,7 +2454,7 @@
           "status": "live",
           "since": "2026-10-03",
           "notes": "The V4 Arc line's first pool (share tfSIC): covers jobs whose seller of record is the KMS stand-in taifoon/tfBase-standin; asset USDC (the Arc ERC-20 facade); backed with 0.10 USDC by the KMS ops signer (approve 0xfa1b3282bbfb1fee66b88a2a9228cb1279d9fb4a8c7bd5b45a1392916bd4936a, deposit 0x65392f34666953bf8e44d67bf58310bd52549d4cc19d29f10f50951221e52d02). Premiums accrue here (premiumsReceived).",
-          "seller": "0xDd9B2e8CEE41f66590f38214B6819B78eE8a0674"
+          "seller": "house:29549df360dbd4a1"
         },
         {
           "chain": 4663,
@@ -2141,7 +2475,7 @@
           "status": "live",
           "since": "2026-10-03",
           "notes": "The V4 Robinhood line's first pool (share tfSIC): covers jobs whose seller of record is the KMS stand-in taifoon/tfBase-standin; asset USDG; backed with 0.30 USDG by the KMS ops signer (approve 0xc8bcf184a1708e7756125d5fe433117b636c40c45e9ef25bf9826a7e78261deb, deposit 0xace759a70b58324a76f00e8c920fa2ae9a76bf0e89a899f2aa2ad0b212778822). Premiums accrue here (premiumsReceived).",
-          "seller": "0xDd9B2e8CEE41f66590f38214B6819B78eE8a0674"
+          "seller": "house:29549df360dbd4a1"
         },
         {
           "chain": 8453,
@@ -2330,7 +2664,7 @@
           "status": "live",
           "since": "2026-10-05",
           "notes": "The V4 Monad line's stand-in pool (share tCOVER): covers jobs whose seller of record is the KMS stand-in taifoon/tfBase-standin; asset USDC. Opened empty by the KMS ops signer on 2026-10-05 so the five V4 lines hold the same pools; no deposit was made.",
-          "seller": "0xDd9B2e8CEE41f66590f38214B6819B78eE8a0674"
+          "seller": "house:29549df360dbd4a1"
         },
         {
           "chain": 143,
@@ -2413,6 +2747,25 @@
           "notes": "Two-sided job assurance (FOR / AGAINST / COVER) on the Base V4 USDC line. Caps: COVER <= 1x price, AGAINST <= 0.5x, fee max(49 bps, 0.02 USDC), no senior backing below 5 distinct buyers. Its owner (a set of KMS keys) may only pause, unpause or shut it down. No arbiter seat yet."
         },
         {
+          "chain": 8453,
+          "name": "AssuranceMarket (Base, V4 USDC line, open round)",
+          "address": "0xf30601e57FC9c07910a2826e904c08dDe070be9A",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0x2ce146afa05dec8ac16ec4e41d9d646c1a8ad15f259ac77fc1e8e4e715e75ef3",
+            "block": 53206898
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "The open-round market on the Base V4 USDC line: openRound is anyone's (a job's round is listed by whoever lists it; the parties are read from the job). Same source, asset, evaluator, treasury and params as the Base market 0xAfc864dBb0B100581F9fcFF64969E57A0F063Ef3. Owned by Taifoon governance (3 of 5 KMS keys) from birth (KMS deploy pipeline, plan digest 0x127e02fcbd10fcefd58365b7a940327fc1de06f23d69aa1b9c3000192a363847, deployer nonce 38); the owner may only pause, unpause or shut it down. No arbiter seat yet."
+        },
+        {
           "chain": 42161,
           "name": "V4OutcomeSource (Arbitrum, V4 USDC hook)",
           "address": "0x47F48A3C9188547c988eeCE1052a022bA843E6a7",
@@ -2451,11 +2804,30 @@
           "notes": "Two-sided job assurance on the Arbitrum V4 USDC line; the same caps as Base. Its owner (a set of KMS keys) may only pause, unpause or shut it down. No arbiter seat yet."
         },
         {
+          "chain": 42161,
+          "name": "AssuranceMarket (Arbitrum, V4 USDC line, open round)",
+          "address": "0xf2F7F4E06e7c8dE8D7F9F5eFdE83B030a7692672",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0x4abd1774fad2f9f6cba1bf1c77dbc7fdf80b46ef932d30e0df98547318ad227f",
+            "block": 519142525
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "The open-round market on the Arbitrum V4 USDC line: openRound is anyone's (a job's round is listed by whoever lists it; the parties are read from the job). Same outcome source, asset, evaluator, treasury, caps and params as the live market 0xAfc864dBb0B100581F9fcFF64969E57A0F063Ef3. Owned by Taifoon governance (3 of 5 KMS keys) from birth (KMS deploy pipeline); the owner may only pause, unpause or shut it down. No arbiter seat yet."
+        },
+        {
           "chain": 5042,
           "name": "AssuranceHook V4 (proxy, Arc, USDC)",
           "address": "0x1c7c44e1A43d661675A7f1E583d351adfD48F872",
           "kind": "proxy",
-          "implementation": "0x599e4294dEe6b536126282a9394bFB370caC872c",
+          "implementation": "0x175182Dd6b73Db74fd904F0fBe29b5D90f003913",
           "deploy": {
             "tx": "0xa529e6b139354112e2f9df144f1827b6310a390784b1051a48fb2605f212d54e",
             "block": 23920092
@@ -2468,7 +2840,7 @@
           },
           "status": "live",
           "since": "2026-10-02",
-          "notes": "Settle-through-us line on Arc (Assurance V4, JOB_ASSET = USDC, the ERC-20 facade 0x3600… of Arc native USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer."
+          "notes": "Settle-through-us line on Arc (Assurance V4, JOB_ASSET = USDC, the ERC-20 facade 0x3600… of Arc native USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer. Upgraded 2026-10-28 to V5.1 (implementation 0x175182Dd6b73Db74fd904F0fBe29b5D90f003913) by Taifoon governance (3 of 5 KMS keys) at nonce 18 (safeTxHash 0x4f3168963f85ce3ba9c24c43f68b0f2bf55aa334131093d6be9a2027f9e8e9b6, tx 0x056cb4d8d7326c20398e87a4b1f685cd803ec571f22f1f9a5ad6979c87337018), with the owner's economy bounds setEconomyBounds(3000, 1000, the layer's payee) in the same call (schemas/phase0-gate.json). Still no arbitrator: registering one is its own yes."
         },
         {
           "chain": 5042,
@@ -2485,9 +2857,28 @@
             "etherscan": true,
             "sourcify": true
           },
-          "status": "live",
+          "status": "superseded",
           "since": "2026-10-02",
-          "notes": "Settle-through-us line on Arc (Assurance V4, JOB_ASSET = USDC, the ERC-20 facade 0x3600… of Arc native USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer."
+          "notes": "Settle-through-us line on Arc (Assurance V4, JOB_ASSET = USDC, the ERC-20 facade 0x3600… of Arc native USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer. Superseded 2026-10-28 by the V5.1 implementation 0x175182Dd6b73Db74fd904F0fBe29b5D90f003913."
+        },
+        {
+          "chain": 5042,
+          "name": "AssuranceHook V5.1 (implementation, Arc, USDC)",
+          "address": "0x175182Dd6b73Db74fd904F0fBe29b5D90f003913",
+          "kind": "implementation",
+          "deploy": {
+            "tx": "0x09e84b4e6027c7c80ec7d3f405c54e008eecc56e2bc08cf687a752c609a19306",
+            "block": 28357302
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null,
+            "etherscan": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "V5.1 of the Arc settle line (openJobWithEconomy: every job's backers' leg, layer's leg and compensation from jev-wilson quoteEconomy; the owner sets only the bounds). Cancun via-IR build of protocols/ours/assurance-v4 at the attested source (AssuranceHook.sol sha256 2f89cccf…), JOB_ASSET 0x3600000000000000000000000000000000000000 (read from the live proxy). Deployed by the KMS ops signer at nonce 91 (plan digest 0x2ccb942a0047d40cec39d45ad61c6d0453a1d0d4627d8ac1f6ca63231072c43c); behind the proxy 0x1c7c44e1A43d661675A7f1E583d351adfD48F872 since governance's upgradeToAndCall (tx 0x056cb4d8d7326c20398e87a4b1f685cd803ec571f22f1f9a5ad6979c87337018, block 28357312). Rehearsed on a fork first: only the bounds' two storage slots changed."
         },
         {
           "chain": 5042,
@@ -2605,11 +2996,106 @@
           "notes": "Two-sided job assurance on the Arc V4 USDC line; the same caps as Base. Its owner (a set of KMS keys) may only pause, unpause or shut it down. No arbiter seat yet."
         },
         {
+          "chain": 5042,
+          "name": "AssuranceMarket (Arc, V4 USDC line, open round)",
+          "address": "0x91c7EFbD5f0876afF43BC0a8CB063d0a79ACD307",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0xeca1966c40e2d6b1104aca22669d9bdec87d285a54c7aff68a6c69d79acf1b7f",
+            "block": 28457115
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-29",
+          "notes": "The open-round market on the Arc V4 USDC line: openRound is anyone's (a job's round is listed by whoever lists it; the parties are read from the job). Same outcome source, asset, evaluator, treasury, caps and params as the live market 0x29fEEc116e0CAbbaf38e9EBF2BBf65d82D672104. Owned by Taifoon governance (3 of 5 KMS keys) from birth (KMS deploy pipeline); the owner may only pause, unpause or shut it down. No arbiter seat yet."
+        },
+        {
+          "chain": 8453,
+          "name": "JevArbiter (Base, V4 USDC hook)",
+          "address": "0x91c7EFbD5f0876afF43BC0a8CB063d0a79ACD307",
+          "kind": "adapter",
+          "deploy": {
+            "tx": "0xc328bf8a1611cfe4b3b6e67bdb08428f2fbfa849695242bbeccbbd870747d8ab",
+            "block": 53242352
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-29",
+          "notes": "The arbiter seat of the Base V4 USDC hook 0x93122A47d1824afFA3bAa5751aacf4919F67eb25 (V5.1): JevArbiter(hook, JevAnswerLogV2 0xC08dfc61d702AEA45d1EF2515d8BDA36d548C75c, [ruler]) — rule(jobId, sellerWins, answersDigest) on a DISPUTED job, findCheated on an adjudicated loss, citing a Jev answer recorded on the log. No owner, no setter: the rulers are fixed at construction (ruler = the Jev evaluator key, a KMS wallet named in the registry wallets and kept out of the public subset; no owner authority); rotating them is a new arbiter. Registered by Taifoon governance (3 of 5 KMS keys): hook.setArbitrator(this, true), safeTxHash 0x8dfe0e6ca7e5047acf89d354d1f71d4e795f4d0377d957204a5cb56c2309c573 at governance nonce 16, exec tx 0x331b22dce5cfd3c5428b0f176b2013f9f93115e5268ae5794df4b41d3dcd3309 (ExecutionSuccess, 3 KMS owner seats). Deployed through the key-service deploy pipeline (manifest protocols/ours/assurance-bets/mainnet/8453-arbiter.manifest.json, run record 8453-arbiter.run.json; artifact mainnet/artifacts/JevArbiter.cancun.json: solc 0.8.24, cancun, via-IR). With the seat held, jev-wilson quoteEconomy reads arbitrator=true on this line and cover is sold. Owner 2026-10-29: \"the arbiter digest for the Book: this you can do\". The same address as the Arc open-round market (the same deployer at nonce 40 on both chains): a different contract on a different chain."
+        },
+        {
+          "chain": 42161,
+          "name": "JevArbiter (Arbitrum, V4 USDC hook)",
+          "address": "0x511a1e52253ae441470C1F41B0bCb280F1600538",
+          "kind": "adapter",
+          "deploy": {
+            "tx": "0x70f0986375506ceeab8ce371593fccf09824daae415684f308ce2881196b8298",
+            "block": 519345238
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-29",
+          "notes": "The arbiter seat of the Arbitrum V4 USDC hook 0x6423B2250d41Cf0F786F5e4F8b962b03c8483A0B (V5.1): JevArbiter(hook, JevAnswerLog 0x29fEEc116e0CAbbaf38e9EBF2BBf65d82D672104, [ruler]) — rule(jobId, sellerWins, answersDigest) on a DISPUTED job, findCheated on an adjudicated loss, citing a Jev answer recorded on the log. No owner, no setter: the rulers are fixed at construction (ruler = the Jev evaluator key, a KMS wallet named in the registry wallets and kept out of the public subset; no owner authority); rotating them is a new arbiter. Registered by Taifoon governance on Arbitrum, tfArb (3 of 5 KMS keys): hook.setArbitrator(this, true), safeTxHash 0xc69a95bd65d389c7d3577e9cf9bff143a5d244d4227c425bfb56483604493c89 at governance nonce 2, exec tx 0x0299ab131e174640ca07ddff27b1d40496bbf1ae3ba41d95a87f4d1e14a235b8 (ExecutionSuccess, 3 KMS owner seats). Deployed through the key-service deploy pipeline (manifest protocols/ours/assurance-bets/mainnet/42161-arbiter.manifest.json, run record 42161-arbiter.run.json; artifact mainnet/artifacts/JevArbiter.cancun.json: solc 0.8.24, cancun, via-IR). With the seat held, jev-wilson quoteEconomy reads arbitrator=true on this line and cover is sold. Owner 2026-10-29: \"the arbiter digest for the Book: this you can do\"."
+        },
+        {
+          "chain": 5042,
+          "name": "JevArbiter (Arc, V4 USDC hook)",
+          "address": "0x0415247AF4F7DBA3948e752af1c2acc6BFB07afB",
+          "kind": "adapter",
+          "deploy": {
+            "tx": "0xd9827b4dc3fae83a1f12fd76af56b98959a8f1c171369f5c9fbd8d1a18cd8e2c",
+            "block": 28470348
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-29",
+          "notes": "The arbiter seat of the Arc V4 USDC hook 0x1c7c44e1A43d661675A7f1E583d351adfD48F872 (V5.1): JevArbiter(hook, JevAnswerLog 0x45214361A8cADb8aEe6302cd5653E119E5a89839, [ruler]) — rule(jobId, sellerWins, answersDigest) on a DISPUTED job, findCheated on an adjudicated loss, citing a Jev answer recorded on the log. No owner, no setter: the rulers are fixed at construction (ruler = the Jev evaluator key, a KMS wallet named in the registry wallets and kept out of the public subset; no owner authority); rotating them is a new arbiter. Registered by Taifoon governance (3 of 5 KMS keys): hook.setArbitrator(this, true), safeTxHash 0x2062d6ff4396c592c9893f8215b438524b26101196fcfacdfe90cee7a6ae5d05 at governance nonce 19, exec tx 0x9bc41a577ef8f7d63b0f41d0d9391de711aabb9d416bc791b88158565cd0cb93 (ExecutionSuccess, 3 KMS owner seats). Deployed through the key-service deploy pipeline (manifest protocols/ours/assurance-bets/mainnet/5042-arbiter.manifest.json, run record 5042-arbiter.run.json; artifact mainnet/artifacts/JevArbiter.cancun.json: solc 0.8.24, cancun, via-IR). With the seat held, jev-wilson quoteEconomy reads arbitrator=true on this line and cover is sold. Owner 2026-10-29: \"the arbiter digest for the Book: this you can do\"."
+        },
+        {
+          "chain": 143,
+          "name": "JevArbiter (Monad, V4 USDC hook)",
+          "address": "0x3c853689Cf1B91cc9Ce1dD287A93438447876388",
+          "kind": "adapter",
+          "deploy": {
+            "tx": "0x116f4216f1e8ce56ae98b4d63bc92aa9af4efacaade5d712cab108dff62c78b6",
+            "block": 117602666
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-29",
+          "notes": "The arbiter seat of the Monad V4 USDC hook 0xBf4283b791d5a5541F01BC93ef5DD9B9dC8f334c (V5.1): JevArbiter(hook, JevAnswerLog 0x29fEEc116e0CAbbaf38e9EBF2BBf65d82D672104, [ruler]) — rule(jobId, sellerWins, answersDigest) on a DISPUTED job, findCheated on an adjudicated loss, citing a Jev answer recorded on the log. No owner, no setter: the rulers are fixed at construction (ruler = the Jev evaluator key, a KMS wallet named in the registry wallets and kept out of the public subset; no owner authority); rotating them is a new arbiter. Registered by Taifoon governance (3 of 5 KMS keys): hook.setArbitrator(this, true), safeTxHash 0xa782351f6e659d661b3bef0cb085aa787453a8a11824c3656d646d99f8647808 at governance nonce 14, exec tx 0xe7c245ca9fc2e52bed0313a8123af6a0524b0fab3971c7c5d92e11838fea756b (ExecutionSuccess, 3 KMS owner seats). Deployed through the key-service deploy pipeline (manifest protocols/ours/assurance-bets/mainnet/143-arbiter.manifest.json, run record 143-arbiter.run.json; artifact mainnet/artifacts/JevArbiter.cancun.json: solc 0.8.24, cancun, via-IR). With the seat held, jev-wilson quoteEconomy reads arbitrator=true on this line and cover is sold. Owner 2026-10-29: \"the arbiter digest for the Book: this you can do\"."
+        },
+        {
           "chain": 4663,
           "name": "AssuranceHook V4 (proxy, Robinhood, USDG)",
           "address": "0xBf4283b791d5a5541F01BC93ef5DD9B9dC8f334c",
           "kind": "proxy",
-          "implementation": "0x71FA11e54718B6F409a892e78AE9077eB44f23D3",
+          "implementation": "0xe4c0Ccb0e2DbD3F4B5Ec403e91414fA340560561",
           "deploy": {
             "tx": "0xeae30da25ef73af3a0abd70d3701533c67ea9bcf7ce543e56bdd0c5831c882d2",
             "block": 78454142
@@ -2622,7 +3108,7 @@
           },
           "status": "live",
           "since": "2026-10-02",
-          "notes": "Settle-through-us line on Robinhood Chain (Assurance V4, JOB_ASSET = USDG, Global Dollar). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer."
+          "notes": "Settle-through-us line on Robinhood Chain (Assurance V4, JOB_ASSET = USDG, Global Dollar). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer. Upgraded 2026-10-28 to V5.1 (implementation 0xe4c0Ccb0e2DbD3F4B5Ec403e91414fA340560561) by Taifoon governance (3 of 5 KMS keys) at nonce 18 (safeTxHash 0x77a46c5217e090646b76b275094f3440c2c1dc73560b5dba071fb23de4934937, tx 0x9bcc9139829df8377a4bc6c3bf3283bc67c705bc4edad7441efce5df563cb0f9), with the owner's economy bounds setEconomyBounds(3000, 1000, the layer's payee) in the same call (schemas/phase0-gate.json). Still no arbitrator: registering one is its own yes."
         },
         {
           "chain": 4663,
@@ -2639,9 +3125,28 @@
             "etherscan": true,
             "sourcify": true
           },
-          "status": "live",
+          "status": "superseded",
           "since": "2026-10-02",
-          "notes": "Settle-through-us line on Robinhood Chain (Assurance V4, JOB_ASSET = USDG, Global Dollar). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer."
+          "notes": "Settle-through-us line on Robinhood Chain (Assurance V4, JOB_ASSET = USDG, Global Dollar). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer. Superseded 2026-10-28 by the V5.1 implementation 0xe4c0Ccb0e2DbD3F4B5Ec403e91414fA340560561."
+        },
+        {
+          "chain": 4663,
+          "name": "AssuranceHook V5.1 (implementation, Robinhood, USDG)",
+          "address": "0xe4c0Ccb0e2DbD3F4B5Ec403e91414fA340560561",
+          "kind": "implementation",
+          "deploy": {
+            "tx": "0x7dc44a5f834dfbcf2391c8e5eb372dc84e74181ccfbf3a0115d6107ee3550328",
+            "block": 100325225
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null,
+            "etherscan": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "V5.1 of the Robinhood settle line (openJobWithEconomy: every job's backers' leg, layer's leg and compensation from jev-wilson quoteEconomy; the owner sets only the bounds). Cancun via-IR build of protocols/ours/assurance-v4 at the attested source (AssuranceHook.sol sha256 2f89cccf…), JOB_ASSET 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168 (read from the live proxy). Deployed by the KMS ops signer at nonce 64 (plan digest 0x80ea0faa9d58a08332567d010a88d34534c846ee1df22fd3c7c9e5aab758e8c5); behind the proxy 0xBf4283b791d5a5541F01BC93ef5DD9B9dC8f334c since governance's upgradeToAndCall (tx 0x9bcc9139829df8377a4bc6c3bf3283bc67c705bc4edad7441efce5df563cb0f9, block 100325279). Rehearsed on a fork first: only the bounds' two storage slots changed."
         },
         {
           "chain": 4663,
@@ -2725,7 +3230,7 @@
           "name": "AssuranceHook V4 (proxy, Monad, USDC)",
           "address": "0xBf4283b791d5a5541F01BC93ef5DD9B9dC8f334c",
           "kind": "proxy",
-          "implementation": "0x71FA11e54718B6F409a892e78AE9077eB44f23D3",
+          "implementation": "0x7D93c3B6Cca19581010bA2543e39F3DD231965eb",
           "deploy": {
             "tx": "0x5a99ced28a2c68d1a977a67deb2d7741f66c09c9fdd2f9ce07ffe6f5c467af25",
             "block": 109968745
@@ -2738,7 +3243,7 @@
           },
           "status": "live",
           "since": "2026-10-02",
-          "notes": "Settle-through-us line on Monad (Assurance V4, JOB_ASSET = Circle USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer."
+          "notes": "Settle-through-us line on Monad (Assurance V4, JOB_ASSET = Circle USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer. Upgraded 2026-10-28 to V5.1 (implementation 0x7D93c3B6Cca19581010bA2543e39F3DD231965eb) by Taifoon governance (3 of 5 KMS keys) at nonce 13 (safeTxHash 0x2e2df6bd2a3f298ae3271f234b58c85dae679338ae8cb328c55b450a91bfca80, tx 0x0ff93a3e437b82f5207700fff1de96ac75344df2738205cd73ac1c2ac515a81f), with the owner's economy bounds setEconomyBounds(3000, 1000, the layer's payee) in the same call (schemas/phase0-gate.json). Still no arbitrator: registering one is its own yes."
         },
         {
           "chain": 143,
@@ -2755,9 +3260,28 @@
             "etherscan": true,
             "sourcify": true
           },
-          "status": "live",
+          "status": "superseded",
           "since": "2026-10-02",
-          "notes": "Settle-through-us line on Monad (Assurance V4, JOB_ASSET = Circle USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer."
+          "notes": "Settle-through-us line on Monad (Assurance V4, JOB_ASSET = Circle USDC). Owned by Taifoon governance (3 of 5 KMS keys). Jobs name the fee-forwarding JudgeAdapter as evaluator (the same KMS evaluator key as Base, taifoon/tfBase-evaluator); its fee goes to the KMS vault. No arbitrator. Deployed 2026-10-02 by the KMS ops signer. Superseded 2026-10-28 by the V5.1 implementation 0x7D93c3B6Cca19581010bA2543e39F3DD231965eb."
+        },
+        {
+          "chain": 143,
+          "name": "AssuranceHook V5.1 (implementation, Monad, USDC)",
+          "address": "0x7D93c3B6Cca19581010bA2543e39F3DD231965eb",
+          "kind": "implementation",
+          "deploy": {
+            "tx": "0x380353925ab0d8471012aea38c9a15250654a0bc7ee9e2175d80b6a91761fb08",
+            "block": 117412928
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null,
+            "etherscan": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "V5.1 of the Monad settle line (openJobWithEconomy: every job's backers' leg, layer's leg and compensation from jev-wilson quoteEconomy; the owner sets only the bounds). Cancun via-IR build of protocols/ours/assurance-v4 at the attested source (AssuranceHook.sol sha256 2f89cccf…), JOB_ASSET 0x754704Bc059F8C67012fEd69BC8A327a5aafb603 (read from the live proxy). Deployed by the KMS ops signer at nonce 24 (plan digest 0x5d691544e11dbdf5486a496c0266a83165f53a2b76b877031f97ce2ba21d6df1); behind the proxy 0xBf4283b791d5a5541F01BC93ef5DD9B9dC8f334c since governance's upgradeToAndCall (tx 0x0ff93a3e437b82f5207700fff1de96ac75344df2738205cd73ac1c2ac515a81f, block 117412944). Rehearsed on a fork first: only the bounds' two storage slots changed."
         },
         {
           "chain": 143,
@@ -2875,6 +3399,25 @@
           "notes": "Two-sided job assurance on the Robinhood V4 USDG line; the same caps as Base. Its owner (a set of KMS keys) may only pause, unpause or shut it down. No arbiter seat yet."
         },
         {
+          "chain": 4663,
+          "name": "AssuranceMarket (Robinhood, V4 USDG line, open round)",
+          "address": "0x9f5bfC720d2ea054993fB22c64f378479102C425",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0xecfde459da163635e35ab768b4c40821e12436c45acf7f3282b8726177e3c4ca",
+            "block": 100326815
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "The open-round market on the Robinhood V4 USDG line: openRound is anyone's (a job's round is listed by whoever lists it; the parties are read from the job). Same outcome source, asset, evaluator, treasury, caps and params as the live market 0x29fEEc116e0CAbbaf38e9EBF2BBf65d82D672104. Owned by Taifoon governance (3 of 5 KMS keys) from birth (KMS deploy pipeline); the owner may only pause, unpause or shut it down. No arbiter seat yet."
+        },
+        {
           "chain": 143,
           "name": "V4OutcomeSource (Monad, V4 USDC hook)",
           "address": "0x47F48A3C9188547c988eeCE1052a022bA843E6a7",
@@ -2911,6 +3454,25 @@
           "status": "live",
           "since": "2026-10-02",
           "notes": "Two-sided job assurance on the Monad V4 USDC line; the same caps as Base. Its owner (a set of KMS keys) may only pause, unpause or shut it down. No arbiter seat yet."
+        },
+        {
+          "chain": 143,
+          "name": "AssuranceMarket (Monad, V4 USDC line, open round)",
+          "address": "0x83BC44BD6d4065B336DCCBE2fb82f4C984Ae20c9",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0x9a83db622222fea43d3fc1c0b87e7ac006d3055494966312c781c9623728bcc7",
+            "block": 117413459
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "etherscan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-10-28",
+          "notes": "The open-round market on the Monad V4 USDC line: openRound is anyone's (a job's round is listed by whoever lists it; the parties are read from the job). Same outcome source, asset, evaluator, treasury, caps and params as the live market 0xAfc864dBb0B100581F9fcFF64969E57A0F063Ef3. Owned by Taifoon governance (3 of 5 KMS keys) from birth (KMS deploy pipeline); the owner may only pause, unpause or shut it down. No arbiter seat yet."
         },
         {
           "chain": 36927,
@@ -3085,7 +3647,7 @@
           },
           "status": "devnet-only",
           "since": "2026-10-06",
-          "notes": "Assurance V5.1 devnet implementation behind 0xE7e7660f51c221f3223EA58b42738037cdf048b3: per-job economy terms from jev-wilson quoteEconomy committed at openJobWithEconomy, owner bounds only (setEconomyBounds), compensation on a no-show and on a standing rejection. Paris via-IR variant (devnet/make-devnet.sh), NOT bytecode-identical to a Cancun build. Created by taifoon/deployer through kms-access."
+          "notes": "Assurance V5.1 devnet implementation behind 0xE7e7660f51c221f3223EA58b42738037cdf048b3: per-job economy terms from jev-wilson quoteEconomy committed at openJobWithEconomy, owner bounds only (setEconomyBounds), compensation on a no-show and on a standing rejection. Paris via-IR variant (devnet/make-devnet.sh), NOT bytecode-identical to a Cancun build. Created by taifoon/deployer through key-service."
         },
         {
           "chain": 36927,
@@ -3294,7 +3856,7 @@
           "status": "devnet-only",
           "since": "2026-10-06",
           "notes": "The GRID pool behind the stand-in seller (KMS taifoon/tfBase-standin), opened through the GRID-line factory (permissionless createPool) and backed with 1,000 GRID (mock) by the devnet deployer key; share symbol tfSIG.",
-          "seller": "0xDd9B2e8CEE41f66590f38214B6819B78eE8a0674"
+          "seller": "house:29549df360dbd4a1"
         }
       ]
     },
@@ -3825,6 +4387,42 @@
           "status": "live",
           "since": "2026-10-15",
           "notes": "Evaluator adapter on Base for the V4 hook 0x93122A47d1824afFA3bAa5751aacf4919F67eb25: anchored verdict + a vetoable delay."
+        },
+        {
+          "chain": 3692781,
+          "name": "JevDecisionLog",
+          "address": "0xaEbF9084Bb32eB2E0F58537526A8877dd1436b23",
+          "kind": "log",
+          "deploy": {
+            "tx": "0x9d8716b1e23cabdf296f1a649926a997d8fcb92af86de08051c5953c77c63955",
+            "block": 2598383
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-11-08",
+          "notes": "Jev decisions on Taifoon mainnet: no owner; same address on every chain."
+        },
+        {
+          "chain": 3692781,
+          "name": "JevAnswerLogV2",
+          "address": "0xC08dfc61d702AEA45d1EF2515d8BDA36d548C75c",
+          "kind": "log",
+          "deploy": {
+            "tx": "0x7c14b5a49cd605945ca8131fa3a854d86ec54be4f0335f73f0f42efaf270100c",
+            "block": 2598386
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-11-08",
+          "notes": "Jev answers on Taifoon mainnet: guardian Taifoon governance (3 of 5 KMS keys), delayed tombstoned rotation."
         }
       ]
     },
@@ -4272,6 +4870,58 @@
           "status": "live",
           "since": null,
           "notes": "Circle USDC on Arbitrum One, 6 decimals; the job asset of the Arbitrum settle-through-us line. Named apart from \"USDC\" so it is not an x402 pay network (lib/x402-any-chain takes tokens named exactly USDC)."
+        },
+        {
+          "chain": 1284,
+          "name": "GLINT",
+          "address": "0xcd3B51D98478D53F4515A306bE565c6EebeF1D58",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Beamswap GLINT on Moonbeam, 18 decimals; the token the GLINT bridge escrows.",
+          "verification_note": "Checked 2026-11-12: symbol() reads GLINT on chain; the Coinbase and CoinMarketCap listings name this address for GLINT on Moonbeam."
+        },
+        {
+          "chain": 43114,
+          "name": "USDC",
+          "address": "0xB97EF9Ef8734C71904D8002F8b6Bc66Dd9c48a6E",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Circle native USDC on Avalanche C-Chain, 6 decimals; EIP-712 domain name \"USD Coin\", version \"2\" (read on chain 2026-12-01: name(), version())."
+        },
+        {
+          "chain": 24101,
+          "name": "USDC",
+          "address": "0x16e43840d8D79896A389a3De85aB0B0210C05685",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Bridged USDC on Incentiv, 6 decimals; pays by the incentiv-eoa-tx and incentiv-userop x402 schemes, not EIP-3009."
         }
       ]
     },
@@ -6335,7 +6985,7 @@
           },
           "status": "live",
           "since": "2026-10-14",
-          "notes": "Superroot anchor on Taifoon devnet: the roots the relayer pushed here; verifiers on this chain ask isKnownSuperroot(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+          "notes": "Superroot anchor on Taifoon devnet: holds the superroots its updater pushes (a ring of 256); verifiers on this chain ask isKnownSuperroot() and current(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
         },
         {
           "chain": 3692781,
@@ -6353,7 +7003,7 @@
           },
           "status": "live",
           "since": "2026-10-14",
-          "notes": "Superroot anchor on Taifoon mainnet: the roots the relayer pushed here; verifiers on this chain ask isKnownSuperroot(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+          "notes": "Superroot anchor on Taifoon mainnet: holds the superroots its updater pushes (a ring of 256); verifiers on this chain ask isKnownSuperroot() and current(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
         },
         {
           "chain": 8453,
@@ -6372,7 +7022,7 @@
           },
           "status": "live",
           "since": "2026-10-15",
-          "notes": "Superroot anchor on Base: the roots the relayer pushed here; verifiers on this chain ask isKnownSuperroot(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+          "notes": "Superroot anchor on Base: holds the superroots its updater pushes (a ring of 256); verifiers on this chain ask isKnownSuperroot() and current(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
         },
         {
           "chain": 100,
@@ -6391,7 +7041,7 @@
           },
           "status": "live",
           "since": "2026-10-16",
-          "notes": "Superroot anchor on Gnosis: the roots the relayer pushed here; verifiers on this chain ask isKnownSuperroot(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+          "notes": "Superroot anchor on Gnosis: holds the superroots its updater pushes (a ring of 256); verifiers on this chain ask isKnownSuperroot() and current(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
         },
         {
           "chain": 5042,
@@ -6410,7 +7060,7 @@
           },
           "status": "live",
           "since": "2026-10-16",
-          "notes": "Superroot anchor on Arc: the roots the relayer pushed here; verifiers on this chain ask isKnownSuperroot(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+          "notes": "Superroot anchor on Arc: holds the superroots its updater pushes (a ring of 256); verifiers on this chain ask isKnownSuperroot() and current(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
         },
         {
           "chain": 143,
@@ -6429,7 +7079,7 @@
           },
           "status": "live",
           "since": "2026-10-16",
-          "notes": "Superroot anchor on Monad: the roots the relayer pushed here; verifiers on this chain ask isKnownSuperroot(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+          "notes": "Superroot anchor on Monad: holds the superroots its updater pushes (a ring of 256); verifiers on this chain ask isKnownSuperroot() and current(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
         },
         {
           "chain": 4663,
@@ -6448,7 +7098,7 @@
           },
           "status": "live",
           "since": "2026-10-16",
-          "notes": "Superroot anchor on Robinhood Chain: the roots the relayer pushed here; verifiers on this chain ask isKnownSuperroot(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+          "notes": "Superroot anchor on Robinhood Chain: holds the superroots its updater pushes (a ring of 256); verifiers on this chain ask isKnownSuperroot() and current(). Same address on every chain; deployed by the deploy pipeline (deploy/modules/superroot-anchor.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
         }
       ]
     },
@@ -7133,7 +7783,832 @@
           },
           "status": "live",
           "since": "2026-09",
-          "notes": "Read on chain 2026-10-17: workOracle = tfm-grid-oracle 0x02bC4011352606feD4C277566a8350fB1192C432, usageReporter / settler / granter / window / rebuyer unset, rhoBps 50000, paidUsage7d 0."
+          "notes": "Read on chain 2026-10-17: workOracle = tfm-grid-oracle house:59763587884fcf94, usageReporter / settler / granter / window / rebuyer unset, rhoBps 50000, paidUsage7d 0."
+        }
+      ]
+    },
+    "venice": {
+      "owner": "third-party",
+      "description": "Venice AI (venice.ai): the VVV token, its staking proxy (sVVV; a non-zero stake lets a wallet mint a Venice API key) and DIEM on Base. Read from docs.venice.ai 2026-10-20; the staking proxy is EIP-1967 (implementation 0xe37a7920dbc11253ac6d031c29f592f71b348dca on 2026-10-20).",
+      "contracts": [
+        {
+          "chain": 8453,
+          "name": "VVV",
+          "address": "0xacfE6019Ed1A7Dc6f7B508C02d1b04ec88cC21bf",
+          "kind": "token",
+          "verified": {
+            "blockscout": true,
+            "basescan": true
+          },
+          "status": "live",
+          "since": "2025-01-23",
+          "notes": "Venice token, 18 decimals (docs.venice.ai/overview/vvv-diem).",
+          "deploy": {
+            "tx": "0x4e3ce1837c3704662f4a3bdea6edfbae99c08d01c8f07f47cec6ad593dc05b70",
+            "block": 25430182
+          }
+        },
+        {
+          "chain": 8453,
+          "name": "VVV-staking",
+          "address": "0x321b7ff75154472B18EDb199033fF4D116F340Ff",
+          "kind": "proxy",
+          "verified": {
+            "blockscout": true,
+            "basescan": true
+          },
+          "status": "live",
+          "since": "2025-01-23",
+          "notes": "VVV staking (sVVV): stake(address,uint256) on the implementation; balanceOf(address) = staked VVV. The vault wallet staked 0.0704 VVV on 2026-10-20 (tx 0x4ec2b85bb4a7432707dc6c27244bdac058312ec33bdc85713fe351c35385254e).",
+          "implementation": "0xe37A7920dbc11253ac6d031C29f592f71B348DCA",
+          "deploy": {
+            "tx": "0xeb73b6ed7394d7b6bda8fac253cc4063be0c87f687dc2229374b17c4e1d9a3c6",
+            "block": 25430182
+          }
+        },
+        {
+          "chain": 8453,
+          "name": "DIEM",
+          "address": "0xF4d97F2da56e8c3098f3a8D538DB630A2606a024",
+          "kind": "token",
+          "verified": {
+            "blockscout": true,
+            "basescan": true
+          },
+          "status": "live",
+          "since": "2025-08-17",
+          "notes": "DIEM, 18 decimals: 1 staked DIEM = 1 USD of Venice inference a day (docs.venice.ai/overview/vvv-diem).",
+          "deploy": {
+            "tx": "0x5d90f2884c5006796a4f8922bec62882f50e4b4fa6678bb928898f200d7985ec",
+            "block": 34328491
+          }
+        }
+      ]
+    },
+    "lifi": {
+      "owner": "third-party",
+      "description": "LI.FI (li.fi): the LI.FI Diamond (EIP-2535) its quotes route through; the same address on every chain LI.FI serves. The deploy pipeline funds a target chain through arc /v1/bridge/plan, whose native plans call it (lifi:gasZipBridge, lifi:across, lifi:relaydepository, lifi:layerswap).",
+      "contracts": [
+        {
+          "chain": 8453,
+          "name": "LiFiDiamond",
+          "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+          "kind": "router",
+          "deploy": {
+            "tx": "0x598d00b97a13516605977159679f258c57f0680b8f5a6d7571e087a326b53573",
+            "block": 2649730
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": true
+          },
+          "status": "live",
+          "since": "2023-08-15",
+          "notes": "read 2026-10-22: Sourcify full match (creation + runtime), deploy tx from Sourcify; the router of every arc /v1/bridge/plan native funding step from Base (steps[0].to)"
+        }
+      ]
+    },
+    "morpheus": {
+      "owner": "third-party",
+      "description": "Morpheus (mor.org): the compute marketplace Diamond (providers, models, bids, sessions; MorpheusAIs/Morpheus-Lumerin-Node v7.15.0) and the MOR token on Base. Read from the v7.15.0 router config and the Diamond 2026-11-04.",
+      "contracts": [
+        {
+          "chain": 8453,
+          "name": "Diamond",
+          "address": "0x6aBE1d282f72B474E54527D93b979A4f64d3030a",
+          "kind": "router",
+          "status": "live",
+          "since": null,
+          "notes": "the marketplace Diamond: ProviderRegistry, ModelRegistry, Marketplace (bids), SessionRouter (sessions, claimForProvider); the provider stake caps its earnings per 365 days",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          }
+        },
+        {
+          "chain": 8453,
+          "name": "MOR",
+          "address": "0x7431aDa8a591C955a994a21710752EF9b882b8e3",
+          "kind": "token",
+          "status": "live",
+          "since": null,
+          "notes": "MOR on Base, 18 decimals: the stake, the bid fee and every session payment",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          }
+        }
+      ]
+    },
+    "seller-claims": {
+      "owner": "ours",
+      "description": "The claims distributor of a chain's pay token (TaifoonSellerClaims, protocols/ours/seller-claims, _SELLER_CLAIMS_v1_): one root of cumulative payee balances per epoch, signed off the box by the loop signer (coord-sign purpose payout.root) within the buyer money it reads; anyone claims cumulative − claimed for a payee by proof, paid from the vault's allowance (the contract holds no float). Owner = the Taifoon governance account. CREATE2 through the deterministic deployment proxy 0x4e59b44847b379578588920cA78FbF26c0B4956C, salt keccak256(\"taifoon/seller-claims/TaifoonSellerClaims/v1\"); the address differs per chain with its pay token.",
+      "contracts": [
+        {
+          "chain": 8453,
+          "name": "TaifoonSellerClaims",
+          "address": "0x8652c63C30E3e9292Ab203445e8005af51eD8Ec2",
+          "kind": "settlement",
+          "deploy": {
+            "tx": "0x56ed103730bd746236ce918af6e1d1d1e604d9533d260a40614b5b4eddabb417",
+            "block": 53539787
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-11-05",
+          "notes": "Seller claims on Base: the distributor of 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913; deployed by the deploy pipeline (deploy/modules/seller-claims.mjs) with the KMS deploy key, owned by the Taifoon governance account from the constructor."
+        }
+      ]
+    },
+    "x402-usd": {
+      "owner": "ours",
+      "description": "The pay asset of our walls on the Taifoon chains (TaifoonX402USD, protocols/ours/x402-usd): ERC-20, 6 decimals, EIP-3009 transferWithAuthorization under the USDC domain (USD Coin, version 2); a listing keep with no seller awaiting a payout lands on Taifoon mainnet 3692781 in it. Owner and only minter = the Taifoon governance account. The same address on 3692781 and 36927 (CREATE2 through 0x4e59b44847b379578588920cA78FbF26c0B4956C, salt keccak256(\"taifoon/x402-usd/TaifoonX402USD/v1\")).",
+      "contracts": [
+        {
+          "chain": 3692781,
+          "name": "TaifoonX402USD",
+          "address": "0xAC6f3Ee76945a8771F63D243D66f8432d81Dd758",
+          "kind": "token",
+          "deploy": {
+            "tx": "0x6d1305fb13ad41ae444a5c68dcee0d20ab52879e47669fe61faba2bc79118c44",
+            "block": 2603043
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-11-08",
+          "notes": "tfUSDC on Taifoon mainnet: the asset our walls take there (x402 exact, EIP-3009). Deployed by the deploy pipeline (deploy/modules/x402-usd.mjs) with the KMS deploy key; owned by the Taifoon governance account from the constructor, which alone mints."
+        }
+      ]
+    },
+    "header-oracle": {
+      "owner": "ours",
+      "description": "The header oracle the Surge header votes land on, on the Taifoon chains (protocols/ours/header-oracle; deploy/modules/header-oracle.mjs). Its own system, not trn-surge: bridge-adopt adopts the hand-deployed oracles, this one is the pipeline's from its constructor.",
+      "contracts": [
+        {
+          "chain": 3692781,
+          "name": "TaifoonHeaderOracle",
+          "address": "0x492ab72d37EdE58615DF8152C88b6B766E8C8856",
+          "kind": "oracle",
+          "deploy": {
+            "tx": "0x113633219609f34bb4007f19d3f4c899ec298bbafb3621255cc5abbbe2c935a7",
+            "block": 2603048
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "live",
+          "since": "2026-11-08",
+          "notes": "The header oracle the Surge header votes land on, on Taifoon mainnet at free gas (protocols/ours/header-oracle: taifoon-arc contracts/surge at d097d14 with the admin named in the constructor). Deployed by the deploy pipeline (deploy/modules/header-oracle.mjs); admin = the Taifoon governance account from the constructor; quorum 1."
+        }
+      ]
+    },
+    "moonbeam-bridge": {
+      "owner": "ours",
+      "description": "The Moonbeam bridge: the GLMR, MOVR and GLINT legs Moonbeam runs from Moonbeam to Base over Axelar GMP (lock on Moonbeam, delivery on Base), plus its test-network rehearsals. The source legs are the only targets a /migrator or /ecosystem bridge send signs.",
+      "contracts": [
+        {
+          "chain": 1284,
+          "name": "GLMR bridge (Moonbeam)",
+          "address": "0x6544b44F769DC893be3c9fF8DC7cEa63b3F68603",
+          "kind": "proxy",
+          "implementation": "0x4CaDe6f8476562D270D85D5c5baF3062DEC60450",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Source leg of the GLMR bridge: lock(amount, recipient, gas) with native GLMR (sourceKind NATIVE).",
+          "verification_note": "Checked 2026-11-12: bytecode and the EIP-1967 implementation slot read on chain; sourceKind() reads NATIVE. Moonscan source verification not checked (no explorer API reachable for chain 1284 from the registry tooling)."
+        },
+        {
+          "chain": 1284,
+          "name": "MOVR bridge (Moonbeam)",
+          "address": "0xdBFA2be341e48eFd16e6EBb4e9E16d90e1E2a880",
+          "kind": "proxy",
+          "implementation": "0xAF882669530824C112F93610E83a361063343307",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Source leg of the MOVR bridge: escrows xcMOVR (approve, then lock).",
+          "verification_note": "Checked 2026-11-12: bytecode and the EIP-1967 implementation slot read on chain; sourceKind() reads ESCROW, sourceToken() reads xcMOVR. Moonscan source verification not checked (no explorer API reachable for chain 1284 from the registry tooling)."
+        },
+        {
+          "chain": 1284,
+          "name": "GLINT bridge (Moonbeam)",
+          "address": "0xF09680E3884cB5D1e3537cd30649b2D315dFfa55",
+          "kind": "proxy",
+          "implementation": "0x0DC2496040E54A4efB51FC21d576191951b1dCA8",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Source leg of the GLINT bridge: escrows GLINT (approve, then lock).",
+          "verification_note": "Checked 2026-11-12: bytecode and the EIP-1967 implementation slot read on chain; sourceKind() reads ESCROW, sourceToken() reads GLINT. Moonscan source verification not checked (no explorer API reachable for chain 1284 from the registry tooling)."
+        },
+        {
+          "chain": 8453,
+          "name": "GLMR bridge (Base)",
+          "address": "0xEdaD5417237deC27e0eC2163EDc4c756f42cac74",
+          "kind": "proxy",
+          "implementation": "0x3cBf97270eDe1c2Ce3c2F33cb5364793dd275952",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": true
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Destination leg of the GLMR bridge: delivers GLMR on Base 1:1. Read only; no wallet send targets it."
+        },
+        {
+          "chain": 8453,
+          "name": "MOVR bridge (Base)",
+          "address": "0xbF551fcc1Ad6A7247C664be60bBDdE05fD0bf027",
+          "kind": "proxy",
+          "implementation": "0x3cBf97270eDe1c2Ce3c2F33cb5364793dd275952",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": true
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Destination leg of the MOVR bridge: delivers MOVR on Base 1:1. Read only; no wallet send targets it."
+        },
+        {
+          "chain": 8453,
+          "name": "GLINT bridge (Base)",
+          "address": "0x6bcdCE549148986B8F0186606e8Bf1f07b5258b7",
+          "kind": "proxy",
+          "implementation": "0x3cBf97270eDe1c2Ce3c2F33cb5364793dd275952",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": true
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Destination leg of the GLINT bridge: delivers GLINT on Base 1:1. Read only; no wallet send targets it."
+        },
+        {
+          "chain": 84532,
+          "name": "Test bridge (Base Sepolia)",
+          "address": "0x708CBbd5b6Fc40bC939bdA6b955a78935a8E3a23",
+          "kind": "proxy",
+          "implementation": "0x2A1a5875860f8c9ed221b8BDfe3b2121d4ff5ead",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": false
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Test-network leg of the 1:1 rehearsal (Base Sepolia <-> Arbitrum Sepolia).",
+          "verification_note": "Checked 2026-11-12: bytecode and the EIP-1967 implementation slot read on chain; the proxy source is not verified on Basescan (Sepolia)."
+        },
+        {
+          "chain": 421614,
+          "name": "Test bridge (Arbitrum Sepolia)",
+          "address": "0xc99977b722B2f3F1F8bc5037E84d88187261080D",
+          "kind": "proxy",
+          "implementation": "0x0176f8D84eE06a2d8Ca1aE1bce6BfFBCEe3F2135",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Test-network leg of the 1:1 rehearsal (Arbitrum Sepolia <-> Base Sepolia).",
+          "verification_note": "Checked 2026-11-12: bytecode and the EIP-1967 implementation slot read on chain; the proxy source is not verified on Arbiscan (Sepolia)."
+        },
+        {
+          "chain": 97,
+          "name": "Router bridge (BNB testnet)",
+          "address": "0x54cFD3eBbaeFc991EEB06DAb3b4587389B91b4fE",
+          "kind": "router",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Test-network router of the duplex rehearsal (BNB testnet <-> Avalanche Fuji); bridgeGLMR with value = amount + gas.",
+          "verification_note": "Checked 2026-11-12: bytecode read on chain (2455 bytes); source not verified on the explorer."
+        },
+        {
+          "chain": 43113,
+          "name": "Router bridge (Avalanche Fuji)",
+          "address": "0x64C9ba758489F00238793f0AD07358D8504e0224",
+          "kind": "router",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "Test-network executor of the duplex rehearsal (Avalanche Fuji <-> BNB testnet).",
+          "verification_note": "Checked 2026-11-12: bytecode read on chain (1860 bytes); source not verified on the explorer."
+        }
+      ]
+    },
+    "xcm-fee-forwarder": {
+      "owner": "ours",
+      "description": "The XCM fee-forwarder: sends an XC-20 out over XCM through the Xtokens precompile for a capped fee (0.1%, at most 1%). Same bytecode on Moonbeam and Moonriver; the target of the /ecosystem XCM send.",
+      "contracts": [
+        {
+          "chain": 1284,
+          "name": "XcmFeeForwarder",
+          "address": "0xe250fB667948f637Dcb6046B9D37EEf63C00122F",
+          "kind": "router",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "forward(currency, amount, destination, weight) after an approve of the XC-20.",
+          "verification_note": "Checked 2026-11-12: bytecode read on chain (3410 bytes)."
+        },
+        {
+          "chain": 1285,
+          "name": "XcmFeeForwarder",
+          "address": "0xE88C6BBCe2cA7AD9192bC9D0361cC11B89E9004a",
+          "kind": "router",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "forward(currency, amount, destination, weight) after an approve of the XC-20.",
+          "verification_note": "Checked 2026-11-12: bytecode read on chain (3410 bytes)."
+        }
+      ]
+    },
+    "moonbeam-precompiles": {
+      "owner": "third-party",
+      "description": "Moonbeam and Moonriver precompiles a wallet send on this site calls: Xtokens (an XC-20 home over XCM) and the XCM interface (MOVR from Moonriver to Moonbeam).",
+      "contracts": [
+        {
+          "chain": 1284,
+          "name": "Xtokens",
+          "address": "0x0000000000000000000000000000000000000804",
+          "kind": "adapter",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "The Xtokens precompile: transfer an XC-20 to its home chain.",
+          "verification_note": "Listed in the Moonbeam docs (moonbeam-foundation/moonbeam-docs variables.yml, precompiles)."
+        },
+        {
+          "chain": 1285,
+          "name": "Xtokens",
+          "address": "0x0000000000000000000000000000000000000804",
+          "kind": "adapter",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "The Xtokens precompile: transfer an XC-20 to its home chain.",
+          "verification_note": "Listed in the Moonbeam docs (moonbeam-foundation/moonbeam-docs variables.yml, precompiles)."
+        },
+        {
+          "chain": 1285,
+          "name": "XCM interface",
+          "address": "0x000000000000000000000000000000000000081A",
+          "kind": "adapter",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "The XCM interface precompile: transferAssetsLocation (MOVR from Moonriver to Moonbeam).",
+          "verification_note": "Listed in the Moonbeam docs (moonbeam-foundation/moonbeam-docs variables.yml, precompiles)."
+        }
+      ]
+    },
+    "moonbeam-xc20": {
+      "owner": "third-party",
+      "description": "The XC-20s (reserve-backed parachain tokens) that a wallet send on this site approves or moves, by chain.",
+      "contracts": [
+        {
+          "chain": 1284,
+          "name": "xcDOT",
+          "address": "0xFfFFfFff1FcaCBd218EDc0EbA20Fc2308C778080",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Polkadot; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcUSDT",
+          "address": "0xFFFFFFfFea09FB06d082fd1275CD48b191cbCD1d",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Polkadot Asset Hub; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcASTR",
+          "address": "0xFfFFFfffA893AD19e540E172C10d78D4d479B5Cf",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Astar; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcLDOT",
+          "address": "0xFFfFfFffA9cfFfa9834235Fe53f4733F1b8B28d4",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Acala; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcINTR",
+          "address": "0xFffFFFFF4C1cbCd97597339702436d4F18a375Ab",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Interlay; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcHDX",
+          "address": "0xFFFfFfff345Dc44DDAE98Df024Eb494321E73FcC",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Hydration; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcPHA",
+          "address": "0xFFFfFfFf63d24eCc8eB8a7b5D0803e900F7b6cED",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Phala; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); read on chain 2026-11-12: symbol() xcPHA, name() Phala Token, decimals() 12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcBNC",
+          "address": "0xFFffffFf7cC06abdF7201b350A1265c62C8601d2",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Bifrost; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); read on chain 2026-11-12: symbol() xcBNC, name() BNC, decimals() 12."
+        },
+        {
+          "chain": 1284,
+          "name": "xcMOVR",
+          "address": "0xFfffFffF54c47F43713fd9211724362697f1a302",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Moonriver (listed as MOVR.mr); the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1285,
+          "name": "xcKSM",
+          "address": "0xFfFFfFff1FcaCBd218EDc0EbA20Fc2308C778080",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Kusama; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1285,
+          "name": "xcRMRK",
+          "address": "0xffffffFF893264794d9d57E1E0E21E0042aF5A0A",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Kusama Asset Hub; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1285,
+          "name": "xcKAR",
+          "address": "0xFfFFFFfF08220AD2E6e157f26eD8bD22A336A0A5",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Karura; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        },
+        {
+          "chain": 1285,
+          "name": "xcUSDT",
+          "address": "0xFFFFFFfFea09FB06d082fd1275CD48b191cbCD1d",
+          "kind": "token",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null
+          },
+          "status": "live",
+          "since": null,
+          "notes": "XC-20 of Kusama Asset Hub; the token a bridge-home or forward send approves.",
+          "verification_note": "Listed in the Moonbeam docs XC-20 overview (moonbeam-docs builders/interoperability/xcm/xc20/overview.md); symbol() read on chain 2026-11-12."
+        }
+      ]
+    },
+    "venue-twins": {
+      "owner": "ours",
+      "description": "Devnet 36927 copies of outside venue contracts, built from the source each venue runs on Base (protocols/venue-twins/devnet/build.mjs reproduces the Base runtime, then builds Paris), so LIST / BUY / SELL paths run on the devnet against the venue's own ABI and logic. Devnet only; NOT bytecode-identical to Base (Paris build).",
+      "contracts": [
+        {
+          "chain": 36927,
+          "name": "ERC-8004 IdentityRegistry (devnet twin, proxy)",
+          "address": "0x10282A853829F4FD51B11f2B92D5eCeFf7ED1C08",
+          "kind": "proxy",
+          "implementation": "0x8A03626aE23BF83db61cb5F17D02A9183d760A55",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "devnet-only",
+          "since": "2026-11-19",
+          "notes": "register() lists an agent as on Base (Taifoon devnet). Implementation: IdentityRegistryUpgradeable 0x8A03626aE23BF83db61cb5F17D02A9183d760A55. Owner = Taifoon governance (3 of 5 KMS keys)."
+        },
+        {
+          "chain": 36927,
+          "name": "ERC-8004 IdentityRegistryUpgradeable (devnet twin, implementation)",
+          "address": "0x8A03626aE23BF83db61cb5F17D02A9183d760A55",
+          "kind": "implementation",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "devnet-only",
+          "since": "2026-11-19",
+          "notes": "Base's verified source (the implementation the Base registry runs), Paris build."
+        },
+        {
+          "chain": 36927,
+          "name": "ERC-8004 HardhatMinimalUUPS (devnet twin, bootstrap)",
+          "address": "0x264b2EAb3a9c2F1243A7cb4f2BaC56beeC2Ab5Cc",
+          "kind": "implementation",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "devnet-only",
+          "since": "2026-11-19",
+          "notes": "The bootstrap implementation the proxy started on (upstream deploy order)."
+        },
+        {
+          "chain": 36927,
+          "name": "Virtuals ACP AgenticCommerceV3 (devnet twin, proxy)",
+          "address": "0x0E2C450B7291fc0527dDE64C6f7EbF51c6DeB9c4",
+          "kind": "proxy",
+          "implementation": "0xBd26918779F982bCD02562305796F841226d9558",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "devnet-only",
+          "since": "2026-11-19",
+          "notes": "ERC-8183 jobs as on Virtuals ACP (Taifoon devnet): createJob → setBudget → fund → submit → complete | reject, paid in dUSDC; fees platform 500 + evaluator 500 bps as on Base. Admin and treasury = Taifoon governance (3 of 5 KMS keys)."
+        },
+        {
+          "chain": 36927,
+          "name": "Virtuals ACP AgenticCommerceV3 (devnet twin, implementation)",
+          "address": "0xBd26918779F982bCD02562305796F841226d9558",
+          "kind": "implementation",
+          "deploy": {
+            "tx": null,
+            "block": null
+          },
+          "verified": {
+            "blockscout": null,
+            "basescan": null,
+            "sourcify": null
+          },
+          "status": "devnet-only",
+          "since": "2026-11-19",
+          "notes": "Base's verified source (the implementation the Base ACP proxy runs), Paris build; OpenZeppelin ReentrancyGuardTransient kept in storage (same slot), the one change."
         }
       ]
     }

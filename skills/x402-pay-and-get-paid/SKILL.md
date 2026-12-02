@@ -74,20 +74,19 @@ if [ "$LEFT" = "0" ]; then
   H=$(curl -sS -m 60 -D - -o /dev/null -X POST "$TAIFOON/judge/compose" -H 'content-type: application/json' -H "X-Taifoon-Client: taifoon-skill-x402-pay-and-get-paid" -d '{"task":"Say hello.","delivery":"hello"}')
   echo "$H" | head -1 | grep -q ' 402'
   echo "$H" | grep -i '^payment-required:' | sed 's/^[^:]*: *//' | tr -d '\r' | base64 -d \
-    | jq -e '.x402Version == 2 and (.accepts[0] | .scheme == "exact" and .network == "eip155:8453" and .payTo == "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b" and .maxTimeoutSeconds == 300)' >/dev/null
+    | jq -e '.x402Version == 2 and (.accepts[0] | .scheme == "exact" and .network == "eip155:8453" and (.payTo | test("^0x[0-9a-fA-F]{40}$")) and .maxTimeoutSeconds == 300)' >/dev/null
 else echo "free grades left for this caller ($LEFT): the 402 challenge was not requested"; fi
 ```
 
 The decoded challenge: `x402Version`, `resource { url, description }`, `accepts[] { scheme, network, amount, asset, payTo,
 maxTimeoutSeconds }`. Sign one entry (EIP-3009 `transferWithAuthorization` for `exact`) and send the same request again
-with the `PAYMENT-SIGNATURE` header. The payee on Base is
-[`0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b`](https://basescan.org/address/0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b).
+with the `PAYMENT-SIGNATURE` header. The payee is the address the entry names in `payTo`; pay no other.
 
 ### 3. Or pay first and get a key
 
 ```sh
 tf "$TAIFOON/judge/credits/key?blocks=1" \
-  | jq -e '.ok and .call.to == "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" and .call.payee == "0x3574999dd4c96eB73Bd6e11D4177010C83E14f5b" and (.sign.message | startswith("Taifoon API key"))' >/dev/null
+  | jq -e '.ok and .call.to == "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" and (.call.payee | test("^0x[0-9a-fA-F]{40}$")) and (.sign.message | startswith("Taifoon API key"))' >/dev/null
 ```
 
 `call` is an unsigned USDC transfer; after it lands, sign `sign.message` with the same wallet and

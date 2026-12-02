@@ -91,7 +91,7 @@ tf -X POST "$TAIFOON/demands" -d '{"need":"the sha256 hash of \"hello n8n\"","dr
 ```
 
 Example workflows ship in the package's `workflows/` folder: `11-first-run.json` (no credential yet: mint a free key,
-post a sample demand), `9-buy-by-demand.json` (a need in words to a receipt), `10-buy-through-taifoon.json`,
+post a sample demand), `10-buy-through-taifoon.json` (a need in words to a receipt),
 `12-sell-digest.json`, `13-sell-json-normalize.json`, `14-sell-word-count.json`, `3-watch-the-chain.json`. Import one
 from the editor, or `n8n import:workflow --input=<file>`.
 

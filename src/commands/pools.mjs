@@ -3,11 +3,12 @@
 //   (POOLS_OPEN_ON = [36927]; PoolsNotOpenError on Base), this CLI builds no Base deposit, redemption or new pool for them.
 //   Generic pools: every factory in the address registry (the Taifoon layer on Base and Arc, the devnet lines, V4 devnet lines).
 //   create / deposit / redeem build UNSIGNED plans. The devnet 36927 is fully usable; a mainnet plan is printed with a warning and
-//   nothing is ever sent by this CLI on mainnet. `pools sign` sends a DEVNET plan only, through kms-access or your own wallet,
-//   after an explicit yes.
+//   nothing is ever sent by this CLI on mainnet. `pools sign` sends a DEVNET plan only, through the signer you named
+//   (signer.command / TAIFOON_SIGNER) or your own wallet, after an explicit yes.
 import { clip, panel, pill, rule, table } from '../brand.mjs';
-import { dropPlan, listPlans, markPlan, readPlan, savePlan } from '../config.mjs';
+import { SIGNER_ENV, dropPlan, listPlans, markPlan, readPlan, savePlan } from '../config.mjs';
 import { renderPools } from '../pools-live.mjs';
+import { keyClass } from '../../vendor/resale/core/class-id.mjs';
 import { DEVNET, chainId, chainName, defaultFactory, explorerAddr, factories, isMainnet, pickFactory, registryPools, token, tokenName } from '../registry.mjs';
 
 export const DEVNET_RPC = 'https://rpc.taifoon.dev';
@@ -83,7 +84,7 @@ async function quote(ctx, [seller]) {
   // a Moonbeam quote is priced in GLMR (18 decimals); the layer's own in USDC
   const moon = ctx.f.tenant === 'moonbeam';
   const price = ctx.f.price ? { price: String(ctx.f.price) } : moon ? { price: units(String(ctx.f['price-glmr'] ?? 1), 18).toString() } : { price_usdc: Number(ctx.f['price-usdc'] ?? 1) };
-  const body = { seller, chainId: chain, ...price, ...(ctx.f.tenant ? { tenant: String(ctx.f.tenant) } : {}), ...(ctx.f.class ? { class: String(ctx.f.class) } : {}) };
+  const body = { seller, chainId: chain, ...price, ...(ctx.f.tenant ? { tenant: String(ctx.f.tenant) } : {}), ...(ctx.f.class ? { class: keyClass(String(ctx.f.class)) } : {}) }; // _CLASS_IDS_v1_: either id; the old one is sent
   const r = await ctx.post('/v1/pools/quote', body, { key: false });
   if (ctx.json) { ctx.emit({ ok: r.ok, quote: r.json }); return r.ok ? 0 : 1; }
   if (!r.ok) { ctx.fail(`pools/quote: ${r.json?.error ?? r.status}`); return 1; }
@@ -147,7 +148,7 @@ function planPanel(ctx, plan, warn) {
     chunks(String(c.data), w).forEach((d, j) => body.push(`   ${p.faint(j ? '    ' : 'data')} ${p.muted(d)}`));
     if (c.effect) words(c.effect, w).forEach((d) => body.push(`   ${p.faint(d)}`));
   });
-  body.push('', p.faint(`plan ${plan.id} saved to ~/.taifoon/plans`), p.faint(plan.network === 'devnet' ? `send it on the devnet: taifoon pools sign ${plan.id} --via kms:taifoon   or   --via wallet` : 'not signable from the CLI (mainnet)'));
+  body.push('', p.faint(`plan ${plan.id} saved to ~/.taifoon/plans`), p.faint(plan.network === 'devnet' ? `send it on the devnet: taifoon pools sign ${plan.id} --via signer:<project>   or   --via wallet` : 'not signable from the CLI (mainnet)'));
   return panel(p, `${plan.kind} · ${chainName(plan.chainId)} · unsigned`, body);
 }
 
@@ -282,7 +283,7 @@ async function redeem(ctx, [pool, shares]) {
   return 0;
 }
 
-/** Send a DEVNET plan: through kms-access (the project's KMS key, inside its devnet cap) or print it for your own wallet. */
+/** Send a DEVNET plan: through the signer you named (the project's key, inside its devnet cap) or print it for your own wallet. */
 async function sign(ctx, [id]) {
   const { p } = ctx;
   const plan = id ? readPlan(ctx.env, id) : null;
@@ -296,16 +297,17 @@ async function sign(ctx, [id]) {
     for (const l of lines) ctx.line(`    ${p.faint('$')} ${l}`);
     return 0;
   }
-  const m = /^kms:([a-z0-9-]+)$/.exec(via);
-  if (!m) { ctx.fail('--via kms:<project> | wallet'); return 2; }
-  if (!(await ctx.confirm(`send ${plan.calls.length} devnet call(s) of ${plan.id} with kms-access ${m[1]}?`))) { ctx.fail('not confirmed: nothing sent'); return 3; }
+  const m = /^signer:([a-z0-9-]+)$/.exec(via);
+  if (!m) { ctx.fail('--via signer:<project> | wallet'); return 2; }
+  if (!ctx.signer) { ctx.fail(`no signer: set signer.command in config.json or ${SIGNER_ENV}, or --via wallet`); return 2; }
+  if (!(await ctx.confirm(`send ${plan.calls.length} devnet call(s) of ${plan.id} with ${ctx.signer} ${m[1]}?`))) { ctx.fail('not confirmed: nothing sent'); return 3; }
   const txs = [];
   for (const c of plan.calls) {
     const args = ['send', m[1], '--chain', String(DEVNET), '--rpc', DEVNET_RPC, '--to', c.to, '--data', c.data, '--yes'];
-    const r = ctx.exec('kms-access', args);
+    const r = ctx.exec(ctx.signer, args);
     const tx = /0x[0-9a-fA-F]{64}/.exec(r.stdout)?.[0] ?? null;
     txs.push({ step: c.step ?? c.action, status: r.status, tx });
-    if (r.status !== 0 || !tx) { ctx.fail(`kms-access send stopped at ${c.step ?? c.action} (exit ${r.status}${r.status === 3 ? ': needs an MFA session' : ''})`); markPlan(ctx.env, plan.id, { txs }); return 1; }
+    if (r.status !== 0 || !tx) { ctx.fail(`${ctx.signer} send stopped at ${c.step ?? c.action} (exit ${r.status}${r.status === 3 ? ': needs a session' : ''})`); markPlan(ctx.env, plan.id, { txs }); return 1; }
     ctx.t.ok(`${c.step ?? c.action} · ${tx}`);
   }
   markPlan(ctx.env, plan.id, { signed: true, txs, signed_via: via });
@@ -343,7 +345,7 @@ export default {
     ['pools deposit <pool> <amount> --receiver 0x… [--chain]', 'UNSIGNED approve + deposit plan (devnet default)'],
     ['pools redeem <pool> <shares> --owner 0x… [--chain]', 'UNSIGNED redeem plan (devnet default)'],
     ['pools plans [rm <id>]', 'the plans kept in ~/.taifoon/plans'],
-    ['pools sign <plan> --via kms:<project> | wallet', 'send a DEVNET plan after your yes (mainnet: never)'],
+    ['pools sign <plan> --via signer:<project> | wallet', 'send a DEVNET plan after your yes (mainnet: never)'],
   ],
   subs: ['ls', 'quote', 'pilot', 'factories', 'networks', 'open', 'status', 'create', 'deposit', 'redeem', 'plans', 'sign'],
   complete: (w) => (w[0] === 'create' && w.length === 1 ? ['base', 'arc', 'devnet'] : w[0] === 'ls' ? ['--chain', '--tenant', '--live'] : []),

@@ -93,6 +93,7 @@ test('on a terminal: aligned, coloured rows and the live footer; the transcript 
   assert.match(strip(r.out), /⌁ order .* · genome 0x[0-9a-f]{4}…[0-9a-f]{4} .*buy access: the Taifoon package/); // public: elided + the hint
   assert.match(strip(r.out), /⚑ taifoon ○/); // the master column from the register
   assert.match(r.err, /^12 event\(s\): observe \d+/);
+  assert.match(r.err, /\n\d+ lane\(s\): observe:\S+ \d+/, '_ONE_STREAM_v1_: the per-lane footer follows');
   const snap = new URL('./snapshots/stream-live-tty.txt', import.meta.url);
   const text = rows.map((l) => l.slice(10)).join('\n') + '\n'; // without the clock (local time zone)
   if (process.env.UPDATE_SNAPSHOTS || !existsSync(snap)) writeFileSync(snap, text);
@@ -139,7 +140,7 @@ test('--all merges the coord lanes into the same view', async () => {
   const lines = r.out.trim().split('\n').map((l) => JSON.parse(l));
   assert.ok(lines.some((l) => l.event === 'job' && l.data.id === '81875'));
   assert.ok(lines.some((l) => l.data?.observed));
-  assert.ok(r.calls.some((c) => c.url === 'https://coord.test/v1/stream?lanes=job,action,flow,root,jev,pool,quota'));
+  assert.ok(r.calls.some((c) => c.url === 'https://coord.test/v1/stream?lanes=job,action,flow,root,jev,pool,quota,work,run'));
 });
 
 test('--raw is the old one-line output', async () => {
@@ -168,4 +169,55 @@ test('agreementChecker: ok, refused with the reason, missing on a commerce kind 
   assert.equal(check({ event: 'envelope', data: { envelope: { kind: 'observe', from: { venue: 'superroot' } } } }), null);
   assert.equal(check({ event: 'envelope', data: { envelope: { kind: 'observe', from: { venue: 'across_v3' } } } }), null);
   assert.match(check({ event: 'envelope', data: { envelope: { kind: 'observe', from: { venue: 'erc8183' } } } }).reason, /the erc8183 lane is commerce \(feature erc8183-base\)/);
+});
+
+test('_GAPLESS_v1_: a replay cut resumes from its next (at once for cap and hole, counted for a read error); a heartbeat is never shown as content', async () => {
+  const { cutResume } = await import('../src/stream-live.mjs');
+  assert.deepEqual(cutResume({ event: 'replay_cut', data: { replay_cut: { from: 0, end: 99_999, head: 300_000, why: 'cap', next: 100_000 } } }), { next: 100_000, at_once: true, why: 'cap' });
+  assert.equal(cutResume({ event: 'replay_cut', data: { replay_cut: { why: 'read_error', next: 7 } } }).at_once, false);
+  assert.equal(cutResume({ event: 'envelope', data: { seq: 1 } }), null);
+  const sseOf = (frames) => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(frames.join(''))); c.close(); } }), { headers: { 'content-type': 'text/event-stream' } });
+  const env = (s) => `event: envelope\nid: ${s}\ndata: ${JSON.stringify({ seq: s, kind: 'envelope' })}\n\n`;
+  const cut = (why, next) => `event: replay_cut\ndata: ${JSON.stringify({ seq: next - 1, kind: 'replay_cut', replay_cut: { why, next } })}\n\n`;
+  const beat = `event: heartbeat\ndata: ${JSON.stringify({ seq: 0, kind: 'heartbeat', heartbeat: [1, 9] })}\n\n`;
+  // session 1: two moves then a cap cut at next 10; session 2 asks from 10 at once; session 3 heartbeats only, then stop
+  const asked = []; const ac = new AbortController(); let n = 0;
+  const fetchImpl = async (url) => { asked.push(url); n++; if (n === 1) return sseOf([env(3), env(4), cut('cap', 10)]); if (n === 2) return sseOf([env(10)]); if (n < 6) return sseOf([beat]); ac.abort(); return sseOf([]); };
+  const seen = []; const notices = [];
+  const res = await follow({ fetchImpl, base: '', path: (last) => `/v1/pipe/stream${last !== null ? `?from_seq=${last + 1}` : ''}`, key: null, signal: ac.signal, wait: 1, cap: 10,
+    on: { state() {}, event(e) { seen.push(e.event); }, notice(m) { notices.push(m); } } });
+  assert.equal(asked[1], '/v1/pipe/stream?from_seq=10', 'the cut said resume from 10');
+  assert.equal(asked[2], '/v1/pipe/stream?from_seq=11');
+  assert.deepEqual(seen, ['envelope', 'envelope', 'envelope'], 'neither the cut nor a heartbeat is shown as an event');
+  assert.equal(res.reason, 'stopped'); // (a heartbeat-only session shorter than 20 s counts an attempt: the dead-source test below)
+  assert.ok(!notices.some((m) => /retrying/.test(m)), 'an at-once resume is not reported as a failure retry');
+});
+
+test('_GAPLESS_v1_: the pipe path — live_only only with no cursor and below folded, gapless below folded, folded/pushed as before', async () => {
+  const { pipeQuery } = await import('../src/stream-live.mjs');
+  assert.equal(pipeQuery(null, {}), '/v1/pipe/stream?live_only=1&gapless=1');
+  assert.equal(pipeQuery(41, { commitment: 'acked' }), '/v1/pipe/stream?from_seq=42&commitment=acked&gapless=1');
+  assert.equal(pipeQuery(null, { fromSeq: '0' }), '/v1/pipe/stream?from_seq=0&gapless=1');
+  assert.equal(pipeQuery(null, { commitment: 'folded', foldsCommitment: true }), '/v1/pipe/stream?commitment=folded');
+});
+
+test('_GAPLESS_v1_: a dead source still reaches the cap (a heartbeat then a close at once counts), a non-advancing cut waits and counts, the first heartbeat is the start cursor, a pipe lag resumes at once', async () => {
+  const sseOf = (frames) => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(frames.join(''))); c.close(); } }), { headers: { 'content-type': 'text/event-stream' } });
+  const beat = (head) => `event: heartbeat\ndata: ${JSON.stringify({ seq: 0, kind: 'heartbeat', heartbeat: [1, head] })}\n\n`;
+  const on = { state() {}, event() {}, notice() {} };
+  const path = (last) => `/v1/pipe/stream${last !== null ? `?from_seq=${last + 1}` : ''}`;
+  let n = 0;
+  const dead = await follow({ fetchImpl: async () => { n++; return sseOf([beat(9)]); }, base: '', path, key: null, signal: new AbortController().signal, wait: 1, cap: 3, on });
+  assert.match(dead.reason, /gave up after 3/, 'a heartbeat and an immediate close is no healthy session');
+  // the first heartbeat sets the start cursor: the next request asks from head + 1
+  assert.equal(n, 3);
+  const asked = []; let m = 0;
+  const stuck = await follow({ fetchImpl: async (u) => { asked.push(u); m++; return sseOf([beat(41), `event: replay_cut\ndata: ${JSON.stringify({ kind: 'replay_cut', replay_cut: { why: 'cap', next: 42 } })}\n\n`]); },
+    base: '', path, key: null, signal: new AbortController().signal, wait: 1, cap: 2, on });
+  assert.equal(asked[1], '/v1/pipe/stream?from_seq=42', 'the first heartbeat (head 41) is the start cursor');
+  assert.match(stuck.reason, /gave up after 2/, 'a cap cut that does not move past what was asked waits and counts');
+  const lag = []; let k = 0; const ac = new AbortController();
+  await follow({ fetchImpl: async (u) => { lag.push(u); k++; if (k === 1) return sseOf([`event: envelope\nid: 5\ndata: {"seq":5}\n\n`, `event: lag\ndata: ${JSON.stringify({ seq: 0, kind: 'lag', lag: { behind: 30, dropped: false } })}\n\n`, `event: envelope\nid: 40\ndata: {"seq":40}\n\n`]); ac.abort(); return sseOf([]); },
+    base: '', path, key: null, signal: ac.signal, wait: 1, cap: 5, on });
+  assert.equal(lag[1], '/v1/pipe/stream?from_seq=6', 'a pipe lag resumes from the cursor (the 30 dropped come from the store), not from 41');
 });

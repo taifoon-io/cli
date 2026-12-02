@@ -29,7 +29,7 @@ test('the table: ids unique, kinds known, read/plan/handoff rows have an MCP too
       assert.ok(r.summary, `${r.id}: a summary`);
     }
     if (CLI_ONLY.includes(r.kind)) assert.equal(r.mcp, null, `${r.id}: a ${r.kind} row never reaches MCP`);
-    if (r.kind === 'act') { assert.ok(['kms-access', 'keychain'].includes(r.via), `${r.id}: an act row names its door`); assert.ok(r.summary, `${r.id}: a summary`); }
+    if (r.kind === 'act') { assert.ok(['signer', 'keychain'].includes(r.via), `${r.id}: an act row names its door`); assert.ok(r.summary, `${r.id}: a summary`); }
     if (r.kind === 'local') assert.ok(r.why, `${r.id}: a local row says why it is not one /v1 op`);
     if (r.kind === 'plan' && r.http) assert.ok(r.http.method === 'POST' || /quote/.test(r.http.path), `${r.id}: a plan is a POST or a quote`);
   }
@@ -139,12 +139,12 @@ test('stdio: initialize, tools/list and a handoff over the wire; notifications g
     { jsonrpc: '2.0', id: 4, method: 'nope' },
   ].map((m) => JSON.stringify(m)).join('\n') + '\n';
   const out = sink();
-  await serveStdio({ input: Readable.from([lines]), output: out, deps: { fetch: async () => { throw new Error('no network in this test'); } }, version: 'test' });
+  await serveStdio({ input: Readable.from([lines]), output: out, deps: { signer: 'my-signer', fetch: async () => { throw new Error('no network in this test'); } }, version: 'test' });
   const res = out.text().trim().split('\n').map((l) => JSON.parse(l));
   assert.deepEqual(res.map((r) => r.id), [1, 2, 3, 4]);
   assert.equal(res[0].result.serverInfo.name, 'taifoon'); assert.ok(res[0].result.capabilities.tools);
   assert.ok(res[1].result.tools.some((x) => x.name === 'prove_tx'));
   const h = JSON.parse(res[2].result.content[0].text);
-  assert.equal(h.executed, false); assert.match(h.command.join('\n'), /^kms-access whoami/); assert.match(h.command[1], /^kms-access send taifoon --chain 36927 /);
+  assert.equal(h.executed, false); assert.match(h.command.join('\n'), /^my-signer whoami/); assert.match(h.command[1], /^my-signer send taifoon --chain 36927 /);
   assert.equal(res[3].error.code, -32601);
 });

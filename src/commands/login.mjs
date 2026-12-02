@@ -2,8 +2,9 @@
 //   login                       paste your relayer key (hidden) → checked with GET /v1/relayer/whoami → stored in the macOS Keychain
 //   login --key-stdin           the key from stdin (a pipe), same checks
 //   login --from-keychain <service>[:<account>]   adopt a key already in the Keychain (read, checked, re-stored under taifoon-cli)
-//   login --from-ssm <project>/<name>             read it through kms-access SSM (MFA session), keep it there (--store ssm)
-//   login --store ssm:<project>/<name>            keep the key in kms-access SSM instead of the Keychain
+//   login --from-ssm <project>/<name>             read it from your signer's secret store (a session), keep it there (--store ssm)
+//   login --store ssm:<project>/<name>            keep the key in your signer's secret store instead of the Keychain
+//                                                 (the signer: signer.command in config.json or TAIFOON_SIGNER; src/config.mjs)
 //   login --guest               no key: the visitor budget (per IP, small), for reads and the public-by-design writes
 //   login --free [0x…]          _FREE_KEY_v1_: get a free key (POST /v1/register, nothing signed, no payment); the wallet is an
 //                               optional label (_REGISTER_ONE_CALL_v1_: the layer needs none);
@@ -58,7 +59,7 @@ async function login(ctx) {
     else if (typeof f.key === 'string') { key = f.key; source = 'flag'; }
     else if (f['key-stdin']) { key = await readStdin(ctx.io.stdin ?? process.stdin); source = 'stdin'; }
     else if (f['from-keychain']) { const [svc, acct] = String(f['from-keychain']).split(':'); key = keychain.get(ctx.exec, svc, acct ?? ctx.env.USER ?? 'default') ?? keychain.get(ctx.exec, svc, svc); source = `keychain ${svc}`; }
-    else if (f['from-ssm']) { const [pr, nm] = String(f['from-ssm']).split('/'); key = ssm.get(ctx.exec, pr, nm); source = `ssm ${pr}/${nm}`; }
+    else if (f['from-ssm']) { const [pr, nm] = String(f['from-ssm']).split('/'); key = ssm.get(ctx.exec, ctx.signer, pr, nm); source = `ssm ${pr}/${nm}`; }
     else { key = await ctx.secret('relayer key (tfr_…, hidden):'); source = 'prompt'; }
   } catch (e) { ctx.fail(e.message); return e.code === 'MFA' ? 3 : 1; }
   if (!isKey(key)) { ctx.fail(key === null ? 'no key read (pipe it with --key-stdin, or --guest)' : 'that is not a relayer key (tfr_…); nothing stored'); return 2; }
@@ -69,7 +70,7 @@ async function login(ctx) {
   let store; let shownOnce = null;
   const ssmTarget = f.store && String(f.store).startsWith('ssm:') ? String(f.store).slice(4) : f['from-ssm'] ? String(f['from-ssm']) : null;
   try {
-    if (ssmTarget) { const [pr, nm] = ssmTarget.split('/'); if (source !== `ssm ${pr}/${nm}`) ssm.set(ctx.exec, pr, nm, key); store = { store: 'ssm', ssm: { project: pr, name: nm } }; }
+    if (ssmTarget) { const [pr, nm] = ssmTarget.split('/'); if (source !== `ssm ${pr}/${nm}`) ssm.set(ctx.exec, ctx.signer, pr, nm, key); store = { store: 'ssm', ssm: { project: pr, name: nm } }; }
     else { keychain.set(ctx.exec, KEYCHAIN_SERVICE, name, key); store = { store: 'keychain', keychain: { service: KEYCHAIN_SERVICE, account: name } }; }
   } catch (e) {
     // _NO_KEYCHAIN_v1_: a key minted on this run has no other copy; refuse to lose it
@@ -107,7 +108,7 @@ function logout(ctx) {
   cfg.profiles[name] = { mode: 'guest', ...(prof?.layer ? { layer: prof.layer } : {}) };
   saveConfig(cfg, ctx.env);
   if (ctx.json) { ctx.emit({ ok: true, profile: name, keychain_deleted: deleted, ssm_kept: prof?.store === 'ssm' }); return 0; }
-  ctx.line(`  ${ctx.p.faint(`profile ${name} is a guest now${deleted ? '; the Keychain entry was deleted' : ''}${prof?.store === 'ssm' ? '; the SSM secret was left in place (kms-access owns it)' : ''}`)}`);
+  ctx.line(`  ${ctx.p.faint(`profile ${name} is a guest now${deleted ? '; the Keychain entry was deleted' : ''}${prof?.store === 'ssm' ? '; the secret was left in place (your signer owns it)' : ''}`)}`);
   return 0;
 }
 
@@ -130,10 +131,10 @@ async function whoami(ctx) {
 
 export const loginCmd = {
   name: 'login',
-  summary: 'store your /v1 relayer key in the Keychain or kms-access SSM (never a file), or be a guest; set your owner wallet',
+  summary: 'store your /v1 relayer key in the Keychain or your signer\'s secret store (never a file), or be a guest; set your owner wallet',
   usage: [
     ['login', 'paste your relayer key (hidden), checked with /v1/relayer/whoami, stored in the macOS Keychain'],
-    ['login --key-stdin | --from-keychain <svc[:acct]> | --from-ssm <project/name>', 'other ways in; --store ssm:<project/name> keeps it in SSM'],
+    ['login --key-stdin | --from-keychain <svc[:acct]> | --from-ssm <project/name>', 'other ways in; --store ssm:<project/name> keeps it in your signer\'s secret store'],
     ['login --guest', 'no key: the visitor budget'],
     ['login --free', 'get a free key in one call (POST /v1/register: no payment, nothing signed, no wallet) and store it: its own budget on demands and the gateways; --free 0x… labels it with a wallet'],
     ['login --owner 0x…', 'the wallet you sign owner steps with (the CLI prints the message; it never holds the key)'],
