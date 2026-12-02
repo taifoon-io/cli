@@ -363,8 +363,8 @@ Running `taifoon` with no arguments opens a shell, the way `mamba` opens its con
 | `taifoon docs get <topic>` | one document by its topic (the knowledge shipped with this release) |
 | **door** | buy at the layer’s model doors: the models, one request’s terms, a call on your key, or an unsigned x402 payment for your own wallet |
 | `taifoon door models [--type \| --privacy \| --weights \| --provider \| --venue \| --q \| --reference \| --limit \| --offset]` | the models the layer’s OpenAI-compatible door sells, each with its price per 1M tokens and whether it answers now (GET /v1/models) |
-| `taifoon door terms <model>` | one model door’s x402 payment terms: every network it takes, the asset, the amount and the payTo (nothing runs, nothing is paid) (GET /v1/chat/completions/:model) |
-| `taifoon door pay <model> <prompt> [--from \| --network \| --max_tokens \| --out]` | the unsigned x402 payment of one request at a model door: EIP-3009 typed data for your wallet, then `door header` (POST /v1/chat/completions/:model (no payment: its 402)) |
+| `taifoon door terms <model>` | one door’s x402 payment terms, a model door by its id or a listed seller’s door by its https URL: every network it takes, the asset, the amount and the payTo (nothing runs, nothing is paid) (GET /v1/chat/completions/:model, or GET <door url>) |
+| `taifoon door pay <model> <prompt> [--from \| --network \| --max_tokens \| --method \| --out]` | the unsigned x402 payment of one request at a door (a model and its prompt, or a seller’s door URL and its JSON input): EIP-3009 typed data for your wallet, then `door header` (POST /v1/chat/completions/:model, or <door url> with its input (no payment: its 402)) |
 | `taifoon door header [--plan \| --signature]` | turn the signed authorization into the PAYMENT-SIGNATURE header and the one request to send (none) |
 | `taifoon door call <model> <prompt> [--max_tokens]` | ask one model through the door, paid from your key’s balance (the free allowance first) (POST /v1/chat/completions/:model) |
 | **facts** | chain and contract addresses from the address registry, and the superroot now, as JSON |

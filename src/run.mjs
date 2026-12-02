@@ -4,14 +4,16 @@
 import { requestOf } from './capabilities.mjs';
 import { DEFAULT_LAYER, TIMEOUT_MS } from './api.mjs';
 
-/** one GET/POST on the layer → { ok, status, json, error? } */
+/** one GET/POST on the layer → { ok, status, json, error? }; an absolute https path is a seller's own door, read with no key and
+ *  none of the extra headers (a session never leaves the layer) */
 export function getterOf({ base = DEFAULT_LAYER, key = null, fetchImpl = globalThis.fetch, version = '0', headers: extra = {} } = {}) {
   // extra: headers every call carries (the online studio forwards the signed-in person's session this way; the CLI sends none)
   const root = String(base).replace(/\/$/, '');
   const call = async (method, path, { body, withKey = false, timeoutMs = TIMEOUT_MS * 3 } = {}) => {
+    const door = /^https:\/\//.test(path);
     try {
-      const r = await fetchImpl(root + path, { method, signal: AbortSignal.timeout(timeoutMs),
-        headers: { ...extra, accept: 'application/json', 'user-agent': `taifoon-mcp/${version}`, ...(body !== undefined ? { 'content-type': 'application/json' } : {}), ...(withKey && key ? { 'x-api-key': key } : {}) },
+      const r = await fetchImpl(door ? path : root + path, { method, signal: AbortSignal.timeout(timeoutMs),
+        headers: { ...(door ? {} : extra), accept: 'application/json', 'user-agent': `taifoon-mcp/${version}`, ...(body !== undefined ? { 'content-type': 'application/json' } : {}), ...(withKey && key && !door ? { 'x-api-key': key } : {}) },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
       const json = await r.json().catch(() => null);
       return { status: r.status, json, ok: r.ok && json?.ok !== false, retry_after: r.headers?.get?.('retry-after') ?? null };

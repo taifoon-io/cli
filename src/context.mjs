@@ -50,15 +50,18 @@ export function makeContext(io, f, version) {
     /** the key for this run (resolved once, lazily: a guest command never touches a store) */
     key() { if (!keyInfo) keyInfo = resolveKey({ flag: typeof f.key === 'string' ? f.key : null, env, prof, exec, signer }); return keyInfo.key; },
     keyInfo() { ctx.key(); return { source: keyInfo.source, prefix: prefixOf(keyInfo.key), error: keyInfo.error ?? null }; },
-    /** one call to the layer. opts: { method, body, key: false (never send the key), headers, quiet } → { status, json, ms } */
+    /** one call to the layer, or to a seller's own https door (an absolute URL). opts: { method, body, key: false (never send the
+     *  key), headers, quiet } → { status, json, ms }. The key goes only to the layer's own host, never to a door elsewhere. */
     async call(path, opts = {}) {
       const method = opts.method ?? (opts.body !== undefined ? 'POST' : 'GET');
-      const k = opts.key === false ? null : ctx.key();
+      const url = /^https:\/\//.test(path) ? path : base + path;
+      let onLayer = false; try { onLayer = new URL(url).host === host; } catch { onLayer = false; } // a URL that does not parse is no layer host
+      const k = opts.key === false || !onLayer ? null : ctx.key();
       const t0 = now();
-      const spin = !opts.quiet && ctx.tty ? t.spinner(`${method} ${host}${path}`) : null;
+      const spin = !opts.quiet && ctx.tty ? t.spinner(`${method} ${url.replace(/^https?:\/\//, '')}`) : null;
       let status = null; let body = null; let error = null; let taifoon = null;
       try {
-        const r = await fetchImpl(base + path, {
+        const r = await fetchImpl(url, {
           method, signal: AbortSignal.timeout(opts.timeoutMs ?? TIMEOUT_MS * 3),
           headers: { accept: 'application/json', 'user-agent': `taifoon-cli/${version}`, ...(opts.body !== undefined ? { 'content-type': 'application/json' } : {}), ...(k ? { 'x-api-key': k } : {}), ...(opts.headers ?? {}) },
           ...(opts.body !== undefined ? { body: JSON.stringify(opts.body) } : {}),

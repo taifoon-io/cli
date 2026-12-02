@@ -106,3 +106,36 @@ test('payout claim and listing payee set: one POST each with the caller’s fiel
   const read = await run(['listing', 'payee', 'al_1', '--json'], { key: KEY, routes: { '^GET /v1/agent-listings/al_1/payee$': [200, { ok: true, typed_data: {} }] } });
   assert.equal(read.code, 0, read.err); assert.equal(read.seen[0].method, 'GET'); assert.equal(read.seen[0].key, KEY);
 });
+
+test('door pay <door url>: a listed seller’s own door, read with no key; a GET door takes the input as its query; door header sends that request', async () => {
+  const door = 'https://seller.test/x402/tx-proof';
+  const tx = '0x' + 'd'.repeat(64);
+  const sellerAccept = { ...ACCEPT('eip155:8453', '2040'), resource: door };
+  const door402 = { x402Version: 2, error: 'payment_required', resource: { url: door }, accepts: [sellerAccept],
+    extensions: { bazaar: { info: { input: { type: 'http', method: 'GET', queryParams: { chain: '8453', tx } } } } } };
+  const d = dir(); const file = join(d, 'plan.json');
+  const routes = { [`^GET ${door.replace(/[.?]/g, '\\$&')}$`]: [402, door402], [`^GET ${door.replace(/[.?]/g, '\\$&')}\\?chain=8453&tx=${tx}$`]: [402, door402] };
+  const r = await run(['door', 'pay', door, JSON.stringify({ chain: '8453', tx }), '--from', WALLET, '--out', file], { key: KEY, routes });
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(r.seen.map((s) => [s.method, s.path, s.key]), [['GET', door, null], ['GET', `${door}?chain=8453&tx=${tx}`, null]]);
+  const plan = JSON.parse(readFileSync(file, 'utf8'));
+  assert.equal(plan.model, null); assert.deepEqual(plan.http, { method: 'GET', url: `${door}?chain=8453&tx=${tx}` });
+  assert.equal(plan.network, 'eip155:8453'); assert.equal(plan.typed_data.message.to, PAY_TO); assert.equal(plan.typed_data.message.value, '2040');
+  assert.deepEqual(plan.resource, { url: door });
+  const h = await run(['door', 'header', '--plan', file, '--signature', '0x' + 'c'.repeat(130), '--json']);
+  assert.equal(h.code, 0, h.err); assert.equal(h.seen.length, 0);
+  const o = JSON.parse(h.out); assert.equal(o.method, 'GET'); assert.equal(o.url, `${door}?chain=8453&tx=${tx}`); assert.equal(o.body, null);
+  const bad = await run(['door', 'pay', door, 'not json', '--from', WALLET], { key: KEY, routes });
+  assert.equal(bad.code, 2); assert.equal(bad.seen.length, 0);
+});
+
+test('door terms <door url>: the seller door’s own 402, its method from the 402, and the key never leaves the layer', async () => {
+  const door = 'https://seller.test/x402/log-proof';
+  const door402 = { x402Version: 2, resource: { url: door }, accepts: [{ ...ACCEPT('eip155:8453', '2040'), resource: door }],
+    extensions: { bazaar: { info: { input: { type: 'http', method: 'GET' } } } } };
+  const r = await run(['door', 'terms', door, '--json'], { key: KEY, routes: { [`^GET ${door.replace(/[.?]/g, '\\$&')}$`]: [402, door402] } });
+  assert.equal(r.code, 0, r.err);
+  assert.deepEqual(r.seen.map((s) => [s.method, s.path, s.key]), [['GET', door, null]]);
+  const o = JSON.parse(r.out); const t = o.body ?? o;
+  assert.equal(t.method, 'GET'); assert.deepEqual(t.accepts.map((a) => [a.network, a.amount, a.pay_to]), [['eip155:8453', '2040', PAY_TO]]);
+});
