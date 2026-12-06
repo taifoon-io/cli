@@ -31,7 +31,7 @@ async function run(args, { fx, over, home, clock, env = {} } = {}) {
 const CASES = [
   ['hireable-not-assured-8453-95902', '8453:95902'],
   ['no-endpoint-8453-95134', '8453:95134'],
-  ['pilot-seller-8453-0xdca0', '8453:0xdca0f0166bbc52a94073781d3971d8aa1938ef20'],
+  ['pilot-seller-8453-0xdca0', '8453:0x00000000000000000000000000000000000000dEaD'],
   ['uncovered-chain-56-310070', '56:310070'],
   ['olas-mech-8453-0xe535', '8453:0xe535d7acdeed905dddcb5443f41980436833ca2b'],
   ['virtuals-seller-8453-0x4b33', '8453:0x4b33758d85678ea86cd875af8caf318462268ba8'],
@@ -58,7 +58,7 @@ test('the hireable agent: every step read, one warn (the quote), exit 0', async 
   assert.match(r.out, /^! not guaranteed · premium 0\.0%–65\.8% · thin record \(2 settled\) · deposit 2x · at 1 USDC/m);
   // the Wilson numbers are the layer's (record.wilson from /v1/pools/quote), printed, not computed
   assert.match(r.out, /95% Wilson interval on the incorrect rate 0–0\.6576 · n 2 · 0 incorrect · not calibrated \(from \/v1\/pools\/quote\)/);
-  assert.match(r.out, /curl -s -X POST https:\/\/coord\.taifoon\.dev\/v1\/hire\/pad .*"phase":"quote","chainId":8453,"seller":"0x3574999dd4c96eb73bd6e11d4177010c83e14f5b"/);
+  assert.match(r.out, /curl -s -X POST https:\/\/coord\.taifoon\.dev\/v1\/hire\/pad .*"phase":"quote","chainId":8453,"seller":"0x00000000000000000000000000000000000000dEaD"/);
 });
 
 test('the no-endpoint agent: probe and classes warn, enrich is a printed instruction for the owner', async () => {
@@ -84,7 +84,7 @@ test('the pilot seller covered: a guaranteed quote prints ✓ (quote answer patc
   const k = Object.keys(fx.responses).find((x) => x.startsWith('POST /v1/pools/quote'));
   const q = structuredClone(fx.responses[k]);
   Object.assign(q.json, { guaranteed: true, premium_label: '0.0%–3.7%', deposit_rung: 'minimum', pool_id: '0x95951a4bF6F2f99131a5653060d5E8a24F6feb9e', record: { n: 98, settled: 98, incorrect: 0, wilson: [0, 0.03771999012168061], width_pp: 3.77, calibrated: true, thin: false, insurable: true } });
-  const r = await run(['up', '8453:0xdca0f0166bbc52a94073781d3971d8aa1938ef20'], { fx, over: { [k]: q } });
+  const r = await run(['up', '8453:0x00000000000000000000000000000000000000dEaD'], { fx, over: { [k]: q } });
   snapshot('up-pilot-seller-covered-synthetic.txt', r.out);
   assert.match(r.out, /^✓ guaranteed · premium 0\.0%–3\.7% · deposit minimum · at 1 USDC/m);
   assert.match(r.out, /95% Wilson interval on the incorrect rate 0–0\.0377 · n 98 · 0 incorrect · calibrated/);
