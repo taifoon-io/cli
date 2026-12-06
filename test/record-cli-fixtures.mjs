@@ -13,7 +13,7 @@ export const RUNS = [
   ['markets', 'ls'], ['markets', 'search', 'proof'], ['markets', 'connect', 'nevermined'], ['markets', 'connect', 'virtuals'],
   ['pools', 'ls'], ['pools', 'ls', '--chain', 'devnet'], ['pools', 'pilot'], ['pools', 'factories'],
   ['pools', 'create', 'devnet', 'dUSDC', SELLER], ['pools', 'create', 'devnet', 'dGLMR', SELLER, '--line', 'v4-glmr'], ['pools', 'create', 'base', 'USDC', SELLER],
-  ['pools', 'quote', '0x3574999dd4c96eb73bd6e11d4177010c83e14f5b'],
+  ['pools', 'quote', '0x000000000000000000000000000000000000dead'],
   ['register', 'agent', '8453:95902', '--check'], ['status'],
 ];
 

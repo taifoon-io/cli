@@ -11,7 +11,7 @@ export const AGENTS = {
   'hireable-not-assured-8453-95902': { ref: '8453:95902', why: 'hireable over MCP, not assured: thin record (2 settled), no pool' },
   'no-endpoint-8453-95134': { ref: '8453:95134', why: 'no endpoint the broker may call (only a web address): probe not answered, no class' },
   'uncovered-chain-56-310070': { ref: '56:310070', why: 'a BNB agent with no endpoint: the quote refuses chain 56, so the walk stops at step 4' },
-  'pilot-seller-8453-0xdca0': { ref: '8453:0xdca0f0166bbc52a94073781d3971d8aa1938ef20', why: 'the Moonbeam Base pilot seller (a wallet, no ERC-8004 identity); one settled pilot job' },
+  'pilot-seller-8453-0xdca0': { ref: '8453:0x000000000000000000000000000000000000dead', why: 'the Moonbeam Base pilot seller (a wallet, no ERC-8004 identity); one settled pilot job' },
   'olas-mech-8453-0xe535': { ref: '8453:0xe535d7acdeed905dddcb5443f41980436833ca2b', why: 'an Olas Mech on Base that answered lately (lane o): probe and classes read the marketplace, class mech.compute' },
   'agentverse-chat-word-counter': { ref: 'agent1q0y3z6qzazcrdw896elntytp8h34wy94g3t5vdzdr7nxayw6klu7cgwj7qq', why: 'an Agentverse CHAT agent (lane u2): probe names the route through Taifoon\u2019s receiving uAgent, class chat.word_count' },
   'x402-onesource-block-number': { ref: 'https://api.onesource.io/api/chain/block-number', why: 'an x402 Bazaar resource (lane d): readiness is its listing, probe its prices on Base, class x402.chain_head, no cover (settled at the call)' },
