@@ -13,7 +13,7 @@
      "agent_key": "erc8004:8453:95902",
      "chain_id": 8453,
      "agent_id": "95902",
-     "address": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+     "address": "0x000000000000000000000000000000000000dead",
      "hireable": true,
      "covered": false,
      "assured": false,
@@ -35,7 +35,7 @@
        "method": "POST",
        "path": "/v1/pools/quote",
        "body": {
-        "seller": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+        "seller": "0x000000000000000000000000000000000000dead",
         "chainId": 8453,
         "price_usdc": 1
        },
@@ -54,9 +54,9 @@
        "evidence": {
         "registration_tx": "0x12fdd5a4dc1501de80b86df2cf35e4add3b2b4cc9048f760e162d55edc51760c",
         "registry": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
-        "owner": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b"
+        "owner": "0x000000000000000000000000000000000000dead"
        },
-       "why": "Registered on chain 8453; owner 0x3574999dd4c96eb73bd6e11d4177010c83e14f5b."
+       "why": "Registered on chain 8453; owner 0x000000000000000000000000000000000000dead."
       },
       {
        "id": "card",
@@ -193,7 +193,7 @@
         "method": "POST",
         "path": "/v1/pools/quote",
         "body": {
-         "seller": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+         "seller": "0x000000000000000000000000000000000000dead",
          "chainId": 8453,
          "price_usdc": 1
         },
@@ -213,7 +213,7 @@
         "method": "POST",
         "path": "/v1/pools/quote",
         "body": {
-         "seller": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+         "seller": "0x000000000000000000000000000000000000dead",
          "chainId": 8453,
          "price_usdc": 1
         },
@@ -244,7 +244,7 @@
         "kind": "chain",
         "chain_id": 8453,
         "to": "0x317d55623c974197b6dd1c107cb0cfc3ef04f1eb",
-        "call": "createPool(0x3574999dd4c96eb73bd6e11d4177010c83e14f5b, 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913, name, symbol)",
+        "call": "createPool(0x000000000000000000000000000000000000dead, 0x833589fcd6edb6e08f4c7c32d4f71b54bda02913, name, symbol)",
         "unsigned": {
          "method": "POST",
          "path": "/v1/assurance/call",
@@ -253,7 +253,7 @@
           "tenant": "taifoon",
           "action": {
            "kind": "create-pool",
-           "seller": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+           "seller": "0x000000000000000000000000000000000000dead",
            "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
           }
          }
@@ -284,7 +284,7 @@
         "method": "POST",
         "path": "/v1/pools/quote",
         "body": {
-         "seller": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+         "seller": "0x000000000000000000000000000000000000dead",
          "chainId": 8453,
          "price_usdc": 1
         },
@@ -343,7 +343,7 @@
       "method": "POST",
       "path": "/v1/pools/quote",
       "body": {
-       "seller": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+       "seller": "0x000000000000000000000000000000000000dead",
        "chainId": 8453,
        "price_usdc": 1
       },
@@ -357,8 +357,8 @@
      "probe_causes": "https://api.taifoon.dev/coordination/probe-causes.json",
      "enrich": "coordination store agent_enrich/8453:95902",
      "graded": "coordination store: handshakes × judge batches (decision-*)",
-     "record": "https://api.taifoon.dev/acp-observatory/providers?addr=0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
-     "quotes": "POST /v1/pools/quote (seller 0x3574999dd4c96eb73bd6e11d4177010c83e14f5b, chain 8453, taifoon at 1 USDC, moonbeam at 1 GLMR)",
+     "record": "https://api.taifoon.dev/acp-observatory/providers?addr=0x000000000000000000000000000000000000dead",
+     "quotes": "POST /v1/pools/quote (seller 0x000000000000000000000000000000000000dead, chain 8453, taifoon at 1 USDC, moonbeam at 1 GLMR)",
      "probe_rate": "the harvester's command line (--wire-limit, --wire-seconds, --interval) + its metrics file (last wire phase)"
     },
     "read_at": 1790658703,
@@ -385,7 +385,7 @@
      "proof.verify.v5"
     ],
     "lastSeen": 1790493508,
-    "owner": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+    "owner": "0x000000000000000000000000000000000000dead",
     "proof": "/agents/8453/95902/proof",
     "registrationTx": "0x12fdd5a4dc1501de80b86df2cf35e4add3b2b4cc9048f760e162d55edc51760c",
     "registry": "0x8004a169fb4a3325136eb29fa0ceb6d2e539a432",
@@ -1865,11 +1865,11 @@
     "how": "rule SELLER_CHOICE_v2: the class’s workers that take this input (a worker’s only), one per independent seller (endpoint host, or uAgent address); ranked by the layer’s own records of the last 7 days: its dispatched handshakes (at most 20 per seller) and its zero-cost seller probes (GET /v1/classes/probes; the newest 12 per seller, each weighing 0.25 of a hire). Success score (ready + 0.25·probes answered + 1) / (tried + 0.25·probes + 2) high to low, then the median latency of the ready hires, then the median latency of the answered probes, then the class’s order. Send choice with POST /v1/handshake and the handshake keeps it."
    }
   },
-  "POST /v1/pools/quote {\"seller\":\"0x3574999dd4c96eb73bd6e11d4177010c83e14f5b\",\"chainId\":8453,\"price_usdc\":1}": {
+  "POST /v1/pools/quote {\"seller\":\"0x000000000000000000000000000000000000dead\",\"chainId\":8453,\"price_usdc\":1}": {
    "status": 200,
    "json": {
     "ok": true,
-    "seller": "0x3574999dd4c96eb73bd6e11d4177010c83e14f5b",
+    "seller": "0x000000000000000000000000000000000000dead",
     "chainId": 8453,
     "chain": "Base",
     "tenant": null,
@@ -2092,7 +2092,7 @@
      "base": {
       "chain": 8453,
       "contract": "0x209490d6A0FFC5368A42b0c2208BDCda853f6a92",
-      "recorder": "0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D",
+      "recorder": "0x000000000000000000000000000000000000dEaD",
       "deploy_tx": "0x0e6300c0b77fe5fa5cbb30bf266f195896020c59772f590722c612e642634fc7",
       "explorer": "https://basescan.org/address/0x209490d6A0FFC5368A42b0c2208BDCda853f6a92",
       "anchored": 18,
@@ -2121,10 +2121,10 @@
      "address": "0x209490d6A0FFC5368A42b0c2208BDCda853f6a92",
      "deployed_block": 51856200,
      "deploy_tx": "0x0e6300c0b77fe5fa5cbb30bf266f195896020c59772f590722c612e642634fc7",
-     "recorder": "0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D",
+     "recorder": "0x000000000000000000000000000000000000dEaD",
      "explorer": "https://basescan.org/address/0x209490d6A0FFC5368A42b0c2208BDCda853f6a92"
     },
-    "how_to_verify": "digest = sha256(canonical body: v, kind, subject{chainId,at,ref}, model, answers[id,question,options,value,probabilities,confidence], and for decision.v2 input_digest = sha256(the text the judge read) — keys sorted); subject_id = keccak256(abi.encode(\"taifoon.decision.subject.v1\", chainId, at, bytes32(ref))); kind_id = keccak256(kind); then JevDecisionLog.decisionsOf(subject_id)[anchor.index] on chain 36927 (0x1D622511862DD7DEffB8fEeBc225E0FAdA1e9A05) — or [anchor_base.index] on Base 8453 (0x209490d6A0FFC5368A42b0c2208BDCda853f6a92, recorder 0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D) — must carry the same digest, kind and confidence_bps. A composed record (compose) also carries verdict, reason, thresholds_id and auto, and verdict_digest = sha256(canonical { v: \"decision.verdict.v1\", decision_digest: digest, verdict, reason, thresholds_id, auto } — keys sorted), which is served, not anchored; a record without them (older, or a decision no path composed) has an unknown verdict. A record is an attestation by the recorder, never a proof.",
+    "how_to_verify": "digest = sha256(canonical body: v, kind, subject{chainId,at,ref}, model, answers[id,question,options,value,probabilities,confidence], and for decision.v2 input_digest = sha256(the text the judge read) — keys sorted); subject_id = keccak256(abi.encode(\"taifoon.decision.subject.v1\", chainId, at, bytes32(ref))); kind_id = keccak256(kind); then JevDecisionLog.decisionsOf(subject_id)[anchor.index] on chain 36927 (0x1D622511862DD7DEffB8fEeBc225E0FAdA1e9A05) — or [anchor_base.index] on Base 8453 (0x209490d6A0FFC5368A42b0c2208BDCda853f6a92, recorder 0x000000000000000000000000000000000000dEaD) — must carry the same digest, kind and confidence_bps. A composed record (compose) also carries verdict, reason, thresholds_id and auto, and verdict_digest = sha256(canonical { v: \"decision.verdict.v1\", decision_digest: digest, verdict, reason, thresholds_id, auto } — keys sorted), which is served, not anchored; a record without them (older, or a decision no path composed) has an unknown verdict. A record is an attestation by the recorder, never a proof.",
     "how": "decisions[] newest first: kind (where the judge was used), subject (chainId · address · ref) and subject_id (the on-chain key), answers[] (question, options, value, the full distribution, confidence), confidence_bps (the lowest answer, as recorded on chain), digest (sha256 of the canonical body), anchor (chain · contract · tx · block · index · status), anchor_base (the Base 8453 anchor: queued → pending → ok, tx + explorer), genome (the tape line). A record is an attestation by the recorder, never a proof."
    }
   },
@@ -2267,7 +2267,7 @@
      "base": {
       "chain": 8453,
       "contract": "0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d",
-      "recorder": "0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D",
+      "recorder": "0x000000000000000000000000000000000000dEaD",
       "deploy_tx": "0xeb7d2dac77576e7e2e6e57cda02bca5d5fa18c1fbc42e367cbe9d9f463e1ae87",
       "explorer": "https://basescan.org/address/0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d",
       "anchored": 17,
@@ -2303,11 +2303,11 @@
      "address": "0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d",
      "deployed_block": 51863008,
      "deploy_tx": "0xeb7d2dac77576e7e2e6e57cda02bca5d5fa18c1fbc42e367cbe9d9f463e1ae87",
-     "recorder": "0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D",
+     "recorder": "0x000000000000000000000000000000000000dEaD",
      "explorer": "https://basescan.org/address/0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d",
      "network": "base"
     },
-    "how_to_verify": "digest = sha256(canonical jev.answer.v1 record — keys sorted recursively, no whitespace); then JevAnswerLog.recordedAt(digest) names the block — on chain 36927 (0xD8c1d8188Fc8EE388792f6EB3B3dbd4f341Ba8e3) and/or on Base 8453 (0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d, recorder 0xe9F0E71e7Fc66864126C0aE5588a7858b25dE51D) — and the JevAnswered log in that block (topic answersDigest = digest) must carry useCase = keccak256(use_case), subject, input_digest and — when the layer composed one — the decision digest. `npx jev-record verify <digest>` (taifoon-io/jev-record) does all of it. A record is an attestation by the recorder that Jev answered this, never a proof that the answer is right."
+    "how_to_verify": "digest = sha256(canonical jev.answer.v1 record — keys sorted recursively, no whitespace); then JevAnswerLog.recordedAt(digest) names the block — on chain 36927 (0xD8c1d8188Fc8EE388792f6EB3B3dbd4f341Ba8e3) and/or on Base 8453 (0x8e9B9cE86a2d55c10318607b0c815B7B8C66254d, recorder 0x000000000000000000000000000000000000dEaD) — and the JevAnswered log in that block (topic answersDigest = digest) must carry useCase = keccak256(use_case), subject, input_digest and — when the layer composed one — the decision digest. `npx jev-record verify <digest>` (taifoon-io/jev-record) does all of it. A record is an attestation by the recorder that Jev answered this, never a proof that the answer is right."
    }
   }
  }

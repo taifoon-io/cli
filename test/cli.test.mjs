@@ -208,7 +208,7 @@ test('register agent --check reads only: the six steps, the verdict with every o
   const r = await run(['register', 'agent', '8453:95902', '--check']);
   assert.equal(r.code, 0, r.err);
   for (let i = 1; i <= 6; i++) assert.match(r.out, new RegExp(`→ \\[${i}/6\\]`));
-  assert.match(r.out, /✓ registered · owner 0x3574999dd4c96eb73bd6e11d4177010c83e14f5b/);
+  assert.match(r.out, /✓ registered · owner 0x000000000000000000000000000000000000dead/);
   assert.match(r.out, /8453:95902 · hireable/);
   const posts = r.seen.filter((s) => s.method === 'POST').map((s) => s.path);
   assert.deepEqual([...new Set(posts)], ['/v1/assurance/call'], 'only the read-only calldata builder');
@@ -325,7 +325,7 @@ test('the shell: quotes tokenised, / optional, completion over the command table
 });
 
 test('every command takes --json and prints exactly one JSON value with the /v1 calls it made', async () => {
-  for (const argv of [['markets', 'connect', 'virtuals'], ['pools', 'pilot'], ['pools', 'factories'], ['pools', 'quote', '0x3574999dd4c96eb73bd6e11d4177010c83e14f5b'], ['register', 'agent', '8453:95902', '--check'], ['status'], ['whoami']]) {
+  for (const argv of [['markets', 'connect', 'virtuals'], ['pools', 'pilot'], ['pools', 'factories'], ['pools', 'quote', '0x000000000000000000000000000000000000dead'], ['register', 'agent', '8453:95902', '--check'], ['status'], ['whoami']]) {
     const r = await run([...argv, '--json']);
     const lines = r.out.trim().split('\n');
     assert.equal(lines.length, 1, argv.join(' '));
